@@ -1,45 +1,122 @@
 # Sphinx
 
-Review UI behavior before changing code. Each scenario describes a starting condition, a user action and an observable result. Designers and engineers can review the same checklist that a coding agent uses to write tests.
+Sphinx is a skill that teaches AI coding agents how UI components should behave, so they can find missing edge cases and write tests for them. It works with Claude Code, Codex, Cursor, Gemini and other agents, and with any UI framework.
 
-**898 checks and 26 product decisions across 85 catalog topics.** The catalog includes 133 scenarios covering all 327 Werewolf examples. Each of the 4,867 records from six other projects has a [primary mapping](SOURCES.md) to one of 778 portable scenarios. A row-by-row review split merged outcomes into 153 new entries and retired 16 overlapping ones. Retired IDs [resolve to their replacements](references/retired.json).
+Agents often build a component that looks right and works on the happy path. They miss what happens when a person types Vietnamese or Korean, presses Escape inside nested dialogs, uses a screen reader, or gets a slow response after changing the query. Sphinx gives the agent a checklist for those cases.
 
-## Use from another project
+Use it to:
 
-Clone or unpack this repository anywhere. Set the path to that checkout. Node.js 20+ is sufficient for the optional CLI.
+- **Review a component** and get a list of the behaviors that apply to it.
+- **Write regression tests** in your project's existing test setup.
+- **Settle product decisions** before coding. For example, should typing `da` find Đà Nẵng?
 
-```sh
-SPHINX="$HOME/Documents/GitHub/Sphinx"
-node "$SPHINX/scripts/scenarios.mjs"
-node "$SPHINX/scripts/scenarios.mjs" combobox dialog
-node "$SPHINX/scripts/scenarios.mjs" number-input --json
-```
+Sphinx is not a component library or a test runner. It contains scenarios and small lookup scripts. Your agent writes the tests, and they run in your project.
 
-The agent skill is named `sphinx`. For agents with file access, point them at [SKILL.md](SKILL.md) in the checkout. For skill discovery, copy the checkout into a folder named `sphinx` in a supported skills directory. Keep references and scripts beside SKILL.md. Agents without Node can read JSON directly.
+## Install
 
-Try this prompt after attaching the folder or giving the agent its path.
-
-> Read Sphinx/SKILL.md. Review our city picker inside the checkout dialog. Select applicable cases from combobox, text-input and dialog. Show unresolved product choices. Add tests using our existing harness and run against current code before editing the component. Report the before and after results by ID and identify any manual checks.
-
-Example: when a person confirms a syllable with Enter, does the highlighted suggestion get selected too? Check **combobox.ime** with a real input method. Whether typing da should find Đà Nẵng is **combobox.accent**, a decision for the product team.
-
-The CLI produces a plan. Execution belongs in the target project's test suite. A passing catalog validation says nothing about the behavior of a target app.
-
-## Look up related cases
+Run this in your project and choose your agents when asked. It needs Node.js 22.20 or later.
 
 ```sh
-node "$SPHINX/scripts/explore.mjs" zag combobox composition
-node "$SPHINX/scripts/explore.mjs" aria-at slider
-node "$SPHINX/scripts/explore.mjs" uswds tooltip
-node "$SPHINX/scripts/explore.mjs" webuiproof chart
-node "$SPHINX/scripts/resolve.mjs" slider.swap
-node "$SPHINX/scripts/resolve.mjs" zag slider
-node "$SPHINX/scripts/resolve.mjs" playwright todo 3.2
+npx skills add joeynguyen1412/Sphinx
 ```
 
-Use `resolve.mjs` to retrieve a case with its origins, a deduplicated plan for one source file, or a case at one source location. For example, tests for both directions of thumb exchange share `slider.swap`. Choose `slider.cross` or `slider.push` for controls that stop at the neighboring thumb or push it along.
+To skip the questions, use the command for your agent:
 
-The explorer returns upstream locations for review. For portable checks, use `scenarios.mjs`. Add the shared `accessibility` topic to a plan when relevant. Expand each applicable variant into a separate test, including different combinations of input method, direction and parent response. For example, `number-input.reject` covers repeated clicks, holds and keyboard steps against refusing and capped parents. All six source rows are linked in JSON.
+| Agent | Command |
+| --- | --- |
+| Claude Code | `npx skills add joeynguyen1412/Sphinx -a claude-code -y` |
+| Codex | `npx skills add joeynguyen1412/Sphinx -a codex -y` |
+| Cursor | `npx skills add joeynguyen1412/Sphinx -a cursor -y` |
+| Gemini CLI | `npx skills add joeynguyen1412/Sphinx -a gemini-cli -y` |
+| Antigravity CLI | `npx skills add joeynguyen1412/Sphinx -a antigravity-cli -y` |
+| GitHub Copilot | `npx skills add joeynguyen1412/Sphinx -a github-copilot -y` |
+| OpenCode | `npx skills add joeynguyen1412/Sphinx -a opencode -y` |
+| Windsurf | `npx skills add joeynguyen1412/Sphinx -a windsurf -y` |
+
+- Add `-g` to install for every project on your computer.
+- Repeat `-a` to install for several agents at once, such as `-a claude-code -a codex`.
+- For any other agent, find its ID in the [supported agents list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+- Restart the agent if the skill does not appear.
+
+These commands use the [skills CLI](https://github.com/vercel-labs/skills), which sends anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn that off.
+
+### Install without the skills CLI
+
+Gemini CLI has its own install command:
+
+```sh
+gemini skills install https://github.com/joeynguyen1412/Sphinx.git
+```
+
+For Codex, Cursor and other agents that read `~/.agents/skills`, clone the repository there:
+
+```sh
+git clone https://github.com/joeynguyen1412/Sphinx.git ~/.agents/skills/sphinx
+```
+
+Claude Code reads a different folder:
+
+```sh
+git clone https://github.com/joeynguyen1412/Sphinx.git ~/.claude/skills/sphinx
+```
+
+If your agent does not support skills, clone the repository anywhere and ask the agent to read its `SKILL.md`.
+
+### Update or remove
+
+Add `-g` if you installed with `-g`. For a clone, run `git pull` in its folder.
+
+```sh
+npx skills update sphinx
+npx skills remove sphinx
+```
+
+## Use it
+
+Describe the component and ask for Sphinx by name:
+
+> Use Sphinx to review our city picker inside the checkout dialog. Show unresolved product choices first. Then add tests with our existing setup and run them before changing the component.
+
+You can also call the skill directly with `/sphinx` in Claude Code and `$sphinx` in Codex.
+
+The agent picks the matching topics, here `combobox`, `text-input` and `dialog`. It leaves out cases that do not apply, asks about open decisions, and reports results by scenario ID.
+
+Each scenario has a starting condition, an action and an expected result:
+
+| ID | Given | When | Then |
+| --- | --- | --- | --- |
+| `combobox.ime` | IME is composing over a highlighted suggestion | Press Enter to confirm text | No option is chosen and the form stays idle |
+
+Some checks need a real input method, a touch device or a screen reader. The agent should mark those as unverified instead of passed.
+
+## What is inside
+
+**898 checks and 26 product decisions across 85 catalog topics.**
+
+- **Checks** have one expected result.
+- **Decisions** depend on your product, so the agent asks instead of guessing.
+
+The scenarios are written from public test suites and guidelines: Zag, ARIA-AT, USWDS, Frontend Niche Skills, a Playwright example, WebUIProof and Werewolf UI. Each of the 4,867 records from the first six maps to a scenario. [Source notes](SOURCES.md) explain the mapping, its limits and the licenses.
+
+## Use the scripts
+
+The scripts are optional and need Node.js 20 or later. Agents without Node can read the JSON files directly. Run these from a clone of this repository or from the installed `sphinx` folder.
+
+```sh
+node scripts/scenarios.mjs                       # list topics
+node scripts/scenarios.mjs combobox dialog       # print a checklist
+node scripts/scenarios.mjs number-input --json   # print JSON
+```
+
+Look up where a scenario comes from, or find related source cases:
+
+```sh
+node scripts/resolve.mjs slider.swap             # one scenario and its origins
+node scripts/resolve.mjs zag slider              # every scenario for one source file
+node scripts/explore.mjs uswds tooltip           # search the source index
+```
+
+Add the shared `accessibility` topic when it is relevant. When a scenario names several inputs, directions or parent responses, write a separate test for each one that applies. Retired IDs [resolve to their replacements](references/retired.json).
 
 ## Catalog
 
@@ -132,6 +209,8 @@ The explorer returns upstream locations for review. For portable checks, use `sc
 | [tree-view](references/catalog/tree-view.json) | 11 | 0 |
 
 ## Contribute a case
+
+Read [AGENTS.md](AGENTS.md) for branch names and checks.
 
 Add an object to the corresponding JSON array. Use a stable component.slug ID, kind (check or decision), given, when, then and source. Keep a single observable interaction per case. State optional features in given. For a decision, put the alternatives in then. Preserve IDs when editing wording. When merging entries, remove the old one and list its replacements in [retired.json](references/retired.json). Include a failing example when available and avoid customer data.
 

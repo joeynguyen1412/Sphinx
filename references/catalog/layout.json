@@ -22,5 +22,117 @@
     "when": "Inspect at narrow and wide widths",
     "then": "Headings remain associated with content and actions stay reachable",
     "source": "webuiproof"
+  },
+  {
+    "id": "layout.shift",
+    "kind": "check",
+    "given": "Dynamic sections load asynchronously",
+    "when": "Observe late content and hydration on constrained connection",
+    "then": "Reserved space remains stable within agreed shift budget",
+    "source": "niche.core-web-vitals-performance-contracts"
+  },
+  {
+    "id": "layout.locale",
+    "kind": "check",
+    "given": "Localized dates, money and numbers",
+    "when": "Change language and region",
+    "then": "Display conventions follow locale without changing stored values",
+    "source": "niche.datetime-correctness"
+  },
+  {
+    "id": "layout.plural",
+    "kind": "check",
+    "given": "Localized counts with variable word order",
+    "when": "Display zero, one and several in supported languages",
+    "then": "Complete sentences use locale-specific forms and matching counts",
+    "source": "niche.i18n-copy-and-layout"
+  },
+  {
+    "id": "layout.reference",
+    "kind": "check",
+    "given": "Approved reference for same state and dimensions",
+    "when": "Compare rendered frame with documented exclusions",
+    "then": "Spacing, hierarchy and visible treatments match within agreed tolerance",
+    "source": "niche.design-to-code-fidelity"
+  },
+  {
+    "id": "layout.hydrate",
+    "kind": "check",
+    "given": "Server-rendered interactive page",
+    "when": "Load from cold start then use first interactive control",
+    "then": "Labels, IDs and values agree across handoff without replaced input or lost edits",
+    "source": "niche.ssr-hydration-mismatch"
+  },
+  {
+    "id": "layout.load",
+    "kind": "check",
+    "given": "Known route ready to load",
+    "when": "Open and reload in a clean browser",
+    "then": "Expected main content becomes usable without a blank state",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.palette",
+    "kind": "check",
+    "given": "Approved colors for visible states",
+    "when": "Compare rendered surfaces, type and interactive colors with design values",
+    "then": "Role colors match specified mode across repeated elements",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.hover",
+    "kind": "check",
+    "given": "Control has interaction styling",
+    "when": "Hover then leave and compare keyboard focus",
+    "then": "Appropriate affordance appears and base treatment returns after exit",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.alignment",
+    "kind": "check",
+    "given": "Several panels sharing a grid",
+    "when": "Compare edges, gutters and columns across content lengths",
+    "then": "Alignment and spacing match reference without overlap",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.typography",
+    "kind": "check",
+    "given": "Reference specifies typography for title, label and body",
+    "when": "Inspect text at matching viewport and font availability",
+    "then": "Hierarchy, weight, size and legibility match intended roles",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.visibility",
+    "kind": "check",
+    "given": "Conditional UI has an explicit visibility rule",
+    "when": "Enter supported state then leave it",
+    "then": "Required elements are visible only in intended states without offscreen obstruction",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.controls",
+    "kind": "check",
+    "given": "Repeated buttons and inputs in differing states",
+    "when": "Compare appearance and available actions",
+    "then": "Control type and active or disabled states remain visually distinguishable and consistent",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.content",
+    "kind": "check",
+    "given": "Known title, instruction, caption or footer copy",
+    "when": "Read rendered section at supported sizes",
+    "then": "Expected text is complete, accurate and associated with correct section",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.appearance-policy",
+    "kind": "decision",
+    "given": "A card design check has no complete acceptance criterion",
+    "when": "Identify the approved reference and interaction state",
+    "then": "Agree on the fields, visual states and comparison tolerance before grading",
+    "source": "webuiproof"
   }
 ]

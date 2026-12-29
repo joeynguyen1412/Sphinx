@@ -14,5 +14,21 @@
     "when": "Move focus between triggers",
     "then": "Content and anchor track latest trigger",
     "source": "zag.hover-card-multiple-trigger"
+  },
+  {
+    "id": "hover-card.transit",
+    "kind": "check",
+    "given": "Shared hover and focus trigger",
+    "when": "Hover, focus, blur while hovered and cross between trigger and preview",
+    "then": "Remain visible while either region owns hover or focus",
+    "source": "zag.hover-card"
+  },
+  {
+    "id": "hover-card.close",
+    "kind": "check",
+    "given": "Visible preview",
+    "when": "Leave both regions or press Escape",
+    "then": "No preview remains",
+    "source": "zag.hover-card-multiple-trigger"
   }
 ]

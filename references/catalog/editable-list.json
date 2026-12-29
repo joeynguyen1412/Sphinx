@@ -98,9 +98,9 @@
   {
     "id": "editable-list.delete",
     "kind": "check",
-    "given": "Several records",
-    "when": "Delete middle record then last remaining record",
-    "then": "Correct IDs disappear and empty-state controls update",
+    "given": "Several saved records",
+    "when": "Delete one and refresh then remove last record",
+    "then": "Only intended IDs disappear and count and empty-state controls update",
     "source": "playwright"
   },
   {

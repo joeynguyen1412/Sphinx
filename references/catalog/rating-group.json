@@ -14,5 +14,29 @@
     "when": "Change score with a screen reader",
     "then": "New rating and scale are understandable",
     "source": "aria-at.rating-radio-group"
+  },
+  {
+    "id": "rating-group.preview",
+    "kind": "check",
+    "given": "Rating with temporary hover feedback",
+    "when": "Hover another score then leave",
+    "then": "Preview follows pointer and original rating returns without a write",
+    "source": "webuiproof"
+  },
+  {
+    "id": "rating-group.score",
+    "kind": "check",
+    "given": "Rating supports zero",
+    "when": "Select a score, activate label then reset to zero",
+    "then": "Focus follows selected score and zero remains reachable without checked items",
+    "source": "zag.rating-group"
+  },
+  {
+    "id": "rating-group.keys",
+    "kind": "check",
+    "given": "Focusable rating with limits",
+    "when": "Navigate with arrows and Home or End",
+    "then": "Reach adjacent and extreme scores",
+    "source": "zag.rating-group"
   }
 ]

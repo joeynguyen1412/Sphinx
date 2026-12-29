@@ -1,0 +1,58 @@
+[
+  {
+    "id": "canvas.move",
+    "kind": "check",
+    "given": "Interactive board with known state",
+    "when": "Use supported directional keys and touch actions",
+    "then": "Intended element moves by valid rule and dependent score updates once",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.reset",
+    "kind": "check",
+    "given": "Interactive board has changes",
+    "when": "Start a fresh session",
+    "then": "Initial pieces and counters restored independently of saved records",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.select",
+    "kind": "check",
+    "given": "Selectable nodes or tiles",
+    "when": "Activate a specific element then another",
+    "then": "Highlight and associated details track chosen element",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.undo",
+    "kind": "check",
+    "given": "Reversible edit complete",
+    "when": "Undo last change",
+    "then": "Previous state returns without reverting unrelated history",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.best",
+    "kind": "check",
+    "given": "Previous high value saved",
+    "when": "Finish below then above it and reload",
+    "then": "Only higher score replaces stored best",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.sort",
+    "kind": "check",
+    "given": "Draggable items have valid and invalid targets",
+    "when": "Drop onto matching and nonmatching targets",
+    "then": "Accept only valid placement and update progress once",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.drag",
+    "kind": "check",
+    "given": "Editable diagram with several nodes",
+    "when": "Reposition node then apply layout",
+    "then": "Connections remain attached to correct endpoints",
+    "source": "webuiproof"
+  }
+]

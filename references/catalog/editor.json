@@ -1,0 +1,18 @@
+[
+  {
+    "id": "editor.preview",
+    "kind": "check",
+    "given": "Source editor with live preview",
+    "when": "Edit valid source then switch views and refresh",
+    "then": "Preview represents latest text and source remains intact",
+    "source": "webuiproof"
+  },
+  {
+    "id": "editor.run",
+    "kind": "check",
+    "given": "Safe local example with known output",
+    "when": "Invoke preview execution then edit and run again",
+    "then": "Console shows latest expected output and stops pending indicator",
+    "source": "webuiproof"
+  }
+]

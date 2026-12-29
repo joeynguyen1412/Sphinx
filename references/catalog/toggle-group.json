@@ -6,5 +6,13 @@
     "when": "Tab in, navigate then Tab out",
     "then": "One entry point and normal exit",
     "source": "zag.toggle-group"
+  },
+  {
+    "id": "toggle-group.choose",
+    "kind": "check",
+    "given": "Single and multi-select examples",
+    "when": "Toggle same and different items in single and multiple modes",
+    "then": "Enforce allowed count and deselection policy",
+    "source": "zag.toggle-group"
   }
 ]

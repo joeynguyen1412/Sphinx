@@ -10,9 +10,9 @@
   {
     "id": "slider.cross",
     "kind": "check",
-    "given": "Two thumbs may meet but cannot cross",
-    "when": "Move lower beyond upper",
-    "then": "Lower stops at upper",
+    "given": "Two thumbs cannot cross and may meet",
+    "when": "Use arrows, boundary keys and dragging toward or through the other thumb",
+    "then": "Movement stops at neighbor without handing off the drag",
     "source": "zag.slider"
   },
   {
@@ -26,17 +26,17 @@
   {
     "id": "slider.announce",
     "kind": "check",
-    "given": "Volume has nonzero minimum",
-    "when": "Focus with screen reader",
-    "then": "Name, value and range are available",
+    "given": "Value control representing a quantity, rating, time or temperature",
+    "when": "Enter from either direction then request details with screen reader",
+    "then": "Name, value, units, orientation and applicable range available",
     "source": "aria-at.slider"
   },
   {
     "id": "slider.drag",
     "kind": "check",
-    "given": "Thumb held at center",
-    "when": "Drag to end, release then move back",
-    "then": "Value stays at endpoint",
+    "given": "Interactive horizontal track",
+    "when": "Click, then drag beyond track and release before returning",
+    "then": "Value follows track within bounds and dragging ends precisely on release",
     "source": "zag.slider"
   },
   {
@@ -54,5 +54,101 @@
     "when": "Move one then inspect the other with screen reader",
     "then": "Distinct names and updated permitted range available",
     "source": "aria-at.slider-multithumb"
+  },
+  {
+    "id": "slider.read-step",
+    "kind": "check",
+    "given": "Screen reader on value control with defined units",
+    "when": "Change by small and large increments then reach ends",
+    "then": "Announce correct current quantity, units and constrained limits",
+    "source": "aria-at.horizontal-slider"
+  },
+  {
+    "id": "slider.adjust",
+    "kind": "check",
+    "given": "Slider controls a dependent view",
+    "when": "Change value from lower to higher position",
+    "then": "Rendered result and numerical readout reflect selected amount",
+    "source": "webuiproof"
+  },
+  {
+    "id": "slider.lock",
+    "kind": "check",
+    "given": "State flags configurable",
+    "when": "Set invalid then read-only then disabled",
+    "then": "Flags reflect mode, locked values resist changes and disabled thumb leaves tab order",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.steps",
+    "kind": "check",
+    "given": "Step grid with nonzero lower bound",
+    "when": "Use arrow, page, modified, Home, End and track input with fractional increments and nonzero minimum",
+    "then": "Reach permitted steps relative to minimum even near unaligned maximum",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.bounds",
+    "kind": "check",
+    "given": "Dynamic range",
+    "when": "Tighten range before and during drag",
+    "then": "Value stays within current limits",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.secondary",
+    "kind": "check",
+    "given": "Pointer above track",
+    "when": "Right-click track",
+    "then": "Value unchanged",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.focus",
+    "kind": "check",
+    "given": "Labeled range with multiple thumbs",
+    "when": "Click label then tab through thumbs and adjust",
+    "then": "Focus tracks intended thumb in stable order",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.vertical",
+    "kind": "check",
+    "given": "Bottom-origin vertical axis",
+    "when": "Use both axes in vertical mode",
+    "then": "Only vertical keys affect bottom-origin value",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.nearest",
+    "kind": "check",
+    "given": "Two thumbs can coincide",
+    "when": "Press near either thumb then above and below coincident thumbs",
+    "then": "Nearest eligible thumb moves in intended direction",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.push",
+    "kind": "check",
+    "given": "Neighbor push enabled",
+    "when": "Move one thumb past another then retreat in push mode",
+    "then": "Neighbor moves enough for constraint then stays",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.swap",
+    "kind": "check",
+    "given": "Thumb exchange enabled",
+    "when": "Drag through neighbor then back in swap mode",
+    "then": "Active control follows pointer across both crossings",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.origin",
+    "kind": "check",
+    "given": "Two thumbs on a common step grid with nonzero minimum",
+    "when": "Move one thumb then step the other after changing the gap",
+    "then": "Both thumbs use the global minimum as step origin independently of neighbor position",
+    "source": "zag.slider"
   }
 ]

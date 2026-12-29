@@ -6,5 +6,21 @@
     "when": "Jump to last section",
     "then": "Current marker follows reachable target",
     "source": "zag.toc"
+  },
+  {
+    "id": "toc.active",
+    "kind": "check",
+    "given": "Several headings visible at once",
+    "when": "Scroll through several visible headings in both tracking modes",
+    "then": "Mark all intersecting headings or only leading one per policy",
+    "source": "zag.toc"
+  },
+  {
+    "id": "toc.reveal",
+    "kind": "check",
+    "given": "Scrollable navigation beside long document",
+    "when": "Reach offscreen navigation item while reading",
+    "then": "Only navigation container scrolls to reveal active item",
+    "source": "zag.toc"
   }
 ]

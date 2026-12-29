@@ -18,9 +18,9 @@
   {
     "id": "file-upload.drag",
     "kind": "check",
-    "given": "Valid file available",
-    "when": "Drop into target",
-    "then": "Displayed and submitted filenames agree",
+    "given": "Picker and drop area accept same file",
+    "when": "Choose by trigger and drop area click then drop file separately",
+    "then": "Each method adds intended file once and submitted filename agrees",
     "source": "zag.file-upload"
   },
   {
@@ -42,9 +42,9 @@
   {
     "id": "file-upload.cancel",
     "kind": "check",
-    "given": "File already selected",
-    "when": "Cancel replacement chooser",
-    "then": "Original selection survives",
+    "given": "A file is already selected",
+    "when": "Open the replacement chooser and dismiss with Escape",
+    "then": "Existing selection survives and chooser does not reopen",
     "source": "original"
   },
   {
@@ -70,5 +70,21 @@
     "when": "Attempt selection",
     "then": "Visible error identifies required file type",
     "source": "uswds.file-input"
+  },
+  {
+    "id": "file-upload.disabled",
+    "kind": "check",
+    "given": "Pointer carrying a valid file",
+    "when": "Disable mid-drag then drop",
+    "then": "Drag cues clear and no file added",
+    "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.wildcard",
+    "kind": "check",
+    "given": "MIME category filters supported",
+    "when": "Compare unrestricted and category wildcard filters",
+    "then": "Only files matching configured categories enter submission",
+    "source": "zag.file-upload"
   }
 ]

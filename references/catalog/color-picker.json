@@ -14,5 +14,85 @@
     "when": "Drag to opposite corners",
     "then": "Both coordinates stay within ranges",
     "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.invalid",
+    "kind": "check",
+    "given": "Invalid color field",
+    "when": "Set validation error",
+    "then": "Channel inputs and thumbs expose invalid state",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.parse",
+    "kind": "check",
+    "given": "Multiple channel formats supported",
+    "when": "Enter equivalent and different supported color formats including alpha",
+    "then": "Normalize display, preserving hue for equivalent edits and replacing it for new colors",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.toggle",
+    "kind": "check",
+    "given": "Closed palette",
+    "when": "Use trigger twice then reopen and Escape",
+    "then": "Visibility follows each activation",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.focus",
+    "kind": "check",
+    "given": "Focusable color plane and channels",
+    "when": "Open, navigate channels and dismiss on background",
+    "then": "Initial focus reaches color area and returns per dismissal policy",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.swatch",
+    "kind": "check",
+    "given": "Known preset",
+    "when": "Choose preset",
+    "then": "Preview and channels update together",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.reset",
+    "kind": "check",
+    "given": "Initial form value",
+    "when": "Reset enclosing form",
+    "then": "Initial color returns",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.hue",
+    "kind": "check",
+    "given": "Hue bar with keyboard adjustments",
+    "when": "Click hue then use arrows and page steps on vivid, dark and gray colors",
+    "then": "Continue from edited hue even where rendered colors look identical",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.release",
+    "kind": "check",
+    "given": "Pointer held on color plane",
+    "when": "Release after dragging color area",
+    "then": "Picker stays open",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.disabled",
+    "kind": "check",
+    "given": "Channel sliders and plane visible",
+    "when": "Disable the control",
+    "then": "All interactive thumbs expose disabled state",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.callback",
+    "kind": "check",
+    "given": "Consumer handles value changes",
+    "when": "Move focus elsewhere in change handler",
+    "then": "Picker does not reclaim focus",
+    "source": "zag.color-picker"
   }
 ]

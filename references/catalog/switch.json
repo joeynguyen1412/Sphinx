@@ -10,17 +10,17 @@
   {
     "id": "switch.disabled",
     "kind": "check",
-    "given": "Disabled and on",
-    "when": "Click track",
-    "then": "Stays on without requests",
+    "given": "Switch disabled while on",
+    "when": "Tab past and attempt pointer activation",
+    "then": "Disabled semantics present, native disabled control skipped and state unchanged",
     "source": "zag.switch"
   },
   {
     "id": "switch.label",
     "kind": "check",
-    "given": "Label is linked",
-    "when": "Click label",
-    "then": "Visual and accessible states toggle together",
+    "given": "Switch with a linked label",
+    "when": "Click label and control separately",
+    "then": "Visual and accessible states toggle together once per activation without losing focus",
     "source": "original"
   },
   {

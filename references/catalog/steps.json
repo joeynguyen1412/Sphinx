@@ -2,9 +2,9 @@
   {
     "id": "steps.current",
     "kind": "check",
-    "given": "Step flow with next action",
+    "given": "Step flow with current and completed states",
     "when": "Advance one stage",
-    "then": "Only new step identified as current",
+    "then": "Only new stage marked current and completion status follows actual progress",
     "source": "zag.steps"
   },
   {

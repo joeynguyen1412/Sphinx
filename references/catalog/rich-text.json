@@ -14,5 +14,21 @@
     "when": "Confirm IME candidate",
     "then": "No send until separate command",
     "source": "niche.contenteditable-selection-contracts"
+  },
+  {
+    "id": "rich-text.caret",
+    "kind": "check",
+    "given": "Editor rerenders or remounts",
+    "when": "Type mid-paragraph then switch documents",
+    "then": "Selection survives local edit and never leaks into another document",
+    "source": "niche.contenteditable-selection-contracts"
+  },
+  {
+    "id": "rich-text.paste",
+    "kind": "check",
+    "given": "Formatted content passes through text transforms",
+    "when": "Paste fixture with unsupported formatting then save and reopen",
+    "then": "Only permitted formatting and destinations remain after all transformations",
+    "source": "niche.contenteditable-selection-contracts"
   }
 ]

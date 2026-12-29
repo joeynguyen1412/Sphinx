@@ -6,5 +6,13 @@
     "when": "Compare symbols and accessible names",
     "then": "Same icon carries consistent meaning",
     "source": "uswds.icon"
+  },
+  {
+    "id": "icon.alternative",
+    "kind": "check",
+    "given": "Informational and decorative graphics",
+    "when": "Inspect equivalent text and reading order",
+    "then": "Meaningful graphics expose purpose once and decorative graphics are skipped",
+    "source": "uswds.banner"
   }
 ]

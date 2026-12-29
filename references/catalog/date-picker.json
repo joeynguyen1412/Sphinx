@@ -10,9 +10,9 @@
   {
     "id": "date-picker.range",
     "kind": "check",
-    "given": "Only May 2–7 allowed",
-    "when": "Attempt May 8",
-    "then": "No out-of-range commit",
+    "given": "Only a subset of dates allowed",
+    "when": "Choose inside and beyond bounds by click and keyboard",
+    "then": "Only valid dates commit and picker remains responsive",
     "source": "zag.date-picker"
   },
   {
@@ -50,17 +50,17 @@
   {
     "id": "date-picker.month-preview",
     "kind": "check",
-    "given": "Range anchor in middle of year",
-    "when": "Hover earlier month",
-    "then": "Preview spans earlier month to anchor without commit",
+    "given": "Range anchored in a year grid",
+    "when": "Hover earlier and later months across year boundary",
+    "then": "Preview spans anchor and hovered month without commit",
     "source": "zag.date-picker-month"
   },
   {
     "id": "date-picker.year-preview",
     "kind": "check",
-    "given": "Year range selection active",
-    "when": "Hover later year then leave",
-    "then": "Temporary range clears without editing committed endpoints",
+    "given": "Range anchored in a decade grid",
+    "when": "Hover earlier and later years across decade boundary then leave",
+    "then": "Temporary band spans both endpoints and clears without editing saved range",
     "source": "zag.date-picker-year"
   },
   {
@@ -70,5 +70,149 @@
     "when": "View in zones on either side of UTC",
     "then": "Civil date stays unchanged",
     "source": "niche.datetime-correctness"
+  },
+  {
+    "id": "date-picker.dst",
+    "kind": "check",
+    "given": "Recurring calendar event in region with clock changes",
+    "when": "Advance across both clock transitions",
+    "then": "Local time and occurrence count follow recurrence policy",
+    "source": "niche.datetime-correctness"
+  },
+  {
+    "id": "date-picker.open",
+    "kind": "check",
+    "given": "No selected date",
+    "when": "Open empty picker then Escape",
+    "then": "Current date takes focus then popup closes without commit",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.pick",
+    "kind": "check",
+    "given": "Several available days",
+    "when": "Choose and replace a day by click, Space and Enter",
+    "then": "Selected date and field update and popup follows close policy",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.days",
+    "kind": "check",
+    "given": "Day grid in LTR",
+    "when": "Navigate left, right and down in LTR grid",
+    "then": "Move one day horizontally or seven days vertically",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.ends",
+    "kind": "check",
+    "given": "Home and End target month limits",
+    "when": "Press Home and End in month navigation mode",
+    "then": "Reach first and last day",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.locale",
+    "kind": "check",
+    "given": "Localized date entry",
+    "when": "Type localized separators and native digits",
+    "then": "Parse intended calendar date",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.name",
+    "kind": "check",
+    "given": "Calendar with month heading",
+    "when": "Change month and locale",
+    "then": "Accessible grid name matches visible localized period",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.clear",
+    "kind": "check",
+    "given": "Current selection present",
+    "when": "Erase field",
+    "then": "Calendar selection clears",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.clamp",
+    "kind": "check",
+    "given": "Both date limits defined",
+    "when": "Commit out-of-bounds dates via Enter and blur with clamping",
+    "then": "Use nearest permitted date",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.end-first",
+    "kind": "check",
+    "given": "Empty date range",
+    "when": "Fill range end first, blur twice, edit then select start",
+    "then": "Partial range stays usable until complete",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.normalize",
+    "kind": "check",
+    "given": "Reversed endpoints with sorting enabled",
+    "when": "Blur reversed range with auto-sort enabled",
+    "then": "Earlier date becomes start",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.restart",
+    "kind": "check",
+    "given": "Completed date range",
+    "when": "Confirm new start over complete range then reopen",
+    "then": "Discard stale end and resume preview from new start with end ready",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.readonly",
+    "kind": "check",
+    "given": "Read-only calendar",
+    "when": "Navigate locked calendar then try pointer, Enter and clear",
+    "then": "Focus can move without changing value",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.controlled",
+    "kind": "check",
+    "given": "Parent owns popup state",
+    "when": "Mount closed controlled picker with initially-open default",
+    "then": "Controlled visibility wins",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.view",
+    "kind": "check",
+    "given": "Month-level precision",
+    "when": "Set month as finest available unit",
+    "then": "Open directly on month choices",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.callback",
+    "kind": "check",
+    "given": "Consumer redirects focus after commit",
+    "when": "Redirect focus after selecting date",
+    "then": "Picker respects new focus",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.months",
+    "kind": "check",
+    "given": "Month selection grid",
+    "when": "Navigate year boundaries and select months with and without constraints",
+    "then": "All months appear and only in-range choices commit",
+    "source": "zag.date-picker-month"
+  },
+  {
+    "id": "date-picker.years",
+    "kind": "check",
+    "given": "Decade grid with adjacent years",
+    "when": "Navigate decade boundaries then choose adjacent year",
+    "then": "Decade updates and only bounds disable choices",
+    "source": "zag.date-picker-year"
   }
 ]

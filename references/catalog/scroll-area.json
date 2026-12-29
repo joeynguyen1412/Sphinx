@@ -6,5 +6,13 @@
     "when": "Scroll vertically only",
     "then": "Only vertical position changes",
     "source": "zag.scroll-area"
+  },
+  {
+    "id": "scroll-area.rtl",
+    "kind": "check",
+    "given": "Horizontal scroll range in RTL",
+    "when": "Wheel over horizontal scrollbar in RTL",
+    "then": "Scroll from logical start toward remaining content",
+    "source": "zag.scroll-area"
   }
 ]

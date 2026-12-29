@@ -14,5 +14,141 @@
     "when": "Switch branches and select a leaf",
     "then": "Submitted path belongs to latest branch",
     "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.label",
+    "kind": "check",
+    "given": "Associated visible label",
+    "when": "Click associated label",
+    "then": "Control gains focus",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.invalid",
+    "kind": "check",
+    "given": "Validation error available",
+    "when": "Mark field invalid",
+    "then": "Trigger exposes invalid state",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.toggle",
+    "kind": "check",
+    "given": "Closed picker",
+    "when": "Activate trigger twice",
+    "then": "Open then close",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.clear",
+    "kind": "check",
+    "given": "Existing selection",
+    "when": "Choose then clear",
+    "then": "Clear action appears only for populated value and removes selection",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.escape",
+    "kind": "check",
+    "given": "Child list active",
+    "when": "Escape while navigating",
+    "then": "Close without an extra choice",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.confirm",
+    "kind": "check",
+    "given": "Enabled branch and leaf",
+    "when": "Activate eligible item with Enter and Space",
+    "then": "Respect branch policy and commit once",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.boundaries",
+    "kind": "check",
+    "given": "Long list with stationary pointer",
+    "when": "Navigate Home and End under a stationary pointer",
+    "then": "Edge item stays highlighted and visible",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.path",
+    "kind": "check",
+    "given": "Nested levels with pointer activation",
+    "when": "Move across branches and diagonally into child panel in click and hover modes",
+    "then": "Only configured gesture changes branch and transit toward child preserves path",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.ancestor",
+    "kind": "check",
+    "given": "Parent selection permitted",
+    "when": "Activate selectable ancestors by keyboard and pointer",
+    "then": "Chosen parent remains highlighted and descendants stay reachable",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.multiple",
+    "kind": "check",
+    "given": "Multiple leaves permitted",
+    "when": "Toggle independent leaves with keys and pointer",
+    "then": "Preserve unrelated selections and remove only toggled leaf",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.close",
+    "kind": "check",
+    "given": "Leaf dismissal configurable",
+    "when": "Select leaf with dismissal enabled then disabled",
+    "then": "Popup follows policy without stale path highlight",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.exclusive",
+    "kind": "check",
+    "given": "Exclusive ancestor and descendant paths",
+    "when": "Choose ancestor then descendant and reverse under exclusive path policy",
+    "then": "No conflicting pair remains selected",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.format",
+    "kind": "check",
+    "given": "Custom path formatting",
+    "when": "Inspect one leaf, several leaves and selectable parent",
+    "then": "Display uses configured path or list labels for actual IDs",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.disabled",
+    "kind": "check",
+    "given": "Disabled siblings in active branch",
+    "when": "Disable highlighted node then hover, navigate, click and confirm",
+    "then": "Blocked node is identifiable, skipped and never committed",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.lock",
+    "kind": "check",
+    "given": "Locked picker",
+    "when": "Attempt opening locked control by key and pointer",
+    "then": "Disabled or locked mode prevents opening",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.focus",
+    "kind": "check",
+    "given": "Three navigable levels",
+    "when": "Traverse levels then back",
+    "then": "Focus stays within active picker",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.initial",
+    "kind": "check",
+    "given": "Initial selected path",
+    "when": "Mount with default path",
+    "then": "Trigger displays matching label",
+    "source": "zag.cascade-select"
   }
 ]

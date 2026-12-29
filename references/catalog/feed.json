@@ -6,5 +6,45 @@
     "when": "Reconnect then receive one event",
     "then": "One update without duplicate subscriptions",
     "source": "niche.realtime-transport-contracts"
+  },
+  {
+    "id": "feed.snapshot",
+    "kind": "check",
+    "given": "Subscribers mount at different times",
+    "when": "Publish before and after mount and compare views",
+    "then": "Late subscribers start with current snapshot and all active views advance once",
+    "source": "niche.async-effect-race-contracts"
+  },
+  {
+    "id": "feed.sequence",
+    "kind": "check",
+    "given": "Sequenced live updates",
+    "when": "Resume after a gap with overlapping records",
+    "then": "Replay missing events in order and apply duplicates once",
+    "source": "niche.browser-page-lifecycle-bfcache-contracts"
+  },
+  {
+    "id": "feed.expired",
+    "kind": "check",
+    "given": "Live session expired",
+    "when": "Resume with an expired session then reauthenticate",
+    "then": "Visible recovery path and one working connection after sign-in",
+    "source": "niche.realtime-transport-contracts"
+  },
+  {
+    "id": "feed.more",
+    "kind": "check",
+    "given": "Paged list shorter than viewport",
+    "when": "Load first page then scroll after filling viewport",
+    "then": "Continue until last page or sentinel leaves view without repeated requests",
+    "source": "niche.frontend-data-fetching-cache-contracts"
+  },
+  {
+    "id": "feed.message",
+    "kind": "check",
+    "given": "Two conversations and a draft",
+    "when": "Send to one conversation then receive a reply",
+    "then": "Recipient, sender, message order and timestamps survive switching threads",
+    "source": "webuiproof"
   }
 ]

@@ -14,5 +14,61 @@
     "when": "Drag past every edge",
     "then": "Panel respects container coordinates",
     "source": "zag.floating-panel-boundary"
+  },
+  {
+    "id": "floating-panel.restore",
+    "kind": "check",
+    "given": "Resizable window with saved geometry",
+    "when": "Minimize, maximize, restore by title or button then dismiss with Escape",
+    "then": "Original geometry returns before close",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.arrows",
+    "kind": "check",
+    "given": "RTL layout and movable panel",
+    "when": "Move panel by arrows in RTL",
+    "then": "Physical movement follows pressed direction",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.controlled",
+    "kind": "check",
+    "given": "Parent stores panel geometry",
+    "when": "Resize and reposition from parent then echo change",
+    "then": "Stable geometry without recursive updates",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.veto",
+    "kind": "check",
+    "given": "Controlled open state",
+    "when": "Request close while parent retains open state",
+    "then": "Panel stays visible until accepted",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.reopen",
+    "kind": "check",
+    "given": "Initial geometry restored on reopen",
+    "when": "Reopen after moving or maximizing with reset enabled",
+    "then": "Initial position and size return",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.cancel",
+    "kind": "check",
+    "given": "Active resize or drag",
+    "when": "Escape during move or resize",
+    "then": "Restore geometry from gesture start",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.stack",
+    "kind": "check",
+    "given": "Overlapping panels with base stacking order",
+    "when": "Focus lower panel then close front panel",
+    "then": "Stack follows focus and promotes next above configured base layer",
+    "source": "zag.floating-panel"
   }
 ]

@@ -3,8 +3,64 @@
     "id": "listbox.range",
     "kind": "check",
     "given": "Extended selection",
-    "when": "Select anchor, hover another row then Shift-click third",
-    "then": "Range begins at selected anchor",
+    "when": "Select anchor then hover, type, select all or clear and Shift-click again",
+    "then": "Only anchor-changing selections reset start, so range ignores transient highlights",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.arrows",
+    "kind": "check",
+    "given": "No active row with configurable wrapping",
+    "when": "Navigate from no selection and across edges in linear and RTL grid modes",
+    "then": "Enter from correct edge then wrap or clamp per configuration",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.type",
+    "kind": "check",
+    "given": "Typeahead active",
+    "when": "Search by prefix then Space before and after timeout",
+    "then": "Space extends live query or selects once after timeout without page scroll",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.scroll",
+    "kind": "check",
+    "given": "Long list with selected row",
+    "when": "Reveal selected row then navigate under stationary pointer",
+    "then": "Active option visible without unintended hover change",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.extend",
+    "kind": "check",
+    "given": "Extended selection and anchor",
+    "when": "Extend and reverse with Shift arrows then use plain arrow",
+    "then": "Range follows current anchor and plain navigation reanchors per selection mode",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.controlled",
+    "kind": "check",
+    "given": "Parent owns selected IDs",
+    "when": "Reject selection then update externally",
+    "then": "Visible and reported selected items reflect accepted IDs",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.groups",
+    "kind": "check",
+    "given": "Multiple visible groups",
+    "when": "Navigate grouped rows via arrows, grid and prefix",
+    "then": "Follow visible option order across headings",
+    "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.disabled",
+    "kind": "check",
+    "given": "Highlighted option may become disabled",
+    "when": "Disable active row just before Space or Enter",
+    "then": "No new selection from locked row",
     "source": "zag.listbox"
   }
 ]

@@ -3,8 +3,8 @@
     "id": "landmark.boundaries",
     "kind": "check",
     "given": "Banner, navigation, main, complementary and footer regions",
-    "when": "Move through landmarks forward and backward then inspect nested headings",
-    "then": "Each boundary, type and distinguishing label are available in logical order",
+    "when": "Traverse both ways and inspect nested links, buttons, images, lists, text and headings",
+    "then": "Entry and exit distinguish regions and contained elements retain labels and roles",
     "source": "aria-at.banner"
   }
 ]

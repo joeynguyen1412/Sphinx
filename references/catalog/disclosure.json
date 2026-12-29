@@ -6,5 +6,13 @@
     "when": "Expand then move inside and collapse",
     "then": "State announced and hidden content no longer reachable",
     "source": "aria-at.disclosure-faq"
+  },
+  {
+    "id": "disclosure.link",
+    "kind": "check",
+    "given": "Open navigation disclosure",
+    "when": "Traverse links in both directions, dismiss then reopen and activate one",
+    "then": "Only visible links reachable and intended destination announced",
+    "source": "aria-at.disclosure-navigation"
   }
 ]

@@ -78,5 +78,53 @@
     "when": "Complete task using only keyboard",
     "then": "Every operation has a reachable equivalent and exit path",
     "source": "uswds.select"
+  },
+  {
+    "id": "accessibility.audit",
+    "kind": "check",
+    "given": "Each supported component state",
+    "when": "Run automated accessibility checks before and after interaction",
+    "then": "No new rule failures, with manual checks recorded separately",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accessibility.order",
+    "kind": "check",
+    "given": "Reading and interactive content interleaved",
+    "when": "Traverse with screen reader forward then backward",
+    "then": "Spoken order preserves meaningful visual sequence",
+    "source": "uswds.accordion"
+  },
+  {
+    "id": "accessibility.semantic",
+    "kind": "check",
+    "given": "Named control or region with state",
+    "when": "Inspect it using a screen reader before and after activation",
+    "then": "Role, name, value, group and applicable state match the visible UI",
+    "source": "uswds.alert"
+  },
+  {
+    "id": "accessibility.instructions",
+    "kind": "check",
+    "given": "Field with requirements",
+    "when": "Focus field and read associated hint",
+    "then": "Format and constraints available visually and audibly before entry",
+    "source": "uswds.character-count"
+  },
+  {
+    "id": "accessibility.list",
+    "kind": "check",
+    "given": "Flat and nested collections",
+    "when": "Read by list and item",
+    "then": "List type, hierarchy, sequence and item count correspond to visible structure",
+    "source": "uswds.card"
+  },
+  {
+    "id": "accessibility.plain",
+    "kind": "check",
+    "given": "Instructions for a multi-step task",
+    "when": "Ask a first-time reader to follow them",
+    "then": "Required actions and success criteria can be located without internal terminology",
+    "source": "uswds.icon-list"
   }
 ]

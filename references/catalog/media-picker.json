@@ -14,5 +14,53 @@
     "when": "Close before permission resolves then grant",
     "then": "Late stream stops without reviving preview",
     "source": "niche.media-capture-device-contracts"
+  },
+  {
+    "id": "media-picker.captions",
+    "kind": "check",
+    "given": "Video with caption tracks",
+    "when": "Change captions then reload under different preferences",
+    "then": "Visible caption state follows player and preference settings",
+    "source": "niche.iframe-embed-contracts"
+  },
+  {
+    "id": "media-picker.interrupt",
+    "kind": "check",
+    "given": "Live device interrupted",
+    "when": "Simulate temporary mute then disconnection",
+    "then": "Distinguish muted from ended and permit device recovery",
+    "source": "niche.media-capture-device-contracts"
+  },
+  {
+    "id": "media-picker.devices",
+    "kind": "check",
+    "given": "Device labels depend on permission",
+    "when": "List before and after permission",
+    "then": "Usable placeholders become accurate choices when metadata available",
+    "source": "niche.media-capture-device-contracts"
+  },
+  {
+    "id": "media-picker.record",
+    "kind": "check",
+    "given": "Recording enabled",
+    "when": "Capture short test input then stop and replay",
+    "then": "Playback contains expected duration and streams",
+    "source": "niche.media-capture-device-contracts"
+  },
+  {
+    "id": "media-picker.play",
+    "kind": "check",
+    "given": "Playable media selected",
+    "when": "Play, pause then switch items",
+    "then": "Only active item plays and controls and title stay synchronized",
+    "source": "webuiproof"
+  },
+  {
+    "id": "media-picker.voice",
+    "kind": "check",
+    "given": "Speech entry enabled",
+    "when": "Provide test utterance and finish",
+    "then": "Recognized message appears once in active conversation",
+    "source": "webuiproof"
   }
 ]

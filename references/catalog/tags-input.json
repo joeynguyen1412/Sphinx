@@ -6,5 +6,61 @@
     "when": "Escape then Backspace",
     "then": "Escape clears highlight and next key cannot delete stale selection",
     "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.submit",
+    "kind": "check",
+    "given": "Named field in form",
+    "when": "Add, remove and clear tags then submit each state",
+    "then": "Submitted values reflect current sequence",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.flags",
+    "kind": "check",
+    "given": "Editor initially available",
+    "when": "Focus then disable editor",
+    "then": "Label and editability reflect actual state",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.remove",
+    "kind": "check",
+    "given": "Several removable tags",
+    "when": "Use Backspace from empty input, Delete on active tag and close action",
+    "then": "Only intended tag removed and keyboard navigation remains usable",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.edit",
+    "kind": "check",
+    "given": "Inline tag editing enabled",
+    "when": "Edit with double click or Enter, clear contents then confirm",
+    "then": "Apply empty-tag policy without entering edit mode on missing items",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.arrows",
+    "kind": "check",
+    "given": "Hidden tag between visible tags",
+    "when": "Navigate across hidden tags",
+    "then": "Only visible tags receive focus",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.duplicates",
+    "kind": "check",
+    "given": "Duplicate policy configurable",
+    "when": "Add, paste and edit into duplicates in both policies",
+    "then": "Multiplicity follows configuration across all entry paths",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.paste",
+    "kind": "check",
+    "given": "Automatic paste splitting configurable",
+    "when": "Paste twice with and without automatic tokenization",
+    "then": "Insert plain draft until commit or tokenize immediately as configured",
+    "source": "zag.tags-input"
   }
 ]

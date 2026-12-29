@@ -1,0 +1,10 @@
+[
+  {
+    "id": "component.parity",
+    "kind": "check",
+    "given": "Similar variants considered for consolidation",
+    "when": "Compare states, labels, event order and independent updates in both contexts",
+    "then": "Shared behavior remains consistent and intentional differences preserved",
+    "source": "niche.component-extraction-judgment"
+  }
+]

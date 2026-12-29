@@ -2,9 +2,9 @@
   {
     "id": "navigation.restore",
     "kind": "check",
-    "given": "Scrolled results list",
-    "when": "Open detail then return with Back",
-    "then": "Filters and viewport restore after results load",
+    "given": "Scroll different positions on two visits to same list route",
+    "when": "Open details and traverse Back through both entries after delayed rendering",
+    "then": "Each history entry restores its own filters and viewport",
     "source": "niche.history-scroll-restoration-contracts"
   },
   {
@@ -19,7 +19,7 @@
     "id": "navigation.destination",
     "kind": "check",
     "given": "Multiple destinations",
-    "when": "Activate a labeled link",
+    "when": "Activate a labeled navigation control",
     "then": "Destination content and current navigation state agree",
     "source": "webuiproof"
   },
@@ -30,5 +30,101 @@
     "when": "Move through trigger into content then dismiss",
     "then": "Menu remains reachable until dismissal",
     "source": "uswds.header"
+  },
+  {
+    "id": "navigation.consistent",
+    "kind": "check",
+    "given": "Repeated site controls",
+    "when": "Visit several routes and compare",
+    "then": "Equivalent actions retain labels, affordances and relative placement",
+    "source": "uswds.banner"
+  },
+  {
+    "id": "navigation.current",
+    "kind": "check",
+    "given": "Navigation links including active route",
+    "when": "Follow another link then revisit navigation",
+    "then": "Current location updates both visually and programmatically",
+    "source": "uswds.header"
+  },
+  {
+    "id": "navigation.routes",
+    "kind": "check",
+    "given": "Section accessible by several paths",
+    "when": "Reach it without primary menu or search",
+    "then": "Alternative route reaches same content",
+    "source": "uswds.header"
+  },
+  {
+    "id": "navigation.skip",
+    "kind": "check",
+    "given": "Repeated header",
+    "when": "Activate keyboard bypass link",
+    "then": "Focus reaches main content without traversing header",
+    "source": "uswds.header"
+  },
+  {
+    "id": "navigation.back",
+    "kind": "check",
+    "given": "Restorable page with user-specific content",
+    "when": "Change session elsewhere then use real Back traversal and record restoration mode",
+    "then": "No stale private content or duplicate resumed listeners",
+    "source": "niche.browser-page-lifecycle-bfcache-contracts"
+  },
+  {
+    "id": "navigation.update",
+    "kind": "check",
+    "given": "App version changes during visit",
+    "when": "Reopen stale page then request outdated resource",
+    "then": "Recover latest compatible view without reload loop or silent blank screen",
+    "source": "niche.client-error-observability-contracts"
+  },
+  {
+    "id": "navigation.animate",
+    "kind": "check",
+    "given": "Several cards share a route transition",
+    "when": "Navigate from one item then interrupt by navigating back",
+    "then": "Only intended pair animates and final screen accepts input",
+    "source": "niche.css-transition-animation-contracts"
+  },
+  {
+    "id": "navigation.return",
+    "kind": "check",
+    "given": "Sign-in started within app",
+    "when": "Complete or cancel sign-in using permitted and invalid destination fixtures",
+    "then": "Finish on allowed route or documented safe fallback without losing navigation state",
+    "source": "niche.frontend-auth-flow-contracts"
+  },
+  {
+    "id": "navigation.anchor",
+    "kind": "check",
+    "given": "Page contains distant sections",
+    "when": "Activate in-page destination and scroll",
+    "then": "Requested heading becomes visible without being obscured",
+    "source": "webuiproof"
+  },
+  {
+    "id": "navigation.external",
+    "kind": "check",
+    "given": "External destination configured",
+    "when": "Activate outbound link",
+    "then": "Correct external resource opens in intended browsing context",
+    "source": "webuiproof"
+  },
+  {
+    "id": "navigation.menu",
+    "kind": "check",
+    "given": "Page contains nested navigation",
+    "when": "Open menu then activate a child destination",
+    "then": "Menu collapses and active route matches chosen child",
+    "source": "webuiproof"
+  },
+  {
+    "id": "navigation.category",
+    "kind": "check",
+    "given": "Category has a dedicated listing route",
+    "when": "Choose category then use Back",
+    "then": "Matching collection opens and previous category context returns",
+    "source": "webuiproof"
   }
 ]

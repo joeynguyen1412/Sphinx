@@ -1,0 +1,26 @@
+[
+  {
+    "id": "diagnostics.trace",
+    "kind": "check",
+    "given": "Recoverable client exception with test instrumentation",
+    "when": "Trigger failure and compare visible result with one recorded interaction",
+    "then": "Diagnostic event correlates with actual failure and distinguishes retries",
+    "source": "niche.client-error-observability-contracts"
+  },
+  {
+    "id": "diagnostics.redact",
+    "kind": "check",
+    "given": "Diagnostics enabled in a test checkout",
+    "when": "Use synthetic markers then trigger validation and inspect emitted events",
+    "then": "No sensitive field values in logs, reports or analytics",
+    "source": "niche.client-error-observability-contracts"
+  },
+  {
+    "id": "diagnostics.latency",
+    "kind": "check",
+    "given": "Interaction has a performance budget",
+    "when": "Repeat with representative inputs and separate lab from field samples",
+    "then": "Measurements identify actual interaction delay without combining incompatible samples",
+    "source": "niche.core-web-vitals-performance-contracts"
+  }
+]

@@ -10,17 +10,17 @@
   {
     "id": "checkbox.disabled",
     "kind": "check",
-    "given": "Disabled box has a label",
-    "when": "Click label",
-    "then": "No change request",
+    "given": "Native disabled checkbox with a visible label",
+    "when": "Inspect disabled semantics then click label",
+    "then": "Disabled state exposed and no change requested",
     "source": "zag.checkbox"
   },
   {
     "id": "checkbox.mixed",
     "kind": "check",
-    "given": "Some children selected",
-    "when": "Focus aggregate with screen reader",
-    "then": "Label and partial selection are conveyed",
+    "given": "Aggregate checkbox with none, some or all children selected",
+    "when": "Visit from both directions with screen reader and toggle in each state",
+    "then": "Label and mixed, checked or unchecked state track actual selection",
     "source": "aria-at.checkbox"
   },
   {
@@ -46,5 +46,21 @@
     "when": "Toggle on and off with screen reader",
     "then": "Name remains stable and checked state follows",
     "source": "aria-at.checkbox"
+  },
+  {
+    "id": "checkbox.label",
+    "kind": "check",
+    "given": "Label bound to checkbox",
+    "when": "Click label and box separately",
+    "then": "One toggle per click with focus retained",
+    "source": "zag.checkbox"
+  },
+  {
+    "id": "checkbox.entry",
+    "kind": "check",
+    "given": "Native disabled and enabled examples",
+    "when": "Tab past enabled and natively disabled fields",
+    "then": "Only enabled box receives focus",
+    "source": "zag.checkbox"
   }
 ]

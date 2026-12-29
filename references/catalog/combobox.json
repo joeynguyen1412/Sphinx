@@ -100,9 +100,9 @@
   {
     "id": "combobox.submit",
     "kind": "decision",
-    "given": "Query matches no option",
-    "when": "Press Enter",
-    "then": "Decide between rejecting, accepting text or submitting",
+    "given": "Form with optional free text and configurable submission",
+    "when": "Press Enter with highlighted, unmatched and rejected text",
+    "then": "Define which choices commit, when to restore text and whether the same Enter submits",
     "source": "zag.combobox",
     "variants": {
       "suite": "combobox",
@@ -215,9 +215,9 @@
   {
     "id": "combobox.opening",
     "kind": "check",
-    "given": "Automatic highlight enabled",
-    "when": "Open by Down with no selection, reopen with selection, open by Up from empty selection or click with selection",
-    "then": "Highlight first, selected, last or selected respectively",
+    "given": "Automatically highlighted list with some disabled entries",
+    "when": "Open by Down, Up, or pressing a populated field",
+    "then": "Use eligible current selection or configured first or last enabled fallback",
     "source": "werewolf.combobox",
     "variants": {
       "suite": "combobox",
@@ -738,8 +738,8 @@
     "id": "combobox.load",
     "kind": "check",
     "given": "User opens an empty async list with auto-highlight",
-    "when": "Use either arrow, field or trigger then resolve results",
-    "then": "First eligible result becomes active",
+    "when": "Use either arrow, field or trigger, type a query then resolve and choose a result",
+    "then": "Matching server results appear, first eligible row becomes active and accepted ID comes from latest response",
     "source": "werewolf.combobox",
     "variants": {
       "suite": "combobox",
@@ -774,5 +774,165 @@
     "when": "Navigate results then accept suggestion",
     "then": "Active option and committed value conveyed separately",
     "source": "aria-at.combobox-autocomplete-both-updated"
+  },
+  {
+    "id": "combobox.read",
+    "kind": "check",
+    "given": "Screen reader running with empty or populated input",
+    "when": "Enter from both directions and open or close popup",
+    "then": "Current text, editability and expansion state conveyed",
+    "source": "aria-at.combobox-autocomplete-both-updated"
+  },
+  {
+    "id": "combobox.read-options",
+    "kind": "check",
+    "given": "Listbox exposed to screen reader",
+    "when": "Move by row, boundary, page and prefix then request details",
+    "then": "Active option name, selection and position correspond to actual movement",
+    "source": "aria-at.combobox-autocomplete-both-updated"
+  },
+  {
+    "id": "combobox.read-caret",
+    "kind": "check",
+    "given": "Editable suggestions active",
+    "when": "Move caret out of list navigation using horizontal or boundary keys",
+    "then": "Text editing context resumes at requested position",
+    "source": "aria-at.combobox-autocomplete-both-updated"
+  },
+  {
+    "id": "combobox.scroll",
+    "kind": "check",
+    "given": "Long scrollable results",
+    "when": "Filter after scrolling far down",
+    "then": "Start new results at top",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.extremes",
+    "kind": "check",
+    "given": "Open list owns navigation keys",
+    "when": "Use Home and End in list navigation mode",
+    "then": "Activate first and last eligible results",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.loop",
+    "kind": "check",
+    "given": "Loop enabled",
+    "when": "Arrow past both edges with wrapping enabled",
+    "then": "Continue at opposite eligible end",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.metadata",
+    "kind": "check",
+    "given": "Change events include selected records",
+    "when": "Select, replace and clear",
+    "then": "Change metadata contains only current selected records",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.reveal",
+    "kind": "check",
+    "given": "Selected option initially outside viewport",
+    "when": "Reopen long list with distant selection",
+    "then": "Selected row visible",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.clear-on-pick",
+    "kind": "check",
+    "given": "Clear-on-commit enabled",
+    "when": "Select in clear-on-commit mode",
+    "then": "Query clears while chosen ID persists",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.feedback",
+    "kind": "check",
+    "given": "Async results with live feedback",
+    "when": "Delay remote results while typing",
+    "then": "Announce busy then final count without premature empty message",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.complete",
+    "kind": "check",
+    "given": "Inline completion enabled",
+    "when": "Arrow through inline completions back to draft",
+    "then": "Typed prefix survives and original draft returns",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.hover",
+    "kind": "check",
+    "given": "Pointer over open suggestions",
+    "when": "Hover several results",
+    "then": "Highlight changes without editing query",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.confirm",
+    "kind": "check",
+    "given": "Open results with default submission policy and a valid active row",
+    "when": "Press Enter on automatic or manually highlighted result with custom text enabled or disabled",
+    "then": "Commit highlighted option once without submitting the surrounding form",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.toggle",
+    "kind": "check",
+    "given": "Multiple selection modes available",
+    "when": "Choose same item twice under toggle and exclusion policies",
+    "then": "Only toggle mode deselects an existing item",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.selected",
+    "kind": "check",
+    "given": "Several options including current selection",
+    "when": "Inspect options before and after selection",
+    "then": "Each exposes correct selection state",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.stationary",
+    "kind": "check",
+    "given": "Stationary pointer above scroll area",
+    "when": "Navigate to End under stationary pointer then move pointer",
+    "then": "Scroll cannot replace keyboard highlight until movement",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.links",
+    "kind": "check",
+    "given": "Results are navigable links",
+    "when": "Use platform modifier with Enter or click and Shift with Enter on link results",
+    "then": "Alternate browsing context opens as requested without duplicate selection",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.immediate",
+    "kind": "check",
+    "given": "Automatic first highlight",
+    "when": "Navigate or confirm immediately on open",
+    "then": "First highlight available before next paint",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.mount",
+    "kind": "check",
+    "given": "Page positioned above field",
+    "when": "Mount below fold",
+    "then": "Document does not jump",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.grouped",
+    "kind": "check",
+    "given": "Multiple option groups",
+    "when": "Arrow through grouped results before and after filtering",
+    "then": "Follow visible order skipping headings",
+    "source": "zag.combobox"
   }
 ]

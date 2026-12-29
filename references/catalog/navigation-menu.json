@@ -6,5 +6,37 @@
     "when": "Arrow through items",
     "then": "Hidden links skipped",
     "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.switch",
+    "kind": "check",
+    "given": "Several disclosure triggers",
+    "when": "Alternate hover, click, Enter and Space across triggers rapidly",
+    "then": "Exactly one matching panel and indicator remain without delayed reopen",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.dismiss",
+    "kind": "check",
+    "given": "Open navigation panel",
+    "when": "Escape from different links or dismiss outside with persistent hover",
+    "then": "Panel closes and focus follows dismissal target",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.tab",
+    "kind": "check",
+    "given": "Focusable triggers and links",
+    "when": "Tab and reverse across triggers and panels including rapid reentry",
+    "then": "Traversal stays ordered and active panel remains reachable",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.arrows",
+    "kind": "check",
+    "given": "Long panel with nonwrapping navigation",
+    "when": "Use arrows and Home or End across triggers and links",
+    "then": "Follow intended axis and stop at nonwrapping content edges",
+    "source": "zag.navigation-menu"
   }
 ]

@@ -2,9 +2,9 @@
   {
     "id": "drawer.axis",
     "kind": "check",
-    "given": "Swipe dismissal enabled",
-    "when": "Drag away from dismissal edge",
-    "then": "Drawer stays open",
+    "given": "Dismissal direction can change",
+    "when": "Change edge then drag toward old and new dismissal directions by mouse and touch",
+    "then": "Only current direction dismisses after threshold",
     "source": "zag.drawer"
   },
   {
@@ -18,17 +18,73 @@
   {
     "id": "drawer.latest",
     "kind": "check",
-    "given": "Several snap positions",
-    "when": "Set two positions in one update",
-    "then": "Only final target remains active",
+    "given": "Snap positions controlled externally",
+    "when": "Set two targets in one update then repeat last one",
+    "then": "Settle at last target without duplicate notifications",
     "source": "zag.drawer-set-snap-point"
   },
   {
     "id": "drawer.edge",
     "kind": "check",
-    "given": "Edge swipe enabled",
-    "when": "Swipe open then tap backdrop",
-    "then": "Drawer dismisses and page interaction recovers",
+    "given": "Edge gesture enabled",
+    "when": "Press, swipe below threshold then fully swipe and dismiss by backdrop, Escape, button and reverse swipe separately",
+    "then": "Only deliberate swipe opens and each dismissal restores page interaction",
     "source": "zag.drawer-swipe-area"
+  },
+  {
+    "id": "drawer.threshold",
+    "kind": "check",
+    "given": "Sheet has distance and velocity thresholds",
+    "when": "Try short slow pull, long pull and short fast flick on handle",
+    "then": "Dismiss only gestures satisfying configured threshold",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.dismiss",
+    "kind": "check",
+    "given": "Closed dismissible drawer",
+    "when": "Open then dismiss by backdrop, Escape and close control",
+    "then": "Visibility resets and keyboard focus returns",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.scroll",
+    "kind": "check",
+    "given": "Scrollable content and fixed handle",
+    "when": "Drag grabber, scrolling child and protected regions on each axis with touch",
+    "then": "Only allowed gestures move sheet and content stays interactive",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.text",
+    "kind": "check",
+    "given": "Selectable content inside sheet",
+    "when": "Select text then drag selection",
+    "then": "Text interaction does not move sheet",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.snap",
+    "kind": "check",
+    "given": "Multiple snap positions",
+    "when": "Swipe between detents including fast downward swipe",
+    "then": "Stop at configured intermediate point before dismissal",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.stack",
+    "kind": "check",
+    "given": "Several nested sheets",
+    "when": "Drag and release front sheet then change nested depth",
+    "then": "Background sheets track depth and front height without replaying entrance",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.height",
+    "kind": "check",
+    "given": "Dynamic sheet content",
+    "when": "Resize content during close and reopen before settling",
+    "then": "Final sheet matches its own current content",
+    "source": "zag.drawer"
   }
 ]

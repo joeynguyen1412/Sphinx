@@ -12,7 +12,7 @@
     "kind": "check",
     "given": "Two fields must match",
     "when": "Submit mismatch, correct it then retry",
-    "then": "Old validity error clears and retry succeeds",
+    "then": "Old validity error clears in both native and custom feedback and retry succeeds",
     "source": "niche.constraint-validation-contracts"
   },
   {
@@ -26,9 +26,9 @@
   {
     "id": "form.storage",
     "kind": "check",
-    "given": "Draft persistence enabled",
-    "when": "Simulate storage failure then edit",
-    "then": "Unsaved work remains visible with truthful save status",
+    "given": "Draft persistence enabled with limited space",
+    "when": "Simulate failed write and separately a low estimate with successful write",
+    "then": "Retain draft and report actual save result rather than estimated quota",
     "source": "niche.browser-storage-durability-contracts"
   },
   {
@@ -37,6 +37,198 @@
     "given": "Required fields missing",
     "when": "Submit then fix missing fields",
     "then": "Feedback identifies fields and no longer appears after correction",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.failure",
+    "kind": "check",
+    "given": "Asynchronous save can fail",
+    "when": "Reject operation then retry",
+    "then": "Pending clears, draft survives and successful retry removes error",
+    "source": "niche.client-error-observability-contracts"
+  },
+  {
+    "id": "form.timing",
+    "kind": "check",
+    "given": "Untouched required input",
+    "when": "Observe initial, edited, blurred and submitted states",
+    "then": "Validation cues follow configured timing without premature stale errors",
+    "source": "niche.constraint-validation-contracts"
+  },
+  {
+    "id": "form.server",
+    "kind": "check",
+    "given": "Server rejects one field",
+    "when": "Submit, navigate to failed field and correct it",
+    "then": "Feedback belongs to offending input and clears after correction",
+    "source": "niche.js-form-validation-contracts"
+  },
+  {
+    "id": "form.open",
+    "kind": "check",
+    "given": "Create or edit action offered",
+    "when": "Open from a known context",
+    "then": "Required controls appear with correct initial values and no premature write",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.save",
+    "kind": "check",
+    "given": "Valid draft",
+    "when": "Save and revisit the record",
+    "then": "Latest values persist exactly once and dirty state clears",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.reset",
+    "kind": "check",
+    "given": "Edited controls with defaults",
+    "when": "Reset then inspect dependent content",
+    "then": "Inputs and derived views return to initial state",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.cancel",
+    "kind": "check",
+    "given": "Uncommitted form open",
+    "when": "Cancel and revisit",
+    "then": "No new record or unintended change",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.success",
+    "kind": "check",
+    "given": "Required inputs valid",
+    "when": "Submit once then await confirmation",
+    "then": "One successful outcome corresponds to submitted values",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.status",
+    "kind": "check",
+    "given": "Asynchronous operation has known result",
+    "when": "Simulate completion and rejection separately",
+    "then": "Visible feedback identifies actual result without stale state",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.login",
+    "kind": "check",
+    "given": "Test identity and signed-out state",
+    "when": "Complete supported sign-in then visit protected view",
+    "then": "Expected profile and authorized controls available",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.logout",
+    "kind": "check",
+    "given": "Signed-in test profile",
+    "when": "Sign out then revisit previous route",
+    "then": "Private view unavailable and guest actions restored",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.empty",
+    "kind": "check",
+    "given": "Collection has no entries",
+    "when": "Open list then add a valid record",
+    "then": "Helpful empty state replaced by content",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.invalid",
+    "kind": "check",
+    "given": "Field has explicit format requirement",
+    "when": "Enter malformed input then correct it",
+    "then": "Invalid submission blocked with field feedback and valid retry accepted",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.created",
+    "kind": "check",
+    "given": "Creation flow complete",
+    "when": "Add one record using distinct values",
+    "then": "New item appears once with expected attributes and updated count",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.choice",
+    "kind": "check",
+    "given": "Exclusive options presented",
+    "when": "Select a different option and continue",
+    "then": "Only chosen option stored and next step reflects it",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.join",
+    "kind": "check",
+    "given": "Joinable group and eligible profile",
+    "when": "Join then revisit membership list",
+    "then": "Group appears once with updated member count",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.leave",
+    "kind": "check",
+    "given": "Active session",
+    "when": "Leave using the provided exit and confirm if required",
+    "then": "Activity ends and membership indicators update",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.copy",
+    "kind": "check",
+    "given": "Saved item with unsaved edits",
+    "when": "Save as a separate named copy",
+    "then": "New record has latest edits and original remains intact",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.check-filter",
+    "kind": "check",
+    "given": "Independent filter controls in a filter panel",
+    "when": "Toggle each then combine and clear",
+    "then": "Checked or pressed states and matching result set agree after each application",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.contact",
+    "kind": "check",
+    "given": "Form supports email or phone",
+    "when": "Enter formatted sample then malformed value and correct it",
+    "then": "Valid contact retained, unsupported format identified without losing other fields",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.dates",
+    "kind": "check",
+    "given": "Form accepts travel or appointment dates",
+    "when": "Enter a valid local date and change it",
+    "then": "Review and submission preserve calendar day and required ordering",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.multiline",
+    "kind": "check",
+    "given": "Long text field accepts multiple lines",
+    "when": "Enter paragraphs, replace a line then submit",
+    "then": "Breaks and surrounding text preserved in saved value",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.numeric",
+    "kind": "check",
+    "given": "Quantity field with configured units",
+    "when": "Enter allowed number then review",
+    "then": "Displayed quantity and submitted magnitude agree in intended unit",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.register",
+    "kind": "check",
+    "given": "Valid new test account",
+    "when": "Submit registration then revisit entry point",
+    "then": "Expected success or verification step appears once",
     "source": "webuiproof"
   }
 ]

@@ -6,5 +6,45 @@
     "when": "Type then click Save causing blur",
     "then": "Single commit with latest text",
     "source": "zag.editable"
+  },
+  {
+    "id": "editable.revert",
+    "kind": "check",
+    "given": "Saved value populated or empty",
+    "when": "Edit or delete repeatedly then cancel",
+    "then": "Restore exact initial value without emitting commit",
+    "source": "zag.editable"
+  },
+  {
+    "id": "editable.submit",
+    "kind": "check",
+    "given": "Inline commit on blur enabled",
+    "when": "Type then blur without pressing save",
+    "then": "Commit draft once and leave edit mode",
+    "source": "zag.editable"
+  },
+  {
+    "id": "editable.label",
+    "kind": "check",
+    "given": "Visible label in view mode",
+    "when": "Enter edit mode",
+    "then": "Editor has visible label as accessible name",
+    "source": "zag.editable"
+  },
+  {
+    "id": "editable.activate",
+    "kind": "check",
+    "given": "Explicit edit activation mode",
+    "when": "Try focus, double-click and edit button per mode",
+    "then": "Only configured activation enters editing",
+    "source": "zag.editable"
+  },
+  {
+    "id": "editable.length",
+    "kind": "check",
+    "given": "Text length limit set",
+    "when": "Type past configured maximum",
+    "then": "Committed text respects limit",
+    "source": "zag.editable"
   }
 ]

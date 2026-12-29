@@ -3,8 +3,8 @@
     "id": "tabs.manual",
     "kind": "check",
     "given": "Manual activation",
-    "when": "Arrow to next tab",
-    "then": "Focus moves while original panel stays",
+    "when": "Arrow to adjacent tabs and use Home",
+    "then": "Focus moves while original selection and panel stay unchanged",
     "source": "zag.tabs"
   },
   {
@@ -19,8 +19,8 @@
     "id": "tabs.auto",
     "kind": "check",
     "given": "Automatic activation",
-    "when": "Arrow to next enabled tab",
-    "then": "Focus, selection and panel agree",
+    "when": "Use Left and Right across enabled tabs",
+    "then": "Focus, selection and visible panel agree",
     "source": "zag.tabs"
   },
   {
@@ -58,9 +58,9 @@
   {
     "id": "tabs.indicator",
     "kind": "check",
-    "given": "Tab strip overflows",
-    "when": "Scroll strip without selecting",
-    "then": "Marker remains aligned to selected tab",
+    "given": "Scrollable tab strip",
+    "when": "Scroll and change width of preceding tabs",
+    "then": "Marker stays aligned to selected tab",
     "source": "zag.tabs-scrollable"
   },
   {
@@ -70,5 +70,61 @@
     "when": "Move focus then activate using screen reader",
     "then": "Focused item, selected state and panel association distinguishable",
     "source": "aria-at.tabs-manual-activation"
+  },
+  {
+    "id": "tabs.close",
+    "kind": "check",
+    "given": "Closable tabs with an active document",
+    "when": "Close active tab",
+    "then": "Surviving tab receives focus and corresponding document becomes visible",
+    "source": "webuiproof"
+  },
+  {
+    "id": "tabs.ends",
+    "kind": "check",
+    "given": "Nonwrapping tab strip",
+    "when": "Repeat Home and End then arrow past nonwrapping ends",
+    "then": "Boundary selection stays active",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.click",
+    "kind": "check",
+    "given": "Several tabs with distinct panels",
+    "when": "Click different tabs then click active tab again",
+    "then": "Only matching panel appears and repeated activation clears it only when configured",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.exit",
+    "kind": "check",
+    "given": "Keyboard focus inside tab list",
+    "when": "Tab immediately after arrow navigation",
+    "then": "Focus stays outside tab strip",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.external",
+    "kind": "check",
+    "given": "Linked tabs with controlled selection",
+    "when": "Change active ID programmatically",
+    "then": "Selection updates without navigation",
+    "source": "zag.tabs-links"
+  },
+  {
+    "id": "tabs.follow",
+    "kind": "check",
+    "given": "Linked tabs with manual and automatic modes",
+    "when": "Click or activate linked tab by keyboard then veto navigation",
+    "then": "Follow once on allowed activation and never on focus alone in manual mode or after veto",
+    "source": "zag.tabs-links"
+  },
+  {
+    "id": "tabs.reveal",
+    "kind": "check",
+    "given": "Scrollable list wider than container",
+    "when": "Activate offscreen tab initially and programmatically then select visible tab",
+    "then": "Scroll strip only as needed without moving page",
+    "source": "zag.tabs-scrollable"
   }
 ]

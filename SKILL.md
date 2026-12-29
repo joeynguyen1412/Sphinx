@@ -17,6 +17,6 @@ Inspect the target project's requirements, public API, fixtures and existing tes
 
 When a row lists variants, exercise each relevant input path independently. Identify a source variant by suite and one-based row number. One successful keyboard path cannot establish that a pointer path passes. Check shared accessibility scenarios once per relevant control.
 
-Use `node scripts/explore.mjs zag combobox composition` or the other source keys in [the inventory](SOURCES.md) to investigate gaps. Review the linked context before proposing a new expectation. A source hit is neither a new obligation nor proof that the behavior works.
+Use `node scripts/explore.mjs zag combobox composition` or the other source keys in [the inventory](SOURCES.md) to investigate gaps. Resolve a source with `node scripts/resolve.mjs zag slider` or look up origins with `node scripts/resolve.mjs slider.swap`. Combine plans by scenario ID and keep separate evidence for each applicable variant. Select only policies supported by the target. Review the linked context before proposing a new expectation.
 
 For deeper number-input, combobox or sortable-list coverage, consult the [profile notes](SOURCES.md) before reading individual files under references/werewolf. Preserve project-specific behavior when adapting examples.

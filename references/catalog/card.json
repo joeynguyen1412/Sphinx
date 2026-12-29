@@ -6,5 +6,29 @@
     "when": "Open details from second card",
     "then": "Detail view shows correct record and values",
     "source": "webuiproof"
+  },
+  {
+    "id": "card.fields",
+    "kind": "check",
+    "given": "Records have distinct titles, descriptions, media and attributes",
+    "when": "Compare each visible field to the corresponding fixture",
+    "then": "All required content belongs to the same record without omissions",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.hover",
+    "kind": "check",
+    "given": "Card exposes additional details on hover",
+    "when": "Hover then focus two different items and leave",
+    "then": "Only intended contextual content appears then clears",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.expand",
+    "kind": "check",
+    "given": "Collapsible detail area",
+    "when": "Expand then collapse",
+    "then": "Associated details toggle without disturbing other records",
+    "source": "webuiproof"
   }
 ]

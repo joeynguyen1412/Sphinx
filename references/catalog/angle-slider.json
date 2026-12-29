@@ -6,5 +6,29 @@
     "when": "Pick a point then drag through zero",
     "then": "Indicator tracks pointer without jumping to opposite quadrant",
     "source": "zag.angle-slider"
+  },
+  {
+    "id": "angle-slider.state",
+    "kind": "check",
+    "given": "Adjustable dial with state flags",
+    "when": "Toggle disabled, read-only and invalid separately",
+    "then": "Thumb exposes each active flag and clears it on reset",
+    "source": "zag.angle-slider"
+  },
+  {
+    "id": "angle-slider.snap",
+    "kind": "check",
+    "given": "Angle between allowed ticks",
+    "when": "Click between increments",
+    "then": "Use nearest permitted angle",
+    "source": "zag.angle-slider"
+  },
+  {
+    "id": "angle-slider.offset",
+    "kind": "check",
+    "given": "Pointer starts away from thumb center",
+    "when": "Grab thumb off center and rotate",
+    "then": "Maintain grab offset along the arc",
+    "source": "zag.angle-slider"
   }
 ]

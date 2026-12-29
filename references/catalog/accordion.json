@@ -18,17 +18,17 @@
   {
     "id": "accordion.arrow",
     "kind": "check",
-    "given": "Arrow navigation enabled",
-    "when": "Press Down on first header",
-    "then": "Next header receives focus without toggling",
+    "given": "Header arrow navigation enabled",
+    "when": "Press Down then Up in single and multiple modes",
+    "then": "Focus moves between adjacent headers without toggling",
     "source": "zag.accordion"
   },
   {
     "id": "accordion.keyboard",
     "kind": "check",
-    "given": "Closed header focused",
-    "when": "Press Space",
-    "then": "Panel opens and header stays focused",
+    "given": "Keyboard focus on a panel header",
+    "when": "Use supported activation keys to expand and collapse",
+    "then": "Panel toggles while focus stays on header",
     "source": "uswds.accordion"
   },
   {
@@ -70,5 +70,21 @@
     "when": "Move pointer over it without clicking",
     "then": "No accidental toggle",
     "source": "uswds.accordion"
+  },
+  {
+    "id": "accordion.last",
+    "kind": "check",
+    "given": "Header navigation enabled",
+    "when": "Press End",
+    "then": "Focus last header",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.required",
+    "kind": "check",
+    "given": "At least one panel must stay open",
+    "when": "Try collapsing the only required open panel",
+    "then": "It stays expanded",
+    "source": "zag.accordion"
   }
 ]

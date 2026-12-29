@@ -10,9 +10,9 @@
   {
     "id": "radio-group.arrow",
     "kind": "check",
-    "given": "First of two options selected in LTR",
-    "when": "Press Right",
-    "then": "Second alone is selected and focused",
+    "given": "Two enabled choices in a standard LTR group",
+    "when": "Use Right after pointer activation and after Tab entry",
+    "then": "Next option alone becomes checked and keyboard focus becomes visible",
     "source": "zag.radio-group"
   },
   {
@@ -38,5 +38,21 @@
     "when": "Move selection between options with screen reader",
     "then": "Current name and checked state follow selection",
     "source": "aria-at.radiogroup-aria-activedescendant"
+  },
+  {
+    "id": "radio-group.choose",
+    "kind": "check",
+    "given": "Two unselected choices",
+    "when": "Click then use Space on another radio",
+    "then": "One checked choice per group",
+    "source": "zag.radio-group"
+  },
+  {
+    "id": "radio-group.sync",
+    "kind": "check",
+    "given": "Controlled disabled group",
+    "when": "Change selected ID while disabled",
+    "then": "Native checked state reflects external change",
+    "source": "zag.radio-group"
   }
 ]

@@ -2,17 +2,17 @@
   {
     "id": "tooltip.delay",
     "kind": "check",
-    "given": "Opening timer pending",
-    "when": "Leave before delay and wait",
-    "then": "No tooltip appears",
+    "given": "Delayed tooltip pending",
+    "when": "Press trigger or leave before delay expires then wait",
+    "then": "No opening notification or visible tooltip",
     "source": "zag.tooltip"
   },
   {
     "id": "tooltip.escape",
     "kind": "check",
-    "given": "Focus opened tooltip",
-    "when": "Press Escape and keep focus still",
-    "then": "Tooltip remains dismissed",
+    "given": "Tooltip open or pending from focus or hover",
+    "when": "Dismiss with Escape or press then keep focus or return from popup",
+    "then": "Description stays dismissed until fresh activation",
     "source": "zag.tooltip"
   },
   {
@@ -26,9 +26,9 @@
   {
     "id": "tooltip.remove",
     "kind": "check",
-    "given": "Opening timer pending",
-    "when": "Remove trigger then wait",
-    "then": "No detached popup",
+    "given": "Tooltip pending or already open",
+    "when": "Remove trigger in each state and wait",
+    "then": "No detached tooltip or late notification",
     "source": "original"
   },
   {
@@ -42,17 +42,41 @@
   {
     "id": "tooltip.scroll",
     "kind": "check",
-    "given": "Scroll dismissal enabled",
-    "when": "Scroll trigger ancestor",
-    "then": "No detached tooltip remains",
+    "given": "Ancestor scroll dismissal enabled",
+    "when": "Scroll unrelated container then trigger ancestor",
+    "then": "Only ancestor scroll dismisses",
     "source": "zag.tooltip-scroll"
   },
   {
     "id": "tooltip.hover",
     "kind": "check",
-    "given": "Pointer opened description",
-    "when": "Move from trigger onto tooltip",
-    "then": "Content stays visible and pointer can leave freely",
+    "given": "Pointer and keyboard trigger with readable description",
+    "when": "Hover or focus then move into content and leave both regions",
+    "then": "Description opens, remains reachable during transit and clears on exit",
     "source": "uswds.tooltip"
+  },
+  {
+    "id": "tooltip.name",
+    "kind": "check",
+    "given": "Trigger has separate accessible name",
+    "when": "Read trigger with tooltip open",
+    "then": "Description supplements rather than replaces action name",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.enable",
+    "kind": "check",
+    "given": "Trigger under stationary pointer",
+    "when": "Disable then reenable under stationary pointer",
+    "then": "Wait for fresh hover before showing",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.nested",
+    "kind": "check",
+    "given": "Tooltip inside modal dialog",
+    "when": "Escape twice over dialog",
+    "then": "Tooltip closes before dialog",
+    "source": "zag.tooltip"
   }
 ]

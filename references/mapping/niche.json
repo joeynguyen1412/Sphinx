@@ -1,0 +1,272 @@
+{
+  "a11y-contract-testing": {
+    "1": "dialog.announce",
+    "2": "button.control",
+    "3": "form.error"
+  },
+  "async-effect-race-contracts": {
+    "1": "combobox.race",
+    "2": "data-table.refresh",
+    "3": "feed.reconnect",
+    "4": "feed.reconnect",
+    "5": "feed.snapshot"
+  },
+  "bff-proxy-security-contracts": {
+    "1": "integration.routes",
+    "2": "integration.multipart",
+    "3": "integration.quota",
+    "4": "integration.routes",
+    "5": "integration.routes",
+    "6": "integration.routes",
+    "7": "integration.routes"
+  },
+  "browser-page-lifecycle-bfcache-contracts": {
+    "1": "navigation.back",
+    "2": "navigation.back",
+    "3": "feed.sequence"
+  },
+  "browser-storage-durability-contracts": {
+    "1": "storage.upgrade",
+    "2": "storage.commit",
+    "3": "storage.commit",
+    "4": "form.storage",
+    "5": "storage.recover",
+    "6": "storage.offline",
+    "7": "data-table.refresh",
+    "8": "storage.private",
+    "9": "storage.concurrent",
+    "10": "storage.commit",
+    "11": "storage.commit",
+    "12": "storage.upgrade",
+    "13": "storage.recover"
+  },
+  "cjk-text-and-input": {
+    "1": "text-input.compose",
+    "2": "text-input.enter",
+    "3": "text-input.wrap",
+    "4": "text-input.wrap"
+  },
+  "client-error-observability-contracts": {
+    "1": "form.failure",
+    "2": "diagnostics.trace",
+    "3": "diagnostics.trace",
+    "4": "diagnostics.redact",
+    "5": "navigation.update"
+  },
+  "component-extraction-judgment": {
+    "1": "component.parity",
+    "2": "component.parity",
+    "3": "button.variant",
+    "4": "component.parity",
+    "5": "component.parity"
+  },
+  "constraint-validation-contracts": {
+    "1": "form.validity",
+    "2": "form.error",
+    "3": "form.timing"
+  },
+  "contenteditable-selection-contracts": {
+    "1": "rich-text.caret",
+    "2": "rich-text.selection",
+    "3": "rich-text.selection",
+    "4": "rich-text.ime",
+    "5": "rich-text.paste",
+    "6": "file-upload.reject",
+    "7": "accessibility.keyboard",
+    "8": "rich-text.caret"
+  },
+  "core-web-vitals-performance-contracts": {
+    "1": "image.priority",
+    "2": "diagnostics.latency",
+    "3": "layout.shift",
+    "4": "diagnostics.latency"
+  },
+  "css-transition-animation-contracts": {
+    "1": "dialog.transition",
+    "2": "navigation.animate",
+    "3": "dialog.locks",
+    "4": "dialog.motion"
+  },
+  "datetime-correctness": {
+    "1": "date-picker.timezone",
+    "2": "layout.locale",
+    "3": "date-picker.dst"
+  },
+  "deeplink-hydration": {
+    "1": "navigation.deep",
+    "2": "navigation.deep",
+    "3": "navigation.deep"
+  },
+  "design-to-code-fidelity": {
+    "1": "layout.reference",
+    "2": "layout.reference",
+    "3": "layout.reference",
+    "4": "navigation.animate",
+    "5": "layout.reference"
+  },
+  "download-export-safety": {
+    "1": "download.columns",
+    "2": "download.columns",
+    "3": "clipboard.failure",
+    "4": "download.filename",
+    "5": "data-table.export"
+  },
+  "file-ingest-contracts": {
+    "1": "file-upload.drag",
+    "2": "file-upload.reject",
+    "3": "file-upload.preview"
+  },
+  "frontend-auth-flow-contracts": {
+    "1": "navigation.return",
+    "2": "storage.private",
+    "3": "navigation.deep",
+    "4": "pin-input.paste"
+  },
+  "frontend-data-fetching-cache-contracts": {
+    "1": "data-table.refresh",
+    "2": "data-table.refresh",
+    "3": "storage.offline",
+    "4": "data-table.requests",
+    "5": "feed.more"
+  },
+  "frontend-report-triage": {
+    "1": "integration.resume",
+    "2": "diagnostics.trace",
+    "3": "download.filename",
+    "4": "date-picker.timezone",
+    "5": "form.validity",
+    "6": "layout.resize",
+    "7": "diagnostics.trace"
+  },
+  "frontend-security-baseline": {
+    "1": "rich-text.paste",
+    "2": "integration.assets",
+    "3": "storage.private",
+    "4": "link.context",
+    "5": "storage.private"
+  },
+  "history-scroll-restoration-contracts": {
+    "1": "navigation.restore",
+    "2": "navigation.restore",
+    "3": "navigation.back",
+    "4": "data-table.virtual",
+    "5": "navigation.deep",
+    "6": "navigation.restore"
+  },
+  "i18n-copy-and-layout": {
+    "1": "layout.plural",
+    "2": "layout.locale",
+    "3": "accessibility.reflow",
+    "4": "text-input.wrap"
+  },
+  "iframe-embed-contracts": {
+    "1": "integration.frame",
+    "2": "integration.frame",
+    "3": "integration.permission",
+    "4": "integration.bridge",
+    "5": "media-picker.captions"
+  },
+  "js-form-validation-contracts": {
+    "1": "form.server",
+    "2": "form.timing",
+    "3": "form.validity"
+  },
+  "large-list-data-grid-contracts": {
+    "1": "data-table.virtual",
+    "2": "data-table.window",
+    "3": "data-table.virtual-focus"
+  },
+  "media-capture-device-contracts": {
+    "1": "media-picker.permission",
+    "2": "media-picker.interrupt",
+    "3": "media-picker.cleanup",
+    "4": "media-picker.devices",
+    "5": "integration.permission",
+    "6": "media-picker.record",
+    "7": "media-picker.interrupt"
+  },
+  "money-and-precision-contracts": {
+    "1": "number-input.money",
+    "2": "number-input.precision",
+    "3": "number-input.locale"
+  },
+  "optimistic-update-rollback-contracts": {
+    "1": "data-table.reconcile",
+    "2": "feed.sequence",
+    "3": "form.duplicate",
+    "4": "data-table.reconcile"
+  },
+  "overlay-focus-scroll-contracts": {
+    "1": "dialog.locks",
+    "2": "popover.exit",
+    "3": "dialog.motion",
+    "4": "dialog.late"
+  },
+  "payment-page-client-security": {
+    "1": "diagnostics.redact",
+    "2": "integration.payment",
+    "3": "integration.payment",
+    "4": "integration.assets"
+  },
+  "pointer-gesture-contracts": {
+    "1": "carousel.gesture",
+    "2": "carousel.gesture",
+    "3": "file-upload.drag",
+    "4": "splitter.pointer",
+    "5": "splitter.resize"
+  },
+  "pwa-offline-cache-contracts": {
+    "1": "navigation.update",
+    "2": "data-table.refresh",
+    "3": "storage.private",
+    "4": "storage.offline"
+  },
+  "realtime-transport-contracts": {
+    "1": "feed.reconnect",
+    "2": "feed.snapshot",
+    "3": "feed.expired",
+    "4": "feed.sequence"
+  },
+  "resize-observer-layout-contracts": {
+    "1": "layout.resize",
+    "2": "layout.resize",
+    "3": "integration.frame"
+  },
+  "responsive-image-contracts": {
+    "1": "image.responsive",
+    "2": "image.priority",
+    "3": "layout.shift"
+  },
+  "semantic-markup-contracts": {
+    "1": "button.activate",
+    "2": "accessibility.keyboard",
+    "3": "accessibility.headings",
+    "4": "form.validity"
+  },
+  "ssr-hydration-mismatch": {
+    "1": "layout.hydrate",
+    "2": "layout.hydrate",
+    "3": "layout.hydrate"
+  },
+  "user-activation-contracts": {
+    "1": "button.activation",
+    "2": "button.activation",
+    "3": "integration.permission"
+  },
+  "view-transitions-contracts": {
+    "1": "navigation.animate",
+    "2": "navigation.animate",
+    "3": "dialog.transition"
+  },
+  "webview-bridge-pages": {
+    "1": "integration.bridge",
+    "2": "integration.resume",
+    "3": "integration.signin",
+    "4": "integration.host",
+    "5": "accessibility.reflow",
+    "6": "integration.chooser",
+    "7": "integration.payload",
+    "8": "integration.frame",
+    "9": "navigation.deep"
+  }
+}

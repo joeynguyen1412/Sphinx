@@ -2,9 +2,9 @@
   {
     "id": "carousel.stride",
     "kind": "check",
-    "given": "Multiple visible slides and step of one",
-    "when": "Advance one page",
-    "then": "Viewport moves by one slide and active page updates",
+    "given": "Carousel with several visible slides",
+    "when": "Advance with one, two and automatic page-sized steps",
+    "then": "Advance by configured count or visible page size",
     "source": "zag.carousel"
   },
   {
@@ -22,5 +22,125 @@
     "when": "Start primarily vertical touch over slide",
     "then": "Page scrolls without changing slide",
     "source": "niche.pointer-gesture-contracts"
+  },
+  {
+    "id": "carousel.route",
+    "kind": "check",
+    "given": "Several pages with direct controls",
+    "when": "Reach a page via controls, direct index, indicator and drag",
+    "then": "Visible slide, page and controls agree",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.tap",
+    "kind": "check",
+    "given": "Pointer on settled slide",
+    "when": "Release tiny drag",
+    "then": "Keep current page",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.resize",
+    "kind": "check",
+    "given": "Transition toward known page",
+    "when": "Resize content mid-drag or during settling",
+    "then": "Finish at intended destination",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.supersede",
+    "kind": "check",
+    "given": "Pending animation toward another page",
+    "when": "Interrupt settling with another gesture, indicator or repeated next action",
+    "then": "Final intent wins without stale animation",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.axis",
+    "kind": "check",
+    "given": "Direction and orientation configurable",
+    "when": "Navigate via wheel, arrows and controls in vertical and RTL modes",
+    "then": "Horizontal follows local direction, vertical stays top to bottom",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.limit",
+    "kind": "check",
+    "given": "Loop disabled",
+    "when": "Navigate beyond either non-looping end repeatedly",
+    "then": "Clamp page and disable unavailable action",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.configure",
+    "kind": "check",
+    "given": "Current index above zero",
+    "when": "Change orientation, direction, page size or stride away from start",
+    "then": "Preserve valid page or clamp and update navigation",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.wrap",
+    "kind": "check",
+    "given": "Loop enabled",
+    "when": "Move beyond either end with looping enabled",
+    "then": "Opposite end appears with synchronized indicator",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.hold",
+    "kind": "check",
+    "given": "Drag with snap points",
+    "when": "Pause mid-drag then release or reverse several times",
+    "then": "Each snap matches its indicator",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.keys",
+    "kind": "check",
+    "given": "Keyboard focus on indicators",
+    "when": "Use arrows and Home or End on indicators",
+    "then": "Reach adjacent and boundary pages",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.editor",
+    "kind": "check",
+    "given": "Text field inside slide",
+    "when": "Use arrows inside slide input",
+    "then": "Caret moves without changing page",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.insert",
+    "kind": "check",
+    "given": "Existing carousel at final slide",
+    "when": "Append slide then navigate to it",
+    "then": "New content appears once",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.persist",
+    "kind": "check",
+    "given": "Carousel inside retained dialog",
+    "when": "Reopen containing dialog with retained carousel state",
+    "then": "Last page remains visible",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.reveal",
+    "kind": "check",
+    "given": "Focusable controls on hidden or partial slides",
+    "when": "Tab into offscreen slide then compare pointer press in partially visible field",
+    "then": "Reveal keyboard target without hijacking pointer editing",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.jump",
+    "kind": "check",
+    "given": "Instant movement enabled",
+    "when": "Jump several pages with instant navigation enabled",
+    "then": "No intermediate pages are presented",
+    "source": "zag.carousel"
   }
 ]

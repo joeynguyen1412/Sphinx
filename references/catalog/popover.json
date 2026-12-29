@@ -18,9 +18,41 @@
   {
     "id": "popover.nested",
     "kind": "check",
-    "given": "Parent and child dismiss outside",
-    "when": "Click outside both",
-    "then": "Both close without reopening each other",
+    "given": "Sibling and nested popovers including supported document boundaries",
+    "when": "Switch siblings then interact inside nested child and click outside both",
+    "then": "Siblings replace each other while nested interaction retains parent until dismissal",
     "source": "zag.popover-siblings"
+  },
+  {
+    "id": "popover.focus",
+    "kind": "check",
+    "given": "Configurable initial focus",
+    "when": "Open with autofocus enabled and disabled",
+    "then": "Only enabled mode moves focus inside",
+    "source": "zag.popover"
+  },
+  {
+    "id": "popover.toggle",
+    "kind": "check",
+    "given": "Dismissible popup",
+    "when": "Use Enter, Escape, trigger and close button",
+    "then": "One visibility transition per action",
+    "source": "zag.popover"
+  },
+  {
+    "id": "popover.trap",
+    "kind": "check",
+    "given": "Modal popup with one or more controls",
+    "when": "Tab forward and back in modal mode with one or many stops",
+    "then": "Focus stays inside",
+    "source": "zag.popover"
+  },
+  {
+    "id": "popover.label",
+    "kind": "check",
+    "given": "Title and description supplied",
+    "when": "Reopen titled content",
+    "then": "Name and description resolve to current nodes",
+    "source": "zag.popover"
   }
 ]

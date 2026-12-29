@@ -2,9 +2,9 @@
   {
     "id": "date-input.segment",
     "kind": "check",
-    "given": "Segmented date with placeholder",
-    "when": "Clear year then decrement",
-    "then": "New year uses configured fallback without restoring stale draft",
+    "given": "Cleared or unfilled year, month, day, hour or minute with configured fallback",
+    "when": "Increment and decrement each missing part after earlier edits and changes to baseline",
+    "then": "Use current placeholder as base without restoring stale edits",
     "source": "zag.date-input"
   },
   {
@@ -13,6 +13,158 @@
     "given": "Valid date in a long month",
     "when": "Change month to February",
     "then": "No impossible date silently submitted",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.focus",
+    "kind": "check",
+    "given": "Separate editable segments",
+    "when": "Click a segment then outside",
+    "then": "Only chosen segment gains focus then all lose it",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.arrows",
+    "kind": "check",
+    "given": "At least two segments",
+    "when": "Move horizontally across segments and past endpoints",
+    "then": "Focus stops at outer edges",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.advance",
+    "kind": "check",
+    "given": "Known local segment order",
+    "when": "Enter complete date and repeat with unambiguous single digits",
+    "then": "Advance as each segment completes and commit correct date",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.backspace",
+    "kind": "check",
+    "given": "Partial and complete segment values",
+    "when": "Delete partial, complete and empty segments then retype",
+    "then": "Remove digits or clear according to edit state and move back only from empty",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.extrema",
+    "kind": "check",
+    "given": "Segment with fixed bounds",
+    "when": "Press Home and End on segment",
+    "then": "Reach allowed extremes",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.reject",
+    "kind": "check",
+    "given": "Numeric segment focused",
+    "when": "Enter letters in numeric segment",
+    "then": "Draft stays numeric",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.precision",
+    "kind": "check",
+    "given": "Editable time precision",
+    "when": "Change between day, hour, minute and second precision",
+    "then": "Common segments and existing date survive",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.era",
+    "kind": "check",
+    "given": "Calendar supports explicit eras",
+    "when": "Decrement across era boundary then type supported era initial",
+    "then": "Display uses valid era year and underlying chronology stays continuous",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.base",
+    "kind": "check",
+    "given": "Configured fallback date",
+    "when": "Complete, partially type and erase date",
+    "then": "Configured placeholder date remains independent",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.isolate",
+    "kind": "check",
+    "given": "Month and day already entered",
+    "when": "Replace or erase year including boundary steps and blur",
+    "then": "Only edited segment changes and draft immediately visible",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.rebase",
+    "kind": "check",
+    "given": "Partly entered date",
+    "when": "Update placeholder mid-entry",
+    "then": "Untouched fields use new base without losing typed parts",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.padding",
+    "kind": "check",
+    "given": "Optional leading zero format",
+    "when": "Toggle zero padding for single digit dates",
+    "then": "Rendered width follows setting without value change",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.paste",
+    "kind": "check",
+    "given": "Date paste enabled",
+    "when": "Paste valid ISO date then malformed text",
+    "then": "Valid date commits and rejected paste preserves it",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.range",
+    "kind": "check",
+    "given": "Start and end groups",
+    "when": "Cross from range start to end by typing or Right then backspace from empty end",
+    "then": "Focus crosses boundary in intended direction",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.group",
+    "kind": "check",
+    "given": "Two range endpoints",
+    "when": "Focus each endpoint then leave",
+    "then": "Only current endpoint shows focus and neither after exit",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.clock",
+    "kind": "check",
+    "given": "Configurable hour cycle",
+    "when": "Enter morning and evening, toggle with arrows and switch hour cycles",
+    "then": "Preserve instant and show day period only in twelve-hour mode",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.zone",
+    "kind": "check",
+    "given": "Visible time zone segment",
+    "when": "Navigate to zone segment and toggle its visibility",
+    "then": "Correct read-only zone label participates only when shown",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.clamp",
+    "kind": "check",
+    "given": "Blur clamping enabled",
+    "when": "Enter out-of-bounds dates with blur clamping",
+    "then": "Editing stays possible before blur applies limit",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.exit",
+    "kind": "check",
+    "given": "Completed segment before another field",
+    "when": "Tab after typing",
+    "then": "Focus stays outside",
     "source": "zag.date-input"
   }
 ]

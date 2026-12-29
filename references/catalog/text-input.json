@@ -38,5 +38,13 @@
     "when": "Use Korean and long German strings at narrow width",
     "then": "Text stays readable without clipping actions",
     "source": "ime"
+  },
+  {
+    "id": "text-input.entry",
+    "kind": "check",
+    "given": "Editable text field with supported characters",
+    "when": "Enter, replace and blur a sample",
+    "then": "Visible and submitted text match latest permitted value",
+    "source": "webuiproof"
   }
 ]

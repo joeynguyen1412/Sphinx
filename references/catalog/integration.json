@@ -1,0 +1,106 @@
+[
+  {
+    "id": "integration.routes",
+    "kind": "check",
+    "given": "UI command has multiple service entry points",
+    "when": "Exercise supported and invalid fixture selections through each path",
+    "then": "Same routing restrictions and consistent user-facing result across paths",
+    "source": "niche.bff-proxy-security-contracts"
+  },
+  {
+    "id": "integration.multipart",
+    "kind": "check",
+    "given": "Upload form has configured limits",
+    "when": "Submit valid and over-limit combinations of files and fields to test endpoint",
+    "then": "Valid form arrives intact and unsupported payload shows actionable failure",
+    "source": "niche.bff-proxy-security-contracts"
+  },
+  {
+    "id": "integration.quota",
+    "kind": "check",
+    "given": "Command has shared usage ceiling",
+    "when": "Use controlled quota fixtures from two sessions",
+    "then": "Consistent limit feedback without duplicate fulfillment",
+    "source": "niche.bff-proxy-security-contracts"
+  },
+  {
+    "id": "integration.assets",
+    "kind": "check",
+    "given": "Optional external widget",
+    "when": "Simulate unavailable or disallowed dependency",
+    "then": "Affected feature reports unavailable and unrelated controls remain usable",
+    "source": "niche.frontend-security-baseline"
+  },
+  {
+    "id": "integration.frame",
+    "kind": "check",
+    "given": "Embedded panel negotiates state with parent",
+    "when": "Load each side first, resize and remount",
+    "then": "One initialization per mount, stable geometry and messages scoped to current panel",
+    "source": "niche.iframe-embed-contracts"
+  },
+  {
+    "id": "integration.permission",
+    "kind": "check",
+    "given": "Embedded feature requires permission",
+    "when": "Try granted, denied and unsupported contexts",
+    "then": "Blocked capability has visible fallback and no false success",
+    "source": "niche.iframe-embed-contracts"
+  },
+  {
+    "id": "integration.bridge",
+    "kind": "check",
+    "given": "Native host sends asynchronous completion",
+    "when": "Simulate success, cancellation and failure",
+    "then": "Pending state resolves once from actual host result",
+    "source": "niche.iframe-embed-contracts"
+  },
+  {
+    "id": "integration.resume",
+    "kind": "check",
+    "given": "Embedded page suspended or recreated",
+    "when": "Return from background in both states",
+    "then": "Page becomes interactive with restored or explicitly reset state",
+    "source": "niche.frontend-report-triage"
+  },
+  {
+    "id": "integration.signin",
+    "kind": "check",
+    "given": "Embedded sign-in needs external browser",
+    "when": "Start login and return via callback",
+    "then": "Session resumes once in originating context",
+    "source": "niche.webview-bridge-pages"
+  },
+  {
+    "id": "integration.host",
+    "kind": "check",
+    "given": "Feature available only in native container",
+    "when": "Open same page in host and ordinary browser",
+    "then": "Action uses available integration or browser fallback",
+    "source": "niche.webview-bridge-pages"
+  },
+  {
+    "id": "integration.chooser",
+    "kind": "check",
+    "given": "File or link action in embedded page",
+    "when": "Invoke chooser and new-window action then return",
+    "then": "Requested host surface opens once or clear fallback appears",
+    "source": "niche.webview-bridge-pages"
+  },
+  {
+    "id": "integration.payload",
+    "kind": "check",
+    "given": "Embedded view receives a long record",
+    "when": "Open a record beyond ordinary URL length",
+    "then": "Full content arrives without exposing raw record in navigation history",
+    "source": "niche.webview-bridge-pages"
+  },
+  {
+    "id": "integration.payment",
+    "kind": "check",
+    "given": "Payment UI uses provider-owned fields",
+    "when": "Render in sandbox and simulate completion or failure",
+    "then": "Host receives documented status and opaque reference only, without claiming compliance",
+    "source": "niche.payment-page-client-security"
+  }
+]

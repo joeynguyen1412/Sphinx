@@ -14,5 +14,37 @@
     "when": "Open on A then B",
     "then": "Only B is current and commands target B",
     "source": "zag.context-menu-multiple-trigger"
+  },
+  {
+    "id": "context-menu.position",
+    "kind": "check",
+    "given": "Eligible pointer target",
+    "when": "Right-click twice at same point",
+    "then": "One menu anchored at invocation position",
+    "source": "zag.context-menu"
+  },
+  {
+    "id": "context-menu.keyboard",
+    "kind": "check",
+    "given": "Keyboard-invoked command list",
+    "when": "Arrow between commands then select or Escape",
+    "then": "Return focus to invoking control",
+    "source": "zag.context-menu"
+  },
+  {
+    "id": "context-menu.focus",
+    "kind": "check",
+    "given": "Menu with asynchronous focus restoration",
+    "when": "Dismiss onto another control or reopen before restoration",
+    "then": "Latest focus target wins",
+    "source": "zag.context-menu"
+  },
+  {
+    "id": "context-menu.close",
+    "kind": "check",
+    "given": "Menu opened by secondary click",
+    "when": "Left-click outside or Escape",
+    "then": "Menu closes",
+    "source": "zag.context-menu-multiple-trigger"
   }
 ]

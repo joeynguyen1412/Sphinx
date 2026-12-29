@@ -2,9 +2,9 @@
   {
     "id": "button.control",
     "kind": "check",
-    "given": "Named command",
-    "when": "Navigate from both directions and request details",
-    "then": "Button role and name match action",
+    "given": "Named command with visible text",
+    "when": "Navigate from both directions and inspect screen reader details",
+    "then": "Name and button role match action without redundant labeling",
     "source": "aria-at.command-button"
   },
   {
@@ -13,6 +13,70 @@
     "given": "Reaction paired with count",
     "when": "Activate then undo",
     "then": "Selected indicator and displayed count return together",
+    "source": "webuiproof"
+  },
+  {
+    "id": "button.variant",
+    "kind": "check",
+    "given": "Mutually exclusive appearances",
+    "when": "Change variant while pending and disabled",
+    "then": "Only current appearance applies and interaction constraints remain intact",
+    "source": "niche.component-extraction-judgment"
+  },
+  {
+    "id": "button.activate",
+    "kind": "check",
+    "given": "Form action with keyboard access",
+    "when": "Activate using Space, Enter and implicit form submission",
+    "then": "Each supported path runs intended action once",
+    "source": "niche.semantic-markup-contracts"
+  },
+  {
+    "id": "button.activation",
+    "kind": "check",
+    "given": "Browser command may require user activation",
+    "when": "Invoke directly and after delayed work in supported browsers",
+    "then": "No false success when blocked and retry offered through user action",
+    "source": "niche.user-activation-contracts"
+  },
+  {
+    "id": "button.run",
+    "kind": "check",
+    "given": "A command is available for a valid fixture",
+    "when": "Activate once then await a terminal state",
+    "then": "One matching operation starts and result or recoverable failure replaces pending state",
+    "source": "webuiproof"
+  },
+  {
+    "id": "button.share",
+    "kind": "check",
+    "given": "Shareable item selected",
+    "when": "Open share action then cancel or complete",
+    "then": "Share target references selected item and cancellation does not report completion",
+    "source": "webuiproof"
+  },
+  {
+    "id": "button.purchase",
+    "kind": "check",
+    "given": "Sandbox confirmation flow",
+    "when": "Begin transaction, inspect summary, cancel then confirm once with test provider",
+    "then": "Only confirmation creates one test record with selected details",
+    "source": "webuiproof"
+  },
+  {
+    "id": "button.follow",
+    "kind": "check",
+    "given": "Account or item can be followed",
+    "when": "Follow then unfollow",
+    "then": "Control state and membership agree after refresh",
+    "source": "webuiproof"
+  },
+  {
+    "id": "button.vote",
+    "kind": "check",
+    "given": "Single vote allowed per fixture",
+    "when": "Choose answer then cast vote",
+    "then": "Chosen count and total update once without duplicate credit",
     "source": "webuiproof"
   }
 ]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "storage.upgrade",
+    "kind": "check",
+    "given": "Older tab or worker retains a database connection",
+    "when": "Start an upgrade then release previous client",
+    "then": "Blocked state recoverable and saved data survives upgrade",
+    "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "storage.commit",
+    "kind": "check",
+    "given": "Write can abort after initial request succeeds",
+    "when": "Abort transaction then retry successfully",
+    "then": "Saved indicator appears only after completed transaction",
+    "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "storage.recover",
+    "kind": "check",
+    "given": "Local-only records with persistence enabled",
+    "when": "Clear local data in disposable profile then reopen",
+    "then": "UI distinguishes missing local copies from backed-up records",
+    "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "storage.offline",
+    "kind": "check",
+    "given": "Cached app with versioned resources",
+    "when": "Visit offline then reconnect after content changes",
+    "then": "Offline limitations visible and fresh content replaces stale version",
+    "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "storage.private",
+    "kind": "check",
+    "given": "Two synthetic profiles on one device",
+    "when": "Switch profiles then sign out and revisit cached views",
+    "then": "Private state isolated while device-wide consent stays intact",
+    "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "storage.concurrent",
+    "kind": "check",
+    "given": "Two editors modify same saved record",
+    "when": "Delay first update until second completes",
+    "then": "Conflict resolved by agreed policy without silent overwrite",
+    "source": "niche.browser-storage-durability-contracts"
+  }
+]

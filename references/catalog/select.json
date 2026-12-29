@@ -10,25 +10,25 @@
   {
     "id": "select.sync",
     "kind": "check",
-    "given": "Parent controls selection",
-    "when": "Set new value externally then open",
-    "then": "Trigger and selected option match new value",
+    "given": "Parent or native form owns selection",
+    "when": "Reject a choice, update externally and simulate supported autofill",
+    "then": "Trigger, submitted value and selected option agree with latest accepted ID",
     "source": "zag.select"
   },
   {
     "id": "select.blur",
     "kind": "check",
     "given": "Explicit confirmation required",
-    "when": "Highlight another choice and Tab out",
-    "then": "Closes without committing highlight",
+    "when": "Highlight a different option then Tab out, click outside or press Escape in separate runs",
+    "then": "Popup closes without committing highlight",
     "source": "zag.select"
   },
   {
     "id": "select.type",
     "kind": "check",
-    "given": "Unique prefixes",
-    "when": "Type last option prefix in open list",
-    "then": "Last option becomes active",
+    "given": "List supports prefix navigation",
+    "when": "Type matching prefixes repeatedly across groups, including Space during and after timeout",
+    "then": "Cycle visible matches in order, treating Space as text only during search",
     "source": "zag.select"
   },
   {
@@ -38,5 +38,61 @@
     "when": "Press Escape three times",
     "then": "Close list then inner then outer with correct focus return",
     "source": "zag.select-nested-dialog"
+  },
+  {
+    "id": "select.choose",
+    "kind": "check",
+    "given": "Several options with distinct IDs",
+    "when": "Choose a nondefault option",
+    "then": "Trigger and dependent view reflect selected ID",
+    "source": "webuiproof"
+  },
+  {
+    "id": "select.clear",
+    "kind": "check",
+    "given": "Clearable selection",
+    "when": "Reopen then clear or toggle selected option in deselectable mode",
+    "then": "Value clears and trigger regains focus",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.arrows",
+    "kind": "check",
+    "given": "Multiple enabled choices",
+    "when": "Open from both ends and navigate by hover, arrows, Home and End",
+    "then": "Highlight follows direction and wraps only when configured",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.confirm",
+    "kind": "check",
+    "given": "Keyboard selection and configurable dismissal",
+    "when": "Open and confirm via Space and Enter",
+    "then": "One choice commits and configured dismissal applies",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.multi",
+    "kind": "check",
+    "given": "Multiple selections allowed",
+    "when": "Toggle two choices then remove one",
+    "then": "Other choice remains",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.pointer",
+    "kind": "check",
+    "given": "Scroll area beneath stationary cursor",
+    "when": "Navigate under resting pointer then move it",
+    "then": "Only real pointer movement changes keyboard highlight",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.locked",
+    "kind": "check",
+    "given": "Some choices become unavailable",
+    "when": "Open with disabled choice then disable active item before confirmation",
+    "then": "Skip locked items without accidental selection",
+    "source": "zag.select"
   }
 ]

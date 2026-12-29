@@ -42,9 +42,9 @@
   {
     "id": "dialog.motion",
     "kind": "check",
-    "given": "Reduced motion removes transitions",
-    "when": "Dismiss",
-    "then": "Focus and scroll recover without transition events",
+    "given": "Reduced motion or cancelled exit animation",
+    "when": "Dismiss without waiting for transition events",
+    "then": "Focus and scroll recover even when no end event fires",
     "source": "overlay"
   },
   {
@@ -66,17 +66,17 @@
   {
     "id": "dialog.owner",
     "kind": "check",
-    "given": "Shared dialog has two launchers",
-    "when": "Open from second using Enter then dismiss",
-    "then": "Focus returns to second",
+    "given": "Shared dialog launched from multiple controls",
+    "when": "Open by click, Enter and Space from different controls then dismiss",
+    "then": "Only active launcher signals expansion and receives restored focus",
     "source": "zag.dialog-multiple-trigger"
   },
   {
     "id": "dialog.tab",
     "kind": "check",
-    "given": "Modal defers initial focus",
-    "when": "Tab into its controls",
-    "then": "Focus cannot reach background",
+    "given": "Modal deliberately suppresses initial focus",
+    "when": "Open then Tab and dismiss by Escape",
+    "then": "Opening skips autofocus while keyboard containment and dismissal still work",
     "source": "zag.dialog-no-initial-focus"
   },
   {
@@ -106,9 +106,9 @@
   {
     "id": "dialog.boundary",
     "kind": "check",
-    "given": "Nested modal",
-    "when": "Navigate past both ends with screen reader",
-    "then": "Parent content stays outside active reading context",
+    "given": "Single and nested modal with screen reader",
+    "when": "Read to both boundaries and try continuing beyond each",
+    "then": "Focus remains in active reading context without exposing background",
     "source": "aria-at.modal-dialog"
   },
   {
@@ -118,5 +118,61 @@
     "when": "Reopen before completion",
     "then": "Old cleanup cannot remove reopened content",
     "source": "niche.css-transition-animation-contracts"
+  },
+  {
+    "id": "dialog.dismiss",
+    "kind": "check",
+    "given": "Closable modal open",
+    "when": "Press Escape or use keyboard close control",
+    "then": "Modal dismissed and focus restored to a valid invoker",
+    "source": "zag.dialog"
+  },
+  {
+    "id": "dialog.start",
+    "kind": "check",
+    "given": "Explicit focus destination configured",
+    "when": "Open outer and nested modals",
+    "then": "Configured close action or field receives focus only in foreground layer",
+    "source": "zag.dialog"
+  },
+  {
+    "id": "dialog.open",
+    "kind": "check",
+    "given": "An action reveals supplementary content",
+    "when": "Activate from a known item",
+    "then": "One correctly named panel appears with relevant details and usable dismissal",
+    "source": "webuiproof"
+  },
+  {
+    "id": "dialog.parent",
+    "kind": "check",
+    "given": "Child action may close entire stack",
+    "when": "Close parent from child action",
+    "then": "Both layers leave without stranded focus",
+    "source": "zag.dialog"
+  },
+  {
+    "id": "dialog.portal",
+    "kind": "check",
+    "given": "Portal attached outside modal DOM subtree",
+    "when": "Open portalled menu inside modal",
+    "then": "Menu remains accessible while background stays hidden",
+    "source": "zag.dialog"
+  },
+  {
+    "id": "dialog.return",
+    "kind": "check",
+    "given": "Modeless layer with return target",
+    "when": "Dismiss via Escape, close control or nonfocusable backdrop",
+    "then": "Restore invoker focus",
+    "source": "zag.dialog-non-modal"
+  },
+  {
+    "id": "dialog.notify",
+    "kind": "check",
+    "given": "Visibility notifications enabled",
+    "when": "Repeat identical visibility requests",
+    "then": "Emit once per effective transition",
+    "source": "zag.dialog-set-open"
   }
 ]

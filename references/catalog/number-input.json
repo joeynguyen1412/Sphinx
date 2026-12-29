@@ -16,9 +16,9 @@
   {
     "id": "number-input.readonly",
     "kind": "check",
-    "given": "Read-only value is 1.234",
+    "given": "Read-only value outside display precision or bounds",
     "when": "Focus then blur",
-    "then": "No rounded value is written",
+    "then": "No rounding or clamping writes back",
     "source": "zag.number-input"
   },
   {
@@ -99,7 +99,7 @@
     "kind": "check",
     "given": "Comma decimal locale with step 0.1",
     "when": "Commit 12,5 then blur",
-    "then": "Numeric 12.5 commits once",
+    "then": "Numeric 12.5 commits once without additional blur write",
     "source": "werewolf.number-input"
   },
   {
@@ -374,9 +374,9 @@
   {
     "id": "number-input.activation",
     "kind": "check",
-    "given": "Both step controls available",
-    "when": "Click each briefly, tap and invoke without pointer",
-    "then": "One step in requested direction per activation",
+    "given": "Stepper enabled",
+    "when": "Use brief clicks, taps and pointerless activation for both directions",
+    "then": "Exactly one configured increment or decrement per activation",
     "source": "werewolf.number-input",
     "variants": {
       "suite": "number-input",
@@ -391,8 +391,8 @@
   {
     "id": "number-input.cadence",
     "kind": "check",
-    "given": "Repeat enabled",
-    "when": "Hold across configured delay and two intervals then release",
+    "given": "Auto-repeat in both directions",
+    "when": "Hold each across configured delay and two intervals then release",
     "then": "No early step, one per tick and no release increment",
     "source": "werewolf.number-input",
     "variants": {
@@ -860,9 +860,65 @@
   {
     "id": "number-input.money",
     "kind": "check",
-    "given": "Decimal currency values",
-    "when": "Add 0.10 and 0.20 then save and reload",
-    "then": "Amount remains exactly 0.30 in configured currency",
+    "given": "Decimal currency with explicit rounding rule",
+    "when": "Total fractional prices including 0.10 and 0.20, then save and reopen",
+    "then": "Use agreed line or invoice rounding and preserve exact 0.30 sum for the two-price example",
     "source": "niche.money-and-precision-contracts"
+  },
+  {
+    "id": "number-input.key-step",
+    "kind": "check",
+    "given": "Step control focused",
+    "when": "Increment and decrement via arrows before and after Enter",
+    "then": "Exactly one configured step per supported key",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.increments",
+    "kind": "check",
+    "given": "Custom small and large steps",
+    "when": "Use large and small modifier steps with custom increments",
+    "then": "Advance by configured amount",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.numeric",
+    "kind": "check",
+    "given": "Signed decimal values allowed",
+    "when": "Enter signed integers, decimals and zero after clearing",
+    "then": "Commit corresponding finite value",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.format",
+    "kind": "check",
+    "given": "Display formatter enabled",
+    "when": "Commit via Enter and blur",
+    "then": "Display uses configured formatting",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.syntax",
+    "kind": "check",
+    "given": "Numeric grammar enforced",
+    "when": "Mix letters, leading zeros and repeated decimal separators",
+    "then": "Only supported syntax can become a numeric value",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.replace",
+    "kind": "check",
+    "given": "Editable decimal with text selection",
+    "when": "Replace whole number or selected fractional digits with valid then invalid text",
+    "then": "Preserve untouched digits and apply validation to replacement",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.delete",
+    "kind": "check",
+    "given": "Signed decimal with leading zero",
+    "when": "Delete or backspace around sign, separator and leading zero",
+    "then": "Remove intended character and retain editable remainder",
+    "source": "zag.number-input"
   }
 ]

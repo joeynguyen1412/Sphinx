@@ -2,9 +2,9 @@
   {
     "id": "image-cropper.bounds",
     "kind": "check",
-    "given": "Crop rectangle near image edge",
-    "when": "Drag beyond image then resize",
-    "then": "Selection stays inside image",
+    "given": "Resizable selection near image edge",
+    "when": "Move and resize via supported handles and keyboard in both text directions",
+    "then": "Respect physical direction, image boundary and minimum and maximum dimensions",
     "source": "zag.image-cropper"
   },
   {
@@ -13,6 +13,62 @@
     "given": "Aspect ratio locked",
     "when": "Resize using a corner",
     "then": "Result preserves ratio",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.viewport",
+    "kind": "check",
+    "given": "Image larger than viewport",
+    "when": "Pan and change zoom by wheel, keys and external control",
+    "then": "Image moves or scales beneath selection without losing alignment",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.transform",
+    "kind": "check",
+    "given": "Asymmetric image and visible crop",
+    "when": "Rotate, flip axes, reset one then export",
+    "then": "Output orientation and crop match preview",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.step",
+    "kind": "check",
+    "given": "Adjustable keyboard resize increments",
+    "when": "Resize by keyboard with larger-step modifiers",
+    "then": "Each modifier applies its configured increment",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.fixed",
+    "kind": "check",
+    "given": "Fixed selection mode",
+    "when": "With fixed frame try resizing and panning by arrows in both directions",
+    "then": "Frame stays fixed and image moves under keyboard control",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.handles",
+    "kind": "check",
+    "given": "Resizable rectangle away from bounds",
+    "when": "Grow and shrink from each side and corner",
+    "then": "Dragged edges move and opposite anchors stay fixed",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.rect",
+    "kind": "check",
+    "given": "Programmatic rectangle support",
+    "when": "Programmatically set a rectangle then fill available space",
+    "then": "Requested crop fits viewport without changing pan or zoom",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.responsive",
+    "kind": "check",
+    "given": "Responsive container and constrained selection",
+    "when": "Repeatedly grow and shrink viewport",
+    "then": "Scale crop proportionally within current ratio and size limits",
     "source": "zag.image-cropper"
   }
 ]

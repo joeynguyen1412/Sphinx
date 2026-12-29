@@ -30,5 +30,37 @@
     "when": "Compare legend with rendered points",
     "then": "Series labels and marks use consistent mapping",
     "source": "webuiproof"
+  },
+  {
+    "id": "chart.points",
+    "kind": "check",
+    "given": "Known series with timestamps and values",
+    "when": "Compare plotted positions and labels with source",
+    "then": "Correct samples, scale and category order represented",
+    "source": "webuiproof"
+  },
+  {
+    "id": "chart.inspect",
+    "kind": "check",
+    "given": "Chart with distinct points",
+    "when": "Inspect multiple points using available interactions",
+    "then": "Tooltip follows target with associated label and formatted value",
+    "source": "webuiproof"
+  },
+  {
+    "id": "chart.breakdown",
+    "kind": "check",
+    "given": "Categories partition a known total",
+    "when": "Compare legend, segment proportions and totals",
+    "then": "Labels, values and proportions reconcile with dataset",
+    "source": "webuiproof"
+  },
+  {
+    "id": "chart.sync",
+    "kind": "check",
+    "given": "Several visualizations share selected record",
+    "when": "Select another record in one view",
+    "then": "Linked panels and graph switch to same scope",
+    "source": "webuiproof"
   }
 ]

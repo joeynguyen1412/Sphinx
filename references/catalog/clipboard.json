@@ -6,5 +6,13 @@
     "when": "Copy distinct text",
     "then": "Clipboard matches source and success feedback appears",
     "source": "zag.clipboard"
+  },
+  {
+    "id": "clipboard.failure",
+    "kind": "check",
+    "given": "Clipboard access unavailable",
+    "when": "Attempt copy",
+    "then": "Show recovery path without success feedback",
+    "source": "niche.download-export-safety"
   }
 ]

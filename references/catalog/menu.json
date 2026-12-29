@@ -10,9 +10,9 @@
   {
     "id": "menu.end",
     "kind": "check",
-    "given": "Scrollable menu under stationary pointer",
-    "when": "Press End",
-    "then": "Last eligible item stays active after scroll",
+    "given": "Scrollable menu beneath stationary pointer",
+    "when": "Use End or prefix navigation then physically move pointer",
+    "then": "Scrolling preserves keyboard highlight until real pointer motion",
     "source": "zag.menu"
   },
   {
@@ -58,25 +58,25 @@
   {
     "id": "menu.owner",
     "kind": "check",
-    "given": "Menu shared across rows",
-    "when": "Launch from second and select",
-    "then": "Action belongs to second row",
+    "given": "Two launchers share commands",
+    "when": "Switch launcher, activate by pointer or keyboard and dismiss",
+    "then": "Position, expanded state, action target and return focus follow active launcher",
     "source": "zag.menu-multiple-trigger"
   },
   {
     "id": "menu.child",
     "kind": "check",
-    "given": "Submenu open",
-    "when": "Escape once",
-    "then": "Parent remains and focus returns to submenu trigger",
+    "given": "Parent menu with submenu",
+    "when": "Open using supported focus, activation and directional keys then return by Left or Escape",
+    "then": "Only child closes and parent trigger is restored",
     "source": "zag.menu-nested"
   },
   {
     "id": "menu.check",
     "kind": "check",
-    "given": "Checkbox command",
-    "when": "Select twice",
-    "then": "State toggles in both directions",
+    "given": "Menu includes checkbox and exclusive radio commands",
+    "when": "Activate each by pointer and keyboard twice",
+    "then": "Checkbox toggles independently and radio set retains one selection",
     "source": "zag.menu-option"
   },
   {
@@ -94,5 +94,61 @@
     "when": "Open, move across enabled and disabled options then close with screen reader",
     "then": "Expanded state, active label and unavailable state conveyed",
     "source": "aria-at.menu-button-actions"
+  },
+  {
+    "id": "menu.read-toggle",
+    "kind": "check",
+    "given": "Checkable and radio menu commands",
+    "when": "Read before and after changing state",
+    "then": "Command type and checked status announced without losing menu context",
+    "source": "aria-at.menubar-editor"
+  },
+  {
+    "id": "menu.navigate",
+    "kind": "check",
+    "given": "Commands include hidden entries",
+    "when": "Search or arrow past hidden items then confirm",
+    "then": "Only visible eligible action runs",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.leave",
+    "kind": "check",
+    "given": "Item highlighted by hover",
+    "when": "Leave item with pointer",
+    "then": "Clear hover highlight",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.toggle",
+    "kind": "check",
+    "given": "Closed menu",
+    "when": "Click trigger twice",
+    "then": "Open then dismiss",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.links",
+    "kind": "check",
+    "given": "Navigable link commands",
+    "when": "Activate link by Enter with and without platform modifier",
+    "then": "Navigate once using expected browsing context",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.targets",
+    "kind": "check",
+    "given": "Custom focus policy",
+    "when": "Configure explicit initial and return targets then suppress initial focus",
+    "then": "Respect configured destinations on open and close",
+    "source": "zag.menu-initial-final-focus"
+  },
+  {
+    "id": "menu.transit",
+    "kind": "check",
+    "given": "Submenu next to sibling commands",
+    "when": "Hover toward child across siblings then return and leave",
+    "then": "Pointer corridor keeps intended submenu open until definite departure",
+    "source": "zag.menu-nested"
   }
 ]

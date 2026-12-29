@@ -6,5 +6,13 @@
     "when": "Tab through then attempt click",
     "then": "Trigger skipped and panel unchanged",
     "source": "zag.collapsible"
+  },
+  {
+    "id": "collapsible.toggle",
+    "kind": "check",
+    "given": "Toggle initially collapsed",
+    "when": "Click header twice",
+    "then": "Panel visibility and expanded state alternate",
+    "source": "zag.collapsible"
   }
 ]

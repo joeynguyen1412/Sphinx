@@ -6,5 +6,13 @@
     "when": "Navigate to link and query details",
     "then": "Purpose and link role available regardless of styling",
     "source": "aria-at.link-img-alt"
+  },
+  {
+    "id": "link.context",
+    "kind": "check",
+    "given": "Link opens another browsing context",
+    "when": "Activate via supported methods",
+    "then": "Correct destination opens and originating page stays intact",
+    "source": "niche.frontend-security-baseline"
   }
 ]

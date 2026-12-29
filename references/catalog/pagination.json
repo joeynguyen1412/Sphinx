@@ -12,7 +12,7 @@
     "kind": "check",
     "given": "Page 3 active",
     "when": "Activate Previous",
-    "then": "Page 2 becomes current",
+    "then": "Page 2 becomes current after one request",
     "source": "zag.pagination"
   },
   {
@@ -20,7 +20,7 @@
     "kind": "check",
     "given": "Five pages available",
     "when": "Choose page 4",
-    "then": "Only page 4 marked current",
+    "then": "Only page 4 is current after one request",
     "source": "zag.pagination"
   },
   {

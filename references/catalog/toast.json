@@ -2,9 +2,9 @@
   {
     "id": "toast.pause",
     "kind": "check",
-    "given": "Timed notification pauses on hover",
-    "when": "Hover beyond timeout then leave",
-    "then": "Stays visible during pause and expires after remaining time",
+    "given": "Multiple timed notifications with pause support",
+    "when": "Pause by hover or command, dismiss one then leave or resume",
+    "then": "Remaining notifications wait while paused then expire after remaining time",
     "source": "zag.toast"
   },
   {
@@ -14,5 +14,53 @@
     "when": "Remove each independently",
     "then": "Only present parts referenced by accessible attributes",
     "source": "zag.toast-conditional-content"
+  },
+  {
+    "id": "toast.focus",
+    "kind": "check",
+    "given": "Stack with keyboard shortcut",
+    "when": "Use region shortcut then close focused toast with Escape or button",
+    "then": "Focus moves to next surviving toast",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.isolation",
+    "kind": "check",
+    "given": "Notification above modal",
+    "when": "Interact with toast above dialog",
+    "then": "Dialog remains open",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.measure",
+    "kind": "check",
+    "given": "Content length changes",
+    "when": "Change content and wrapping without resizing window",
+    "then": "Stack reflows to measured heights",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.clear",
+    "kind": "check",
+    "given": "Multiple active entries",
+    "when": "Add error notification then dismiss all",
+    "then": "No notifications or announcement nodes remain",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.stack",
+    "kind": "check",
+    "given": "Collapsed stack with expansion",
+    "when": "Hover collapsed stack then insert and dismiss entries",
+    "then": "Expanded spacing maintained while pointer remains",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.direction",
+    "kind": "check",
+    "given": "Logical horizontal placement",
+    "when": "Switch text direction for logical edge placement",
+    "then": "Stack follows requested logical edge",
+    "source": "zag.toast"
   }
 ]

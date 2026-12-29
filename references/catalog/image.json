@@ -6,5 +6,37 @@
     "when": "Resize then inspect loaded image",
     "then": "Correct ratio and reserved layout survive source switch",
     "source": "niche.responsive-image-contracts"
+  },
+  {
+    "id": "image.priority",
+    "kind": "check",
+    "given": "Hero and secondary imagery",
+    "when": "Load with empty cache and inspect actual largest rendered asset",
+    "then": "Intended primary asset discovered promptly and downloaded without duplicates",
+    "source": "niche.core-web-vitals-performance-contracts"
+  },
+  {
+    "id": "image.content",
+    "kind": "check",
+    "given": "Media with known source and accessible fallback",
+    "when": "Load the view then inspect the asset",
+    "then": "Correct image, proportions and fallback belong to current record",
+    "source": "webuiproof"
+  },
+  {
+    "id": "image.preview",
+    "kind": "check",
+    "given": "Thumbnail with full-size action",
+    "when": "Open then close enlarged view",
+    "then": "Correct full image appears then context returns to thumbnail",
+    "source": "webuiproof"
+  },
+  {
+    "id": "image.caption",
+    "kind": "check",
+    "given": "Image has paired label or caption",
+    "when": "Inspect each item in a gallery",
+    "then": "Rendered media matches its description and placement",
+    "source": "webuiproof"
   }
 ]

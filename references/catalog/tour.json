@@ -2,9 +2,25 @@
   {
     "id": "tour.advance",
     "kind": "check",
-    "given": "Guided tour with labeled controls",
-    "when": "Activate next using keyboard",
-    "then": "Step content and anchor advance together",
+    "given": "Tour with localized controls and optional keyboard navigation",
+    "when": "Start, move in both directions and skip by visible labels and keys",
+    "then": "Content and target follow authorized navigation and skip ends tour",
+    "source": "zag.tour"
+  },
+  {
+    "id": "tour.dismiss",
+    "kind": "check",
+    "given": "Tour launched from focusable button",
+    "when": "Escape or close tour",
+    "then": "Restore launcher focus",
+    "source": "zag.tour"
+  },
+  {
+    "id": "tour.target",
+    "kind": "check",
+    "given": "Step targets may mount late",
+    "when": "Replace target, delay mount then exceed wait limit",
+    "then": "Reanchor to current node or exit cleanly after timeout",
     "source": "zag.tour"
   }
 ]

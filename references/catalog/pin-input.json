@@ -2,17 +2,81 @@
   {
     "id": "pin-input.paste",
     "kind": "check",
-    "given": "Multi-slot code input",
-    "when": "Paste full valid code at first slot",
-    "then": "Digits distributed in order with one completion",
+    "given": "Code supports formatted paste",
+    "when": "Paste from start and middle, including separators and excess digits",
+    "then": "Apply configured sanitation, preserve preceding slots and stop at capacity",
     "source": "zag.pin-input"
   },
   {
     "id": "pin-input.return",
     "kind": "check",
-    "given": "Partially filled code with one tab stop",
-    "when": "Tab out then Shift+Tab back",
-    "then": "Focus returns to next insertion point",
+    "given": "One tab stop for the code group",
+    "when": "Tab out then Shift+Tab back with partial and full codes",
+    "then": "Skip remaining slots on exit and return to insertion point or final filled slot",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.hints",
+    "kind": "check",
+    "given": "Grouped input on mobile",
+    "when": "Inspect filled and empty slots with mobile keyboard",
+    "then": "Group name, occupied state and next or done affordance match position",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.edit",
+    "kind": "check",
+    "given": "Partially filled slots",
+    "when": "Type into empty and filled slots including repeated character",
+    "then": "One character per slot and advance exactly once",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.remove",
+    "kind": "check",
+    "given": "Code with removable characters",
+    "when": "Delete, cut or backspace occupied and empty slots at boundaries",
+    "then": "Apply configured compaction without holes or focus underflow",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.navigate",
+    "kind": "check",
+    "given": "Partially filled code in both directions",
+    "when": "Click beyond partial entry then use arrows and boundary shortcuts in LTR and RTL",
+    "then": "Reach valid edit positions only with direction-aware movement",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.sync",
+    "kind": "check",
+    "given": "Controlled code entry",
+    "when": "Set, partially clear and reset from parent then resume typing",
+    "then": "Slots and insertion point follow accepted value",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.filter",
+    "kind": "check",
+    "given": "Character restrictions active",
+    "when": "Enter disallowed characters in numeric and letter modes",
+    "then": "Invalid input neither advances nor completes",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.blur",
+    "kind": "check",
+    "given": "Automatic blur enabled",
+    "when": "Finish typing or paste then leave immediately",
+    "then": "Auto-blur runs only on completion without reclaiming focus",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.submit",
+    "kind": "check",
+    "given": "Optional and required codes with known length",
+    "when": "Submit empty, incomplete and complete codes in required and optional modes",
+    "then": "Only complete or optional empty values submit and auto-submit runs once",
     "source": "zag.pin-input"
   }
 ]

@@ -6,5 +6,37 @@
     "when": "Drag divider beyond both limits",
     "then": "Both minima respected and total width preserved",
     "source": "zag.splitter"
+  },
+  {
+    "id": "splitter.pointer",
+    "kind": "check",
+    "given": "Narrow resize target",
+    "when": "Drag past boundary then cancel and move again",
+    "then": "Only active pointer changes size and cancellation ends capture",
+    "source": "niche.pointer-gesture-contracts"
+  },
+  {
+    "id": "splitter.keyboard",
+    "kind": "check",
+    "given": "Splitter supports keyboard adjustment",
+    "when": "Tab to handle then use arrows in both layouts",
+    "then": "Relevant pane resizes along configured axis and retains focus",
+    "source": "zag.splitter"
+  },
+  {
+    "id": "splitter.orientation",
+    "kind": "check",
+    "given": "Vertical or horizontal panel layout",
+    "when": "Inspect handle and available movement at bounds including RTL",
+    "then": "Separator orientation and cursor match permitted movement",
+    "source": "zag.splitter"
+  },
+  {
+    "id": "splitter.nested",
+    "kind": "check",
+    "given": "Nested pane layout",
+    "when": "Resize outer panes around inner splitter",
+    "then": "Inner proportions remain coherent",
+    "source": "zag.splitter"
   }
 ]

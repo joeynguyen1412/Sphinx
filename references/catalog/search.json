@@ -14,5 +14,21 @@
     "when": "Submit then edit query",
     "then": "Empty feedback clears when results return",
     "source": "webuiproof"
+  },
+  {
+    "id": "search.results",
+    "kind": "check",
+    "given": "Known matches and distractors",
+    "when": "Submit query then refine it",
+    "then": "Only current matching items appear with updated result count",
+    "source": "webuiproof"
+  },
+  {
+    "id": "search.live",
+    "kind": "check",
+    "given": "Search updates while typing",
+    "when": "Enter and remove one character at a time",
+    "then": "Current suggestions follow latest prefix without requiring submit",
+    "source": "webuiproof"
   }
 ]

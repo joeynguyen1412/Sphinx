@@ -6,5 +6,37 @@
     "when": "Paste several lines, clear and paste same content",
     "then": "Height expands, shrinks and expands again",
     "source": "zag.autoresize"
+  },
+  {
+    "id": "autoresize.sync",
+    "kind": "check",
+    "given": "Controlled multiline input",
+    "when": "Type or paste, clear, repeat identical text",
+    "then": "Value and height update on each edit",
+    "source": "zag.autoresize"
+  },
+  {
+    "id": "autoresize.scroll",
+    "kind": "check",
+    "given": "Editor near bottom of long page",
+    "when": "Grow near viewport bottom",
+    "then": "Reading position stays anchored",
+    "source": "zag.autoresize"
+  },
+  {
+    "id": "autoresize.reset",
+    "kind": "check",
+    "given": "Populated editor inside form",
+    "when": "Reset multiline form",
+    "then": "Initial content height returns",
+    "source": "zag.autoresize"
+  },
+  {
+    "id": "autoresize.limit",
+    "kind": "check",
+    "given": "Height capped relative to parent",
+    "when": "Type past relative height cap",
+    "then": "Field stops growing and scrolls internally",
+    "source": "zag.autoresize"
   }
 ]

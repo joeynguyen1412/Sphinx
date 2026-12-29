@@ -1,0 +1,10 @@
+[
+  {
+    "id": "calculator.expression",
+    "kind": "check",
+    "given": "Calculator accepts digits and operators",
+    "when": "Enter two operands, correct one digit, evaluate then clear",
+    "then": "Expression, result and history follow edits and reset policy",
+    "source": "webuiproof"
+  }
+]

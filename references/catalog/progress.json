@@ -1,0 +1,10 @@
+[
+  {
+    "id": "progress.animate",
+    "kind": "check",
+    "given": "Progress value changes",
+    "when": "Observe transition to new amount and repeat with reduced motion",
+    "then": "Indicator reaches correct value in either mode",
+    "source": "webuiproof"
+  }
+]

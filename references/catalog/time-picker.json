@@ -7,5 +7,68 @@
     "when": "Choose time using keyboard with screen reader",
     "then": "Instructions and selected time are conveyed",
     "source": "uswds.time-picker"
+  },
+  {
+    "id": "time-picker.step",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Segmented time input focused on hour, minute or meridiem",
+    "when": "Use Up, Down, PageUp and PageDown on each segment",
+    "then": "Only the focused segment advances or decrements by its configured unit or large step",
+    "source": "original"
+  },
+  {
+    "id": "time-picker.wrap",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Hour or minute segment is at its lower or upper boundary",
+    "when": "Step past the boundary with keyboard or stepper controls",
+    "then": "Decide whether the segment clamps at the boundary or wraps around, and whether wrapping carries into the adjacent segment",
+    "source": "original"
+  },
+  {
+    "id": "time-picker.hour-cycle",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Time picker configured for 12-hour and 24-hour locales",
+    "when": "Enter afternoon and midnight times and toggle AM/PM in 12-hour mode",
+    "then": "Underlying 24-hour time updates accurately and display matches the active locale and hour cycle",
+    "source": "original"
+  },
+  {
+    "id": "time-picker.invalid",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Editable time input",
+    "when": "Type a partial time or out-of-range value such as 25:99 then blur or submit",
+    "then": "Invalid input is rejected or flagged without silently committing a rolled-over or corrupted time",
+    "source": "original"
+  },
+  {
+    "id": "time-picker.bounds",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Time picker with min/max limits or disabled intervals",
+    "when": "Attempt to choose an unavailable time from the popup and type one directly",
+    "then": "Unavailable times cannot be committed through either path while valid times succeed",
+    "source": "original"
+  },
+  {
+    "id": "time-picker.step-align",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Time picker configured with a coarse interval such as 15-minute steps",
+    "when": "Type and commit an off-step time such as 09:07",
+    "then": "Decide whether to snap to the nearest step, reject with validation feedback or allow the exact typed value",
+    "source": "original"
+  },
+  {
+    "id": "time-picker.escape",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Time popup is open with a previously committed time and an unconfirmed candidate focused",
+    "when": "Press Escape",
+    "then": "Popup closes, prior committed time stays intact and focus returns to the input or trigger",
+    "source": "original"
   }
 ]

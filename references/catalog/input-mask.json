@@ -7,5 +7,59 @@
     "when": "Submit then complete missing positions",
     "then": "Feedback identifies invalid entry and clears on correction",
     "source": "uswds.input-mask"
+  },
+  {
+    "id": "input-mask.typing",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Masked field with literal separators and character slot rules",
+    "when": "Type valid characters across separators and disallowed characters mid-value",
+    "then": "Separators insert or advance automatically and rejected characters leave the value and caret in place",
+    "source": "original"
+  },
+  {
+    "id": "input-mask.delete",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Filled masked value with caret adjacent to a literal separator",
+    "when": "Press Backspace immediately after a separator and Delete immediately before one",
+    "then": "Action skips the literal separator, removes the adjacent editable character and positions the caret accurately",
+    "source": "original"
+  },
+  {
+    "id": "input-mask.mid-edit",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Filled masked value with caret or selection placed mid-string",
+    "when": "Insert a character or replace a selected slice with valid characters",
+    "then": "Subsequent valid characters re-flow into remaining mask slots and the caret lands right after the edited input",
+    "source": "original"
+  },
+  {
+    "id": "input-mask.paste",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Masked field accepting clipboard paste",
+    "when": "Paste a raw unformatted string and a pre-formatted string in separate runs",
+    "then": "Both normalize cleanly to the mask without duplicate separators or dropped characters",
+    "source": "original"
+  },
+  {
+    "id": "input-mask.autofill",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Masked field eligible for browser autofill",
+    "when": "Browser autofill populates an unformatted or formatted value",
+    "then": "Mask formats the populated value without truncating or corrupting characters",
+    "source": "original"
+  },
+  {
+    "id": "input-mask.ime",
+    "kind": "check",
+    "verify": "ime",
+    "given": "Masked field accepting text under an active IME",
+    "when": "Compose and commit characters with a real IME",
+    "then": "Intermediate composition is not corrupted and committed characters conform to the mask",
+    "source": "original"
   }
 ]

@@ -43,5 +43,50 @@
     "when": "Undo the same edit by toolbar, shortcut and browser Edit menu in separate runs",
     "then": "Each path reverts the latest edit as one step",
     "source": "niche.contenteditable-selection-contracts"
+  },
+  {
+    "id": "rich-text.link",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Rich-text editor supporting hyperlinks",
+    "when": "Insert a valid link, edit its URL, remove it and attempt to insert a javascript: URL",
+    "then": "Valid link lifecycle updates the anchor cleanly and unsafe URL schemes are rejected",
+    "source": "original"
+  },
+  {
+    "id": "rich-text.list",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Rich-text editor supporting bulleted or numbered lists",
+    "when": "Create a list, indent and outdent an item, then press Enter on an empty list item",
+    "then": "Nesting updates cleanly and Enter on an empty item exits the list back to a normal paragraph",
+    "source": "original"
+  },
+  {
+    "id": "rich-text.readonly",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Rich-text editor in read-only or disabled mode with existing content",
+    "when": "Attempt to type, paste or invoke toolbar commands, then select text to read or copy",
+    "then": "Document content stays unchanged while remaining readable and selectable",
+    "source": "original"
+  },
+  {
+    "id": "rich-text.placeholder",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Rich-text editor with a placeholder that retains a trailing empty block or break node when cleared",
+    "when": "Type text then delete all content back to empty",
+    "then": "Placeholder hides on first input and reappears once no visible content remains",
+    "source": "original"
+  },
+  {
+    "id": "rich-text.shortcuts",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Rich-text editor with formatting and history shortcuts across desktop platforms",
+    "when": "Invoke bold, italic and undo shortcuts using Meta on macOS and Control on Windows or Linux",
+    "then": "Each platform's primary modifier triggers the matching command without cross-platform gaps",
+    "source": "original"
   }
 ]

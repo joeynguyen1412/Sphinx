@@ -6,7 +6,7 @@
 
 ## Portable mappings
 
-[Mappings](references/mapping/) assign each record to one primary scenario. They reach 778 of the 924 catalog entries. The other 146 come from Werewolf or were written independently. Destination counts overlap between sources.
+[Mappings](references/mapping/) assign each record to one primary scenario. They reach 778 of the 963 catalog entries. The other 185 come from Werewolf or were written independently. Destination counts overlap between sources.
 
 | Source | Records | Distinct destinations |
 | --- | ---: | ---: |

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "data-table.filter",
+    "kind": "check",
+    "given": "Two categories with distinct amounts",
+    "when": "Filter to one",
+    "then": "Rows and filtered subtotal use same subset",
+    "source": "webuiproof"
+  },
+  {
+    "id": "data-table.sort",
+    "kind": "check",
+    "given": "Amounts 11, 2 and 100",
+    "when": "Sort ascending",
+    "then": "Numeric order with labels attached",
+    "source": "webuiproof"
+  },
+  {
+    "id": "data-table.empty",
+    "kind": "check",
+    "given": "Visible rows have a total",
+    "when": "Filter to zero matches",
+    "then": "Previous rows and total disappear",
+    "source": "webuiproof"
+  },
+  {
+    "id": "data-table.layout",
+    "kind": "check",
+    "given": "Long translated label",
+    "when": "Narrow viewport",
+    "then": "Row actions remain reachable without obscuring values",
+    "source": "webuiproof"
+  }
+]

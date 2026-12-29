@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component Scenarios"
+  short_description: "Plan and verify component behavior across UI frameworks"
+  default_prompt: "Use $component-scenarios to review this component and test its interaction edge cases."

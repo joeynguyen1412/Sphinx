@@ -1,0 +1,34 @@
+[
+  {
+    "id": "checkbox.space",
+    "kind": "check",
+    "given": "Unchecked box focused",
+    "when": "Press Space",
+    "then": "One checked transition occurs",
+    "source": "zag.checkbox"
+  },
+  {
+    "id": "checkbox.disabled",
+    "kind": "check",
+    "given": "Disabled box has a label",
+    "when": "Click label",
+    "then": "No change request",
+    "source": "zag.checkbox"
+  },
+  {
+    "id": "checkbox.mixed",
+    "kind": "check",
+    "given": "Some children selected",
+    "when": "Focus aggregate with screen reader",
+    "then": "Label and partial selection are conveyed",
+    "source": "aria-at.checkbox"
+  },
+  {
+    "id": "checkbox.reset",
+    "kind": "check",
+    "given": "Initially checked native field",
+    "when": "Uncheck then reset form",
+    "then": "Display and submitted state return to checked",
+    "source": "original"
+  }
+]

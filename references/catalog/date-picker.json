@@ -1,0 +1,50 @@
+[
+  {
+    "id": "date-picker.week",
+    "kind": "check",
+    "given": "March 3, 2028 focused",
+    "when": "Press Up",
+    "then": "Focus moves to February 25, 2028",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.range",
+    "kind": "check",
+    "given": "Only May 2–7 allowed",
+    "when": "Attempt May 8",
+    "then": "No out-of-range commit",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.grid",
+    "kind": "check",
+    "given": "Grid uses one tab stop",
+    "when": "Tab from active day",
+    "then": "Focus exits without visiting every date",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.announce",
+    "kind": "check",
+    "given": "A date is selected",
+    "when": "Reopen with screen reader",
+    "then": "Selected day identifiable by date and state",
+    "source": "uswds.date-picker"
+  },
+  {
+    "id": "date-picker.format",
+    "kind": "check",
+    "given": "Numeric date order ambiguous",
+    "when": "Focus empty field",
+    "then": "Expected order available before entry",
+    "source": "uswds.date-picker"
+  },
+  {
+    "id": "date-picker.invalid",
+    "kind": "check",
+    "given": "Gregorian dates",
+    "when": "Enter February 29, 2027",
+    "then": "No silent rollover to March 1",
+    "source": "original"
+  }
+]

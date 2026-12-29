@@ -1,0 +1,50 @@
+[
+  {
+    "id": "sortable-list.escape",
+    "kind": "check",
+    "given": "A row is lifted in a modal",
+    "when": "Move down then Escape",
+    "then": "Order reverts and modal stays open",
+    "source": "werewolf.sortable-list"
+  },
+  {
+    "id": "sortable-list.disabled",
+    "kind": "check",
+    "given": "Handle is disabled",
+    "when": "Drag over another row",
+    "then": "Order stays unchanged without callbacks",
+    "source": "werewolf.sortable-list"
+  },
+  {
+    "id": "sortable-list.focus",
+    "kind": "check",
+    "given": "Second item is lifted by keyboard",
+    "when": "Move to first and drop",
+    "then": "Focus follows the moved item",
+    "source": "werewolf.sortable-list"
+  },
+  {
+    "id": "sortable-list.interrupt",
+    "kind": "decision",
+    "given": "Drag is active",
+    "when": "Replace dataset",
+    "then": "Choose cancellation or reconciliation by ID",
+    "source": "werewolf.sortable-list"
+  },
+  {
+    "id": "sortable-list.scroll",
+    "kind": "check",
+    "given": "List is below the fold",
+    "when": "Update an unrelated row",
+    "then": "Viewport stays put",
+    "source": "werewolf.sortable-list"
+  },
+  {
+    "id": "sortable-list.identity",
+    "kind": "check",
+    "given": "Two items share a title",
+    "when": "Move the second",
+    "then": "Only the requested ID is moved",
+    "source": "original"
+  }
+]

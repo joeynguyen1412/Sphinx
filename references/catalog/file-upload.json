@@ -1,0 +1,50 @@
+[
+  {
+    "id": "file-upload.nested",
+    "kind": "check",
+    "given": "Picker inside clickable drop area",
+    "when": "Click picker once",
+    "then": "One chooser opens",
+    "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.reject",
+    "kind": "check",
+    "given": "Images only",
+    "when": "Drop text file",
+    "then": "Absent from submitted files",
+    "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.drag",
+    "kind": "check",
+    "given": "Valid file available",
+    "when": "Drop into target",
+    "then": "Displayed and submitted filenames agree",
+    "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.zoom",
+    "kind": "check",
+    "given": "Long filename at high zoom",
+    "when": "Navigate to replace control",
+    "then": "Name and action remain distinguishable",
+    "source": "uswds.file-upload"
+  },
+  {
+    "id": "file-upload.name",
+    "kind": "check",
+    "given": "Two uploads required",
+    "when": "Visit each with screen reader",
+    "then": "Each announces required document",
+    "source": "uswds.file-upload"
+  },
+  {
+    "id": "file-upload.cancel",
+    "kind": "check",
+    "given": "File already selected",
+    "when": "Cancel replacement chooser",
+    "then": "Original selection survives",
+    "source": "original"
+  }
+]

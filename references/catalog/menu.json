@@ -1,0 +1,42 @@
+[
+  {
+    "id": "menu.disabled",
+    "kind": "check",
+    "given": "Trigger disabled",
+    "when": "Attempt keyboard activation",
+    "then": "No menu opens",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.end",
+    "kind": "check",
+    "given": "Scrollable menu under stationary pointer",
+    "when": "Press End",
+    "then": "Last eligible item stays active after scroll",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.outside",
+    "kind": "check",
+    "given": "Outside dismissal enabled",
+    "when": "Click outside",
+    "then": "Closes without running commands",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.stay",
+    "kind": "check",
+    "given": "Check item keeps menu open",
+    "when": "Toggle",
+    "then": "State changes and menu remains open",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.type",
+    "kind": "check",
+    "given": "Typeahead highlighted a command",
+    "when": "Wait for timeout then Space",
+    "then": "Command runs once",
+    "source": "zag.menu"
+  }
+]

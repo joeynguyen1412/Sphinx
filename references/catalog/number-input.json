@@ -1,0 +1,82 @@
+[
+  {
+    "id": "number-input.precision",
+    "kind": "check",
+    "given": "Display rounds a stored 1234.5678",
+    "when": "Tab through untouched",
+    "then": "No write and full precision remains",
+    "source": "werewolf.number-input"
+  },
+  {
+    "id": "number-input.readonly",
+    "kind": "check",
+    "given": "Read-only value is 1.234",
+    "when": "Focus then blur",
+    "then": "No rounded value is written",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.wheel",
+    "kind": "check",
+    "given": "Read-only value is 7",
+    "when": "Scroll over the field",
+    "then": "It stays 7",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.caret",
+    "kind": "check",
+    "given": "Thousands grouping is live",
+    "when": "Insert two digits mid-number",
+    "then": "Both appear together at insertion point",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.bounds",
+    "kind": "check",
+    "given": "Home and End supported with limits -4 and 9",
+    "when": "Press Home then End",
+    "then": "Values reach -4 then 9",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.repeat",
+    "kind": "check",
+    "given": "Held stepper has repeated twice",
+    "when": "Leave, return and immediately release",
+    "then": "Release adds no extra increment",
+    "source": "werewolf.number-input"
+  },
+  {
+    "id": "number-input.reject",
+    "kind": "check",
+    "given": "Parent keeps 2 with step 1",
+    "when": "Increment twice",
+    "then": "Both requests are for 3",
+    "source": "werewolf.number-input"
+  },
+  {
+    "id": "number-input.cancel",
+    "kind": "check",
+    "given": "Scrubbing is active",
+    "when": "Cancel pointer then move",
+    "then": "Steps stop and text selection recovers",
+    "source": "werewolf.number-input"
+  },
+  {
+    "id": "number-input.empty",
+    "kind": "decision",
+    "given": "Minimum is positive",
+    "when": "Clear then blur",
+    "then": "Decide whether empty stays unset or restores a value",
+    "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.locale",
+    "kind": "check",
+    "given": "Comma decimal locale with step 0.1",
+    "when": "Commit 12,5 then blur",
+    "then": "Numeric 12.5 commits once",
+    "source": "werewolf.number-input"
+  }
+]

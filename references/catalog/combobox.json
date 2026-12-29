@@ -1,0 +1,82 @@
+[
+  {
+    "id": "combobox.ime",
+    "kind": "check",
+    "given": "IME is composing over a highlighted suggestion",
+    "when": "Press Enter to confirm text",
+    "then": "No option is chosen and the form stays idle",
+    "source": "ime"
+  },
+  {
+    "id": "combobox.home",
+    "kind": "check",
+    "given": "Editable popup is closed",
+    "when": "Press Home",
+    "then": "Caret moves to the start",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.skip",
+    "kind": "check",
+    "given": "First suggestion is disabled",
+    "when": "Open with ArrowDown",
+    "then": "First enabled result is active",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.escape",
+    "kind": "check",
+    "given": "Popup is open inside a dialog",
+    "when": "Press Escape",
+    "then": "Only the popup closes",
+    "source": "werewolf.combobox"
+  },
+  {
+    "id": "combobox.race",
+    "kind": "check",
+    "given": "Search a then ab",
+    "when": "Resolve ab before a",
+    "then": "Only results for ab remain",
+    "source": "original"
+  },
+  {
+    "id": "combobox.label",
+    "kind": "check",
+    "given": "Two city fields have different labels",
+    "when": "Visit both with a screen reader",
+    "then": "Each announces its own purpose",
+    "source": "uswds.combobox"
+  },
+  {
+    "id": "combobox.value",
+    "kind": "check",
+    "given": "Select-only field has a saved value",
+    "when": "Focus with a screen reader",
+    "then": "Name, role, choice and collapsed state are conveyed",
+    "source": "aria-at.combobox"
+  },
+  {
+    "id": "combobox.zoom",
+    "kind": "check",
+    "given": "Popup is open at 400% zoom",
+    "when": "Navigate to last match",
+    "then": "Active result scrolls into view",
+    "source": "uswds.combobox"
+  },
+  {
+    "id": "combobox.accent",
+    "kind": "decision",
+    "given": "Options include Đà Nẵng",
+    "when": "Search for da",
+    "then": "Decide whether to fold accents and map đ to d",
+    "source": "werewolf.combobox"
+  },
+  {
+    "id": "combobox.submit",
+    "kind": "decision",
+    "given": "Query matches no option",
+    "when": "Press Enter",
+    "then": "Decide between rejecting, accepting text or submitting",
+    "source": "zag.combobox"
+  }
+]

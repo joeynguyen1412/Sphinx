@@ -1,0 +1,34 @@
+[
+  {
+    "id": "tooltip.delay",
+    "kind": "check",
+    "given": "Opening timer pending",
+    "when": "Leave before delay and wait",
+    "then": "No tooltip appears",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.escape",
+    "kind": "check",
+    "given": "Focus opened tooltip",
+    "when": "Press Escape and keep focus still",
+    "then": "Tooltip remains dismissed",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.siblings",
+    "kind": "check",
+    "given": "Adjacent triggers",
+    "when": "Move directly between them",
+    "then": "Only second description remains after delays",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.remove",
+    "kind": "check",
+    "given": "Opening timer pending",
+    "when": "Remove trigger then wait",
+    "then": "No detached popup",
+    "source": "original"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "select.label",
+    "kind": "check",
+    "given": "Closed select with linked label",
+    "when": "Click label",
+    "then": "Trigger receives focus",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.sync",
+    "kind": "check",
+    "given": "Parent controls selection",
+    "when": "Set new value externally then open",
+    "then": "Trigger and selected option match new value",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.blur",
+    "kind": "check",
+    "given": "Explicit confirmation required",
+    "when": "Highlight another choice and Tab out",
+    "then": "Closes without committing highlight",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.type",
+    "kind": "check",
+    "given": "Unique prefixes",
+    "when": "Type last option prefix in open list",
+    "then": "Last option becomes active",
+    "source": "zag.select"
+  }
+]

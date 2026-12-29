@@ -1,0 +1,34 @@
+[
+  {
+    "id": "text-input.compose",
+    "kind": "check",
+    "given": "Controlled filter permits Korean letters",
+    "when": "Compose a Korean syllable with real IME",
+    "then": "Intermediate edits survive until syllable completes",
+    "source": "ime"
+  },
+  {
+    "id": "text-input.enter",
+    "kind": "check",
+    "given": "Search submits on Enter",
+    "when": "Confirm candidate then press Enter again",
+    "then": "Only second Enter submits",
+    "source": "ime"
+  },
+  {
+    "id": "text-input.blank",
+    "kind": "check",
+    "given": "Nonblank title required",
+    "when": "Submit spaces",
+    "then": "No record created",
+    "source": "playwright"
+  },
+  {
+    "id": "text-input.literal",
+    "kind": "check",
+    "given": "Title accepts punctuation",
+    "when": "Save A & B <3 then reopen",
+    "then": "Original characters appear as text",
+    "source": "playwright"
+  }
+]

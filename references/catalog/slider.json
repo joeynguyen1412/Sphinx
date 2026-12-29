@@ -1,0 +1,42 @@
+[
+  {
+    "id": "slider.min",
+    "kind": "check",
+    "given": "Range -10 to 10 in unit steps",
+    "when": "Move left twice from -9 in LTR",
+    "then": "Stops at -10",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.cross",
+    "kind": "check",
+    "given": "Two thumbs may meet but cannot cross",
+    "when": "Move lower beyond upper",
+    "then": "Lower stops at upper",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.rtl",
+    "kind": "check",
+    "given": "Horizontal direction mirrored in RTL",
+    "when": "Press Left at midpoint",
+    "then": "Value increases one step",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.announce",
+    "kind": "check",
+    "given": "Volume has nonzero minimum",
+    "when": "Focus with screen reader",
+    "then": "Name, value and range are available",
+    "source": "aria-at.slider"
+  },
+  {
+    "id": "slider.drag",
+    "kind": "check",
+    "given": "Thumb held at center",
+    "when": "Drag to end, release then move back",
+    "then": "Value stays at endpoint",
+    "source": "zag.slider"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "dialog.nest",
+    "kind": "check",
+    "given": "Child modal is open",
+    "when": "Press Escape once",
+    "then": "Only child closes and focus returns inside parent",
+    "source": "zag.dialog"
+  },
+  {
+    "id": "dialog.announce",
+    "kind": "check",
+    "given": "Named modal starts on a field",
+    "when": "Open with a screen reader",
+    "then": "Dialog name, context and field are conveyed",
+    "source": "aria-at.dialog"
+  },
+  {
+    "id": "dialog.isolate",
+    "kind": "check",
+    "given": "Two modals overlap",
+    "when": "Browse headings with assistive technology",
+    "then": "Only top layer is exposed",
+    "source": "zag.dialog"
+  },
+  {
+    "id": "dialog.cycle",
+    "kind": "check",
+    "given": "Two controls are focusable",
+    "when": "Tab past last then Shift+Tab from first",
+    "then": "Focus wraps inside both ways",
+    "source": "uswds.dialog"
+  },
+  {
+    "id": "dialog.rotate",
+    "kind": "check",
+    "given": "Long form on phone",
+    "when": "Rotate to landscape",
+    "then": "Submit and close remain reachable",
+    "source": "uswds.dialog"
+  },
+  {
+    "id": "dialog.motion",
+    "kind": "check",
+    "given": "Reduced motion removes transitions",
+    "when": "Dismiss",
+    "then": "Focus and scroll recover without transition events",
+    "source": "overlay"
+  },
+  {
+    "id": "dialog.locks",
+    "kind": "check",
+    "given": "Drawer locks scroll",
+    "when": "Open and close nested modal",
+    "then": "Page stays locked until drawer closes",
+    "source": "overlay"
+  },
+  {
+    "id": "dialog.late",
+    "kind": "check",
+    "given": "Content is loading",
+    "when": "Cancel then resolve load",
+    "then": "No late focus transfer or page lock",
+    "source": "overlay"
+  }
+]

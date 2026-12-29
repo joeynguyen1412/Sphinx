@@ -1,0 +1,50 @@
+[
+  {
+    "id": "accordion.single",
+    "kind": "check",
+    "given": "One panel open in single mode",
+    "when": "Expand another",
+    "then": "Only second panel remains open",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.multi",
+    "kind": "check",
+    "given": "Multiple panels allowed",
+    "when": "Expand two",
+    "then": "Both remain available",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.arrow",
+    "kind": "check",
+    "given": "Arrow navigation enabled",
+    "when": "Press Down on first header",
+    "then": "Next header receives focus without toggling",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.keyboard",
+    "kind": "check",
+    "given": "Closed header focused",
+    "when": "Press Space",
+    "then": "Panel opens and header stays focused",
+    "source": "uswds.accordion"
+  },
+  {
+    "id": "accordion.exit",
+    "kind": "check",
+    "given": "Panel open",
+    "when": "Tab out",
+    "then": "Panel stays expanded",
+    "source": "uswds.accordion"
+  },
+  {
+    "id": "accordion.zoom",
+    "kind": "check",
+    "given": "Long header at 400% zoom",
+    "when": "Expand",
+    "then": "Heading and content wrap without overlap",
+    "source": "uswds.accordion"
+  }
+]

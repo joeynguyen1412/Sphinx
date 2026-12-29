@@ -1,0 +1,34 @@
+[
+  {
+    "id": "switch.space",
+    "kind": "check",
+    "given": "Off and focused",
+    "when": "Press Space",
+    "then": "Turns on exactly once",
+    "source": "zag.switch"
+  },
+  {
+    "id": "switch.disabled",
+    "kind": "check",
+    "given": "Disabled and on",
+    "when": "Click track",
+    "then": "Stays on without requests",
+    "source": "zag.switch"
+  },
+  {
+    "id": "switch.label",
+    "kind": "check",
+    "given": "Label is linked",
+    "when": "Click label",
+    "then": "Visual and accessible states toggle together",
+    "source": "original"
+  },
+  {
+    "id": "switch.reject",
+    "kind": "check",
+    "given": "Controlled parent rejects toggle",
+    "when": "Activate then rerender",
+    "then": "Switch reflects parent value",
+    "source": "original"
+  }
+]

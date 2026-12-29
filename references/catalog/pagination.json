@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pagination.next",
+    "kind": "check",
+    "given": "Page 2 of 5",
+    "when": "Activate Next",
+    "then": "One request for page 3",
+    "source": "zag.pagination"
+  },
+  {
+    "id": "pagination.previous",
+    "kind": "check",
+    "given": "Page 3 active",
+    "when": "Activate Previous",
+    "then": "Page 2 becomes current",
+    "source": "zag.pagination"
+  },
+  {
+    "id": "pagination.direct",
+    "kind": "check",
+    "given": "Five pages available",
+    "when": "Choose page 4",
+    "then": "Only page 4 marked current",
+    "source": "zag.pagination"
+  },
+  {
+    "id": "pagination.boundary",
+    "kind": "check",
+    "given": "Last page without wrapping",
+    "when": "Attempt Next",
+    "then": "No request beyond page count",
+    "source": "original"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "editable-list.cancel",
+    "kind": "check",
+    "given": "Editing saved title",
+    "when": "Replace then Escape",
+    "then": "Original title remains",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.trim",
+    "kind": "decision",
+    "given": "Draft has surrounding spaces",
+    "when": "Commit",
+    "then": "Decide whether spaces are significant",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.blur",
+    "kind": "decision",
+    "given": "Draft has changes",
+    "when": "Click another row",
+    "then": "Choose save, discard or prompt",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.clear",
+    "kind": "check",
+    "given": "Two complete rows and one active",
+    "when": "Clear completed",
+    "then": "Only active row remains",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.filter",
+    "kind": "check",
+    "given": "Active-only filter",
+    "when": "Complete row then show all",
+    "then": "Row disappears from active view but remains in all",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.persist",
+    "kind": "check",
+    "given": "Local persistence enabled",
+    "when": "Reload after creation",
+    "then": "Record appears exactly once",
+    "source": "playwright"
+  }
+]

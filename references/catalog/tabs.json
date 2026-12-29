@@ -1,0 +1,42 @@
+[
+  {
+    "id": "tabs.manual",
+    "kind": "check",
+    "given": "Manual activation",
+    "when": "Arrow to next tab",
+    "then": "Focus moves while original panel stays",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.commit",
+    "kind": "check",
+    "given": "Inactive manual tab focused",
+    "when": "Press Enter",
+    "then": "Its panel replaces previous panel",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.auto",
+    "kind": "check",
+    "given": "Automatic activation",
+    "when": "Arrow to next enabled tab",
+    "then": "Focus, selection and panel agree",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.home",
+    "kind": "check",
+    "given": "Last automatic tab active",
+    "when": "Press Home",
+    "then": "First tab and panel activate",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.race",
+    "kind": "check",
+    "given": "Panels load asynchronously",
+    "when": "Switch to B then finish loading A",
+    "then": "B stays visible",
+    "source": "original"
+  }
+]

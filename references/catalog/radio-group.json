@@ -1,0 +1,34 @@
+[
+  {
+    "id": "radio-group.entry",
+    "kind": "check",
+    "given": "Third option checked",
+    "when": "Tab in",
+    "then": "Third option receives focus",
+    "source": "zag.radio-group"
+  },
+  {
+    "id": "radio-group.arrow",
+    "kind": "check",
+    "given": "First of two options selected in LTR",
+    "when": "Press Right",
+    "then": "Second alone is selected and focused",
+    "source": "zag.radio-group"
+  },
+  {
+    "id": "radio-group.empty",
+    "kind": "check",
+    "given": "No selection",
+    "when": "Enter with screen reader",
+    "then": "Group and focused option name and state are conveyed",
+    "source": "aria-at.radio-group"
+  },
+  {
+    "id": "radio-group.disabled",
+    "kind": "check",
+    "given": "Disabled choice has a label",
+    "when": "Activate label",
+    "then": "Previous selection remains",
+    "source": "zag.radio-group"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "chart.series",
+    "kind": "check",
+    "given": "Two series differ on same date",
+    "when": "Hide one and inspect other",
+    "then": "Tooltip identifies visible series and correct value",
+    "source": "webuiproof"
+  },
+  {
+    "id": "chart.zero",
+    "kind": "check",
+    "given": "Zero and missing samples present",
+    "when": "Inspect both",
+    "then": "Zero distinguishable from unavailable data",
+    "source": "webuiproof"
+  },
+  {
+    "id": "chart.period",
+    "kind": "check",
+    "given": "Summary and chart share period",
+    "when": "Change period",
+    "then": "Both use new interval after loading",
+    "source": "webuiproof"
+  }
+]

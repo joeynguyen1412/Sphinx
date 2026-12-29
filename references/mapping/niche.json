@@ -2,13 +2,13 @@
   "a11y-contract-testing": {
     "1": "dialog.announce",
     "2": "button.control",
-    "3": "form.error"
+    "3": "form.server-race"
   },
   "async-effect-race-contracts": {
     "1": "combobox.race",
     "2": "data-table.refresh",
-    "3": "feed.reconnect",
-    "4": "feed.reconnect",
+    "3": "feed.sequence",
+    "4": "form.replay",
     "5": "feed.snapshot"
   },
   "bff-proxy-security-contracts": {
@@ -17,7 +17,7 @@
     "3": "integration.quota",
     "4": "integration.routes",
     "5": "integration.routes",
-    "6": "integration.routes",
+    "6": "storage.private",
     "7": "integration.routes"
   },
   "browser-page-lifecycle-bfcache-contracts": {
@@ -67,11 +67,11 @@
   },
   "contenteditable-selection-contracts": {
     "1": "rich-text.caret",
-    "2": "rich-text.selection",
+    "2": "rich-text.undo",
     "3": "rich-text.selection",
     "4": "rich-text.ime",
     "5": "rich-text.paste",
-    "6": "file-upload.reject",
+    "6": "file-upload.size",
     "7": "accessibility.keyboard",
     "8": "rich-text.caret"
   },
@@ -84,7 +84,7 @@
   "css-transition-animation-contracts": {
     "1": "dialog.transition",
     "2": "navigation.animate",
-    "3": "dialog.locks",
+    "3": "dialog.closing",
     "4": "dialog.motion"
   },
   "datetime-correctness": {
@@ -95,13 +95,13 @@
   "deeplink-hydration": {
     "1": "navigation.deep",
     "2": "navigation.deep",
-    "3": "navigation.deep"
+    "3": "navigation.return"
   },
   "design-to-code-fidelity": {
     "1": "layout.reference",
     "2": "layout.reference",
     "3": "layout.reference",
-    "4": "navigation.animate",
+    "4": "layout.motion",
     "5": "layout.reference"
   },
   "download-export-safety": {
@@ -112,15 +112,15 @@
     "5": "data-table.export"
   },
   "file-ingest-contracts": {
-    "1": "file-upload.drag",
+    "1": "file-upload.outside-drop",
     "2": "file-upload.reject",
     "3": "file-upload.preview"
   },
   "frontend-auth-flow-contracts": {
     "1": "navigation.return",
     "2": "storage.private",
-    "3": "navigation.deep",
-    "4": "pin-input.paste"
+    "3": "navigation.return",
+    "4": "pin-input.autofill"
   },
   "frontend-data-fetching-cache-contracts": {
     "1": "data-table.refresh",
@@ -143,7 +143,7 @@
     "2": "integration.assets",
     "3": "storage.private",
     "4": "link.context",
-    "5": "storage.private"
+    "5": "storage.consent"
   },
   "history-scroll-restoration-contracts": {
     "1": "navigation.restore",
@@ -156,8 +156,8 @@
   "i18n-copy-and-layout": {
     "1": "layout.plural",
     "2": "layout.locale",
-    "3": "accessibility.reflow",
-    "4": "text-input.wrap"
+    "3": "text-input.wrap",
+    "4": "layout.emphasis"
   },
   "iframe-embed-contracts": {
     "1": "integration.frame",
@@ -188,7 +188,7 @@
   "money-and-precision-contracts": {
     "1": "number-input.money",
     "2": "number-input.precision",
-    "3": "number-input.locale"
+    "3": "number-input.grouping"
   },
   "optimistic-update-rollback-contracts": {
     "1": "data-table.reconcile",
@@ -200,7 +200,7 @@
     "1": "dialog.locks",
     "2": "popover.exit",
     "3": "dialog.motion",
-    "4": "dialog.late"
+    "4": "dialog.load-failure"
   },
   "payment-page-client-security": {
     "1": "diagnostics.redact",
@@ -211,18 +211,18 @@
   "pointer-gesture-contracts": {
     "1": "carousel.gesture",
     "2": "carousel.gesture",
-    "3": "file-upload.drag",
+    "3": "file-upload.folder",
     "4": "splitter.pointer",
-    "5": "splitter.resize"
+    "5": "slider.announce"
   },
   "pwa-offline-cache-contracts": {
     "1": "navigation.update",
     "2": "data-table.refresh",
     "3": "storage.private",
-    "4": "storage.offline"
+    "4": "storage.assets"
   },
   "realtime-transport-contracts": {
-    "1": "feed.reconnect",
+    "1": "feed.backoff",
     "2": "feed.snapshot",
     "3": "feed.expired",
     "4": "feed.sequence"
@@ -263,10 +263,10 @@
     "2": "integration.resume",
     "3": "integration.signin",
     "4": "integration.host",
-    "5": "accessibility.reflow",
+    "5": "integration.resume",
     "6": "integration.chooser",
     "7": "integration.payload",
-    "8": "integration.frame",
-    "9": "navigation.deep"
+    "8": "navigation.deep",
+    "9": "navigation.unknown-variant"
   }
 }

@@ -62,5 +62,21 @@
     "when": "Disable active row just before Space or Enter",
     "then": "No new selection from locked row",
     "source": "zag.listbox"
+  },
+  {
+    "id": "listbox.detail",
+    "kind": "check",
+    "given": "List shown beside a detail area",
+    "when": "Select one entry then another",
+    "then": "Detail area shows the chosen record and the list marks only it as current",
+    "source": "webuiproof"
+  },
+  {
+    "id": "listbox.keep-disabled",
+    "kind": "check",
+    "given": "Selected option is highlighted then becomes disabled",
+    "when": "Press Enter, then Space in a separate run",
+    "then": "Option stays selected along with the other selections",
+    "source": "zag.listbox"
   }
 ]

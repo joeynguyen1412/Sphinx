@@ -66,9 +66,9 @@
   {
     "id": "button.follow",
     "kind": "check",
-    "given": "Account or item can be followed",
-    "when": "Follow then unfollow",
-    "then": "Control state and membership agree after refresh",
+    "given": "Account, team or item can be followed or marked favorite",
+    "when": "Mark it, open the saved list then unmark it",
+    "then": "Control state and list membership agree after refresh",
     "source": "webuiproof"
   },
   {
@@ -77,6 +77,14 @@
     "given": "Single vote allowed per fixture",
     "when": "Choose answer then cast vote",
     "then": "Chosen count and total update once without duplicate credit",
+    "source": "webuiproof"
+  },
+  {
+    "id": "button.score",
+    "kind": "check",
+    "given": "Post accepts up and down votes",
+    "when": "Vote up, switch to down then undo",
+    "then": "One direction is active at a time and the total changes by the documented amount",
     "source": "webuiproof"
   }
 ]

@@ -6,5 +6,21 @@
     "when": "Cancel animation while still closed",
     "then": "Hidden subtree is removed",
     "source": "zag.presence"
+  },
+  {
+    "id": "presence.exit",
+    "kind": "check",
+    "given": "Content with an exit animation",
+    "when": "Close it fully open and while still entering",
+    "then": "Exit animation plays then the content is removed",
+    "source": "zag.presence"
+  },
+  {
+    "id": "presence.reopen",
+    "kind": "check",
+    "given": "Exit animation active",
+    "when": "Reopen once, then toggle rapidly in another run",
+    "then": "Final requested state wins and reopened content stays mounted",
+    "source": "zag.presence"
   }
 ]

@@ -75,8 +75,40 @@
     "id": "pin-input.submit",
     "kind": "check",
     "given": "Optional and required codes with known length",
-    "when": "Submit empty, incomplete and complete codes in required and optional modes",
-    "then": "Only complete or optional empty values submit and auto-submit runs once",
+    "when": "Press Enter with empty, incomplete and complete codes",
+    "then": "Only complete or optional empty values submit and incomplete codes are reported",
     "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.click",
+    "kind": "check",
+    "given": "Partially filled code",
+    "when": "Click a filled slot then a slot beyond the next empty one",
+    "then": "Filled slot takes focus and the later click goes to the next empty slot",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.rtl",
+    "kind": "check",
+    "given": "Code group in an RTL page",
+    "when": "Use arrows and modified arrows",
+    "then": "Focus follows the visual direction pressed",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.auto-submit",
+    "kind": "check",
+    "given": "Named code with automatic submission enabled",
+    "when": "Fill the last empty slot",
+    "then": "Form submits once with the complete code",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.autofill",
+    "kind": "check",
+    "given": "One-time code delivered by SMS on supported iOS and Android browsers",
+    "when": "Accept the platform suggestion then repeat without it",
+    "then": "Suggestion fills every slot and manual entry still works",
+    "source": "niche.frontend-auth-flow-contracts"
   }
 ]

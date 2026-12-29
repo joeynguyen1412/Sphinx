@@ -18,9 +18,9 @@
   {
     "id": "toast.focus",
     "kind": "check",
-    "given": "Stack with keyboard shortcut",
-    "when": "Use region shortcut then close focused toast with Escape or button",
-    "then": "Focus moves to next surviving toast",
+    "given": "Several notifications with one focused",
+    "when": "Close it by Escape or its button",
+    "then": "Focus moves to the next remaining notification",
     "source": "zag.toast"
   },
   {
@@ -43,7 +43,7 @@
     "id": "toast.clear",
     "kind": "check",
     "given": "Multiple active entries",
-    "when": "Add error notification then dismiss all",
+    "when": "Dismiss all",
     "then": "No notifications or announcement nodes remain",
     "source": "zag.toast"
   },
@@ -61,6 +61,22 @@
     "given": "Logical horizontal placement",
     "when": "Switch text direction for logical edge placement",
     "then": "Stack follows requested logical edge",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.expire",
+    "kind": "check",
+    "given": "Notification with a limited duration",
+    "when": "Trigger it and wait without interacting",
+    "then": "Message appears once then disappears after its duration",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.shortcut",
+    "kind": "check",
+    "given": "Notification region with a keyboard shortcut",
+    "when": "Press it while focus is elsewhere on the page",
+    "then": "Notification region receives focus",
     "source": "zag.toast"
   }
 ]

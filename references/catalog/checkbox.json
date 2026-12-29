@@ -62,5 +62,13 @@
     "when": "Tab past enabled and natively disabled fields",
     "then": "Only enabled box receives focus",
     "source": "zag.checkbox"
+  },
+  {
+    "id": "checkbox.group",
+    "kind": "check",
+    "given": "Related checkboxes answer one visible question",
+    "when": "Enter the group from both directions with a screen reader",
+    "then": "Group question is announced before each checkbox name and state",
+    "source": "uswds.checkbox"
   }
 ]

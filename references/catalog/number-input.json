@@ -95,19 +95,11 @@
     "source": "zag.number-input"
   },
   {
-    "id": "number-input.locale",
-    "kind": "check",
-    "given": "Comma decimal locale with step 0.1",
-    "when": "Commit 12,5 then blur",
-    "then": "Numeric 12.5 commits once without additional blur write",
-    "source": "werewolf.number-input"
-  },
-  {
     "id": "number-input.grouping",
     "kind": "check",
-    "given": "Local grouping enabled",
-    "when": "Commit grouped decimals with Enter and blur using dot, comma and space grouping locales",
-    "then": "Parse locale separators correctly and emit once",
+    "given": "Locales using a dot, comma or space for grouping and either decimal separator",
+    "when": "Commit plain and grouped decimals with Enter then blur",
+    "then": "Intended number is parsed and emitted once with no extra write on blur",
     "source": "werewolf.number-input",
     "variants": {
       "suite": "number-input-editing",
@@ -853,8 +845,8 @@
     "id": "number-input.announce",
     "kind": "check",
     "given": "Numeric step field",
-    "when": "Increment then enter invalid text with screen reader",
-    "then": "Updated quantity and invalid state discoverable",
+    "when": "Reach it from both directions then step up and down with a screen reader",
+    "then": "Name, role, limits and each updated quantity are conveyed",
     "source": "aria-at.quantity-spin-button"
   },
   {
@@ -920,5 +912,13 @@
     "when": "Delete or backspace around sign, separator and leading zero",
     "then": "Remove intended character and retain editable remainder",
     "source": "zag.number-input"
+  },
+  {
+    "id": "number-input.announce-invalid",
+    "kind": "check",
+    "given": "Numeric step field holding an out-of-range or malformed value",
+    "when": "Enter the value then request details with a screen reader",
+    "then": "Invalid state is conveyed with the current text",
+    "source": "aria-at.quantity-spin-button"
   }
 ]

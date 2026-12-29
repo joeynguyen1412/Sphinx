@@ -142,5 +142,13 @@
     "when": "Jump several pages with instant navigation enabled",
     "then": "No intermediate pages are presented",
     "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.initial",
+    "kind": "check",
+    "given": "Several slides per page",
+    "when": "Render without interaction",
+    "then": "Only the first page is in view and its indicator is current",
+    "source": "zag.carousel"
   }
 ]

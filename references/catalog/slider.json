@@ -2,9 +2,9 @@
   {
     "id": "slider.min",
     "kind": "check",
-    "given": "Range -10 to 10 in unit steps",
-    "when": "Move left twice from -9 in LTR",
-    "then": "Stops at -10",
+    "given": "Range with zero or negative limits",
+    "when": "Step past each end by keyboard",
+    "then": "Value stops exactly at the limit",
     "source": "zag.slider"
   },
   {
@@ -35,8 +35,8 @@
     "id": "slider.drag",
     "kind": "check",
     "given": "Interactive horizontal track",
-    "when": "Click, then drag beyond track and release before returning",
-    "then": "Value follows track within bounds and dragging ends precisely on release",
+    "when": "Drag the thumb past the track, move off its line, release then keep moving",
+    "then": "Value follows within limits and stops changing on release",
     "source": "zag.slider"
   },
   {
@@ -50,9 +50,9 @@
   {
     "id": "slider.range",
     "kind": "check",
-    "given": "Two named linked thumbs",
-    "when": "Move one then inspect the other with screen reader",
-    "then": "Distinct names and updated permitted range available",
+    "given": "Two linked thumbs that limit each other",
+    "when": "Move one then inspect the other visually and with a screen reader",
+    "then": "The other thumb exposes the updated permitted range",
     "source": "aria-at.slider-multithumb"
   },
   {
@@ -74,17 +74,17 @@
   {
     "id": "slider.lock",
     "kind": "check",
-    "given": "State flags configurable",
-    "when": "Set invalid then read-only then disabled",
-    "then": "Flags reflect mode, locked values resist changes and disabled thumb leaves tab order",
+    "given": "Slider disabled",
+    "when": "Tab past it then press the track",
+    "then": "Thumb leaves tab order and value stays unchanged",
     "source": "zag.slider"
   },
   {
     "id": "slider.steps",
     "kind": "check",
-    "given": "Step grid with nonzero lower bound",
-    "when": "Use arrow, page, modified, Home, End and track input with fractional increments and nonzero minimum",
-    "then": "Reach permitted steps relative to minimum even near unaligned maximum",
+    "given": "Fractional or uneven step grid with a nonzero minimum",
+    "when": "Step with and without modifiers and press End",
+    "then": "Every value sits on the grid counted from the minimum, without rounding drift at the maximum",
     "source": "zag.slider"
   },
   {
@@ -149,6 +149,54 @@
     "given": "Two thumbs on a common step grid with nonzero minimum",
     "when": "Move one thumb then step the other after changing the gap",
     "then": "Both thumbs use the global minimum as step origin independently of neighbor position",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.thumb-name",
+    "kind": "check",
+    "given": "Range with a lower and an upper thumb",
+    "when": "Visit each thumb from both directions then request details with a screen reader",
+    "then": "Each thumb has its own name, value and limits",
+    "source": "aria-at.slider-multithumb"
+  },
+  {
+    "id": "slider.press",
+    "kind": "check",
+    "given": "Interactive track with a step size",
+    "when": "Press a point between steps without dragging",
+    "then": "Value moves to the nearest permitted step at that point",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.keys",
+    "kind": "check",
+    "given": "Horizontal LTR slider focused",
+    "when": "Press Right, Left, Home and End",
+    "then": "Value moves one step or reaches the matching end",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.large",
+    "kind": "check",
+    "given": "Large step configured",
+    "when": "Use Shift with arrows and Page Up or Page Down, including near the maximum",
+    "then": "Value moves by exactly the large step and stops at the last permitted step",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.readonly",
+    "kind": "check",
+    "given": "Slider read-only",
+    "when": "Focus the thumb and press arrows",
+    "then": "Read-only state is exposed and value stays unchanged",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.invalid",
+    "kind": "check",
+    "given": "Validation error set on a slider",
+    "when": "Inspect the thumb then clear the error",
+    "then": "Invalid state appears on the thumb and clears with the error",
     "source": "zag.slider"
   }
 ]

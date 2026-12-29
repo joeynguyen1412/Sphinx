@@ -3,16 +3,16 @@
     "id": "tags-input.escape",
     "kind": "check",
     "given": "Tag highlighted for deletion",
-    "when": "Escape then Backspace",
-    "then": "Escape clears highlight and next key cannot delete stale selection",
+    "when": "Press Escape, click the editor or leave it, then press a deletion key",
+    "then": "Highlight clears and no stale tag is deleted",
     "source": "zag.tags-input"
   },
   {
     "id": "tags-input.submit",
     "kind": "check",
     "given": "Named field in form",
-    "when": "Add, remove and clear tags then submit each state",
-    "then": "Submitted values reflect current sequence",
+    "when": "Add, remove and clear tags after mount then submit each state",
+    "then": "Submitted values match the visible tags in order",
     "source": "zag.tags-input"
   },
   {
@@ -61,6 +61,30 @@
     "given": "Automatic paste splitting configurable",
     "when": "Paste twice with and without automatic tokenization",
     "then": "Insert plain draft until commit or tokenize immediately as configured",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.add",
+    "kind": "check",
+    "given": "Empty tag editor",
+    "when": "Type a value and confirm it",
+    "then": "Tag appears once, the draft empties and the editor keeps focus",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.clear",
+    "kind": "check",
+    "given": "Several tags and a clear control",
+    "when": "Activate clear",
+    "then": "Every tag is removed and the editor receives focus",
+    "source": "zag.tags-input"
+  },
+  {
+    "id": "tags-input.leave",
+    "kind": "check",
+    "given": "Inline tag edit just confirmed",
+    "when": "Press Shift+Tab immediately",
+    "then": "Focus moves to the previous control and is not pulled back",
     "source": "zag.tags-input"
   }
 ]

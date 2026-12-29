@@ -2,9 +2,17 @@
   {
     "id": "landmark.boundaries",
     "kind": "check",
-    "given": "Banner, navigation, main, complementary and footer regions",
-    "when": "Traverse both ways and inspect nested links, buttons, images, lists, text and headings",
-    "then": "Entry and exit distinguish regions and contained elements retain labels and roles",
+    "given": "Banner, navigation, main, complementary, form and footer regions",
+    "when": "Enter then leave each region in both directions with a screen reader",
+    "then": "Region role and name are conveyed on entry and its end is distinguishable on exit",
+    "source": "aria-at.banner"
+  },
+  {
+    "id": "landmark.contents",
+    "kind": "check",
+    "given": "Page regions contain links, buttons, images, headings, lists and paragraphs",
+    "when": "Move directly to each contained element from both directions with a screen reader",
+    "then": "Element keeps its own role and name and the containing region is identifiable",
     "source": "aria-at.banner"
   }
 ]

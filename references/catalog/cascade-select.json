@@ -123,8 +123,8 @@
     "id": "cascade-select.disabled",
     "kind": "check",
     "given": "Disabled siblings in active branch",
-    "when": "Disable highlighted node then hover, navigate, click and confirm",
-    "then": "Blocked node is identifiable, skipped and never committed",
+    "when": "Hover, navigate past and click a disabled item",
+    "then": "Item is identifiable as disabled, skipped by keys and never committed",
     "source": "zag.cascade-select"
   },
   {
@@ -149,6 +149,46 @@
     "given": "Initial selected path",
     "when": "Mount with default path",
     "then": "Trigger displays matching label",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.reopen",
+    "kind": "check",
+    "given": "Committed parent or leaf",
+    "when": "Close then reopen the picker",
+    "then": "Saved path is highlighted and its child list is shown",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.base",
+    "kind": "check",
+    "given": "Multiple mode with the popup staying open after a leaf is chosen",
+    "when": "Activate a branch elsewhere in the first level",
+    "then": "Lists switch to the new branch while the earlier leaf stays selected",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.enter",
+    "kind": "check",
+    "given": "Closed picker focused in LTR",
+    "when": "Open with Enter, move with Down then use Right and Left",
+    "then": "Right enters the child list and Left returns to the parent item",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.disabled-saved",
+    "kind": "check",
+    "given": "Saved leaf is disabled",
+    "when": "Open the picker by clicking",
+    "then": "Its enabled parent is highlighted instead of the disabled leaf",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.disabled-late",
+    "kind": "check",
+    "given": "Highlighted item becomes disabled while the popup is open",
+    "when": "Press Enter",
+    "then": "Previous selection is kept and the popup stays open",
     "source": "zag.cascade-select"
   }
 ]

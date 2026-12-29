@@ -11,8 +11,8 @@
     "id": "editable.revert",
     "kind": "check",
     "given": "Saved value populated or empty",
-    "when": "Edit or delete repeatedly then cancel",
-    "then": "Restore exact initial value without emitting commit",
+    "when": "Cancel after no change, after an edit and after repeated deletion",
+    "then": "Exact initial value is restored without emitting a commit",
     "source": "zag.editable"
   },
   {

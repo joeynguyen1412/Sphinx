@@ -46,5 +46,13 @@
     "when": "Send to one conversation then receive a reply",
     "then": "Recipient, sender, message order and timestamps survive switching threads",
     "source": "webuiproof"
+  },
+  {
+    "id": "feed.backoff",
+    "kind": "check",
+    "given": "Live service unavailable for several attempts",
+    "when": "Observe retries from many clients then let one connect briefly and drop",
+    "then": "Delays grow with variation up to a limit and reset only after a stable period",
+    "source": "niche.realtime-transport-contracts"
   }
 ]

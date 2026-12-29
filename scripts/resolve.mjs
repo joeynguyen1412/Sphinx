@@ -1,5 +1,7 @@
 import { manifest, read, scenario } from './mapping.mjs'
 
+const retired = read('retired')
+
 function resolve(args) {
   const [first, file, position] = args
   const byId = args.length === 1 && scenario(first)
@@ -22,7 +24,10 @@ function resolve(args) {
   if (cases.size) return [...cases.values()]
 }
 
-const results = resolve(process.argv.slice(2))
+const args = process.argv.slice(2)
+const results = args.length === 1 && Object.hasOwn(retired, args[0])
+  ? retired[args[0]].flatMap(id => resolve([id])).map(row => ({ replaces: args[0], ...row }))
+  : resolve(args)
 if (!results) {
   console.error('Use a scenario ID or SOURCE FILE [LOCATION]. See SOURCES.md for location formats.')
   process.exitCode = 1

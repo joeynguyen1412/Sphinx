@@ -14,5 +14,13 @@
     "when": "Zoom to 400%",
     "then": "Current step and remaining sequence stay readable",
     "source": "uswds.step-indicator"
+  },
+  {
+    "id": "steps.branch",
+    "kind": "check",
+    "given": "Next question depends on the answer",
+    "when": "Answer along two different paths",
+    "then": "Each path reaches its own next question and correct conclusion",
+    "source": "webuiproof"
   }
 ]

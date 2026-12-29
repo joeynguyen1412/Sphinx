@@ -24,14 +24,6 @@
     "source": "zag.tabs"
   },
   {
-    "id": "tabs.home",
-    "kind": "check",
-    "given": "Last automatic tab active",
-    "when": "Press Home",
-    "then": "First tab and panel activate",
-    "source": "zag.tabs"
-  },
-  {
     "id": "tabs.race",
     "kind": "check",
     "given": "Panels load asynchronously",
@@ -67,8 +59,8 @@
     "id": "tabs.announce",
     "kind": "check",
     "given": "Manual or automatic activation",
-    "when": "Move focus then activate using screen reader",
-    "then": "Focused item, selected state and panel association distinguishable",
+    "when": "Move between tabs then activate one with a screen reader",
+    "then": "Focused tab and any selection change are distinguishable",
     "source": "aria-at.tabs-manual-activation"
   },
   {
@@ -82,17 +74,17 @@
   {
     "id": "tabs.ends",
     "kind": "check",
-    "given": "Nonwrapping tab strip",
-    "when": "Repeat Home and End then arrow past nonwrapping ends",
-    "then": "Boundary selection stays active",
+    "given": "Automatic activation without wrapping",
+    "when": "Press End, Home, then arrow past each end",
+    "then": "Last then first tab activates and selection stays at the edge",
     "source": "zag.tabs"
   },
   {
     "id": "tabs.click",
     "kind": "check",
     "given": "Several tabs with distinct panels",
-    "when": "Click different tabs then click active tab again",
-    "then": "Only matching panel appears and repeated activation clears it only when configured",
+    "when": "Click each tab in turn",
+    "then": "Only the matching panel is visible and its tab is selected",
     "source": "zag.tabs"
   },
   {
@@ -126,5 +118,29 @@
     "when": "Activate offscreen tab initially and programmatically then select visible tab",
     "then": "Scroll strip only as needed without moving page",
     "source": "zag.tabs-scrollable"
+  },
+  {
+    "id": "tabs.read",
+    "kind": "check",
+    "given": "Tab list containing selected and unselected tabs",
+    "when": "Enter from both directions then request details with a screen reader",
+    "then": "Tab name, role, position and selected state are conveyed",
+    "source": "aria-at.tabs-manual-activation"
+  },
+  {
+    "id": "tabs.panel",
+    "kind": "check",
+    "given": "Visible panel labelled by its tab",
+    "when": "Move into it from the tab list and from content below with a screen reader",
+    "then": "Panel role and its tab name are conveyed before the content",
+    "source": "aria-at.tabs-manual-activation"
+  },
+  {
+    "id": "tabs.deselect",
+    "kind": "check",
+    "given": "Tabs allow clearing the selection",
+    "when": "Click the active tab, then in another run press Home or End on the already active tab",
+    "then": "Click clears the panel and keyboard navigation keeps it",
+    "source": "zag.tabs"
   }
 ]

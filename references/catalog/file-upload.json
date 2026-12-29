@@ -86,5 +86,37 @@
     "when": "Compare unrestricted and category wildcard filters",
     "then": "Only files matching configured categories enter submission",
     "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.locked",
+    "kind": "check",
+    "given": "Upload control disabled before interaction",
+    "when": "Try its button, drop area and keyboard access",
+    "then": "No chooser opens and disabled semantics are exposed",
+    "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.outside-drop",
+    "kind": "check",
+    "given": "Drop area inside a page",
+    "when": "Drop a file just outside it",
+    "then": "Page does not navigate to the file and nothing is attached",
+    "source": "niche.file-ingest-contracts"
+  },
+  {
+    "id": "file-upload.folder",
+    "kind": "check",
+    "given": "Drop contains files, a folder and a non-file item",
+    "when": "Drop them together",
+    "then": "Files are accepted and unsupported entries are named without failing the rest",
+    "source": "niche.pointer-gesture-contracts"
+  },
+  {
+    "id": "file-upload.size",
+    "kind": "check",
+    "given": "Maximum file size configured",
+    "when": "Choose then drop an oversized file",
+    "then": "File is rejected with the limit named before its content is processed",
+    "source": "niche.contenteditable-selection-contracts"
   }
 ]

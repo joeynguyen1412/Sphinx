@@ -34,17 +34,17 @@
   {
     "id": "text-input.wrap",
     "kind": "check",
-    "given": "Mixed-language labels",
-    "when": "Use Korean and long German strings at narrow width",
-    "then": "Text stays readable without clipping actions",
+    "given": "Labels in Korean, Japanese, Thai and long German text",
+    "when": "View them at narrow width",
+    "then": "Lines break at points valid for the language without clipping actions",
     "source": "ime"
   },
   {
     "id": "text-input.entry",
     "kind": "check",
-    "given": "Editable text field with supported characters",
-    "when": "Enter, replace and blur a sample",
-    "then": "Visible and submitted text match latest permitted value",
+    "given": "Text, email or phone field accepting a known sample",
+    "when": "Enter it, replace it then leave the field",
+    "then": "Visible and submitted text match the latest value",
     "source": "webuiproof"
   }
 ]

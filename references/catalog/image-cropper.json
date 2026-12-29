@@ -2,9 +2,9 @@
   {
     "id": "image-cropper.bounds",
     "kind": "check",
-    "given": "Resizable selection near image edge",
-    "when": "Move and resize via supported handles and keyboard in both text directions",
-    "then": "Respect physical direction, image boundary and minimum and maximum dimensions",
+    "given": "Crop frame touching an image edge",
+    "when": "Push it outward by pointer and arrow keys",
+    "then": "Frame stays inside the image",
     "source": "zag.image-cropper"
   },
   {
@@ -19,32 +19,32 @@
     "id": "image-cropper.viewport",
     "kind": "check",
     "given": "Image larger than viewport",
-    "when": "Pan and change zoom by wheel, keys and external control",
-    "then": "Image moves or scales beneath selection without losing alignment",
+    "when": "Zoom by wheel, keys and external control",
+    "then": "Image scales beneath the frame without losing alignment",
     "source": "zag.image-cropper"
   },
   {
     "id": "image-cropper.transform",
     "kind": "check",
-    "given": "Asymmetric image and visible crop",
-    "when": "Rotate, flip axes, reset one then export",
-    "then": "Output orientation and crop match preview",
+    "given": "Asymmetric image",
+    "when": "Rotate, flip each axis then reset one flip",
+    "then": "Preview reflects each remaining transform",
     "source": "zag.image-cropper"
   },
   {
     "id": "image-cropper.step",
     "kind": "check",
     "given": "Adjustable keyboard resize increments",
-    "when": "Resize by keyboard with larger-step modifiers",
-    "then": "Each modifier applies its configured increment",
+    "when": "Resize width and height by keyboard alone then with each larger-step modifier",
+    "then": "Chosen dimension changes by the configured increment",
     "source": "zag.image-cropper"
   },
   {
     "id": "image-cropper.fixed",
     "kind": "check",
     "given": "Fixed selection mode",
-    "when": "With fixed frame try resizing and panning by arrows in both directions",
-    "then": "Frame stays fixed and image moves under keyboard control",
+    "when": "Drag, resize and press arrows",
+    "then": "Frame stays fixed and arrows move the image under it",
     "source": "zag.image-cropper"
   },
   {
@@ -69,6 +69,62 @@
     "given": "Responsive container and constrained selection",
     "when": "Repeatedly grow and shrink viewport",
     "then": "Scale crop proportionally within current ratio and size limits",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.initial",
+    "kind": "check",
+    "given": "Image with cropping enabled",
+    "when": "Finish loading without interaction",
+    "then": "Image and an adjustable crop frame are both visible",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.move",
+    "kind": "check",
+    "given": "Crop frame away from image edges",
+    "when": "Drag it then move it with arrow keys",
+    "then": "Position changes and size stays the same",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.limits",
+    "kind": "check",
+    "given": "Minimum and maximum crop sizes configured",
+    "when": "Resize past each by pointer, keyboard and external control",
+    "then": "Size stops at the limit for every input",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.rtl",
+    "kind": "check",
+    "given": "Cropper inside an RTL page",
+    "when": "Move, resize and pan with horizontal arrows",
+    "then": "Result follows the physical direction pressed",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.shift",
+    "kind": "check",
+    "given": "No fixed aspect ratio",
+    "when": "Hold Shift while dragging a corner",
+    "then": "Ratio from the start of the drag is kept",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.pan",
+    "kind": "check",
+    "given": "Image larger than its viewport",
+    "when": "Drag outside the crop frame",
+    "then": "Image moves beneath an unchanged frame and zoom",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.export",
+    "kind": "check",
+    "given": "Cropped image rotated and flipped",
+    "when": "Export the result",
+    "then": "Exported orientation and pixels match the preview",
     "source": "zag.image-cropper"
   }
 ]

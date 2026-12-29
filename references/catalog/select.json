@@ -18,17 +18,17 @@
   {
     "id": "select.blur",
     "kind": "check",
-    "given": "Explicit confirmation required",
-    "when": "Highlight a different option then Tab out, click outside or press Escape in separate runs",
-    "then": "Popup closes without committing highlight",
+    "given": "Popup open with nothing newly chosen",
+    "when": "Press Escape, click outside or Tab out in separate runs",
+    "then": "Popup closes and the previous value is kept",
     "source": "zag.select"
   },
   {
     "id": "select.type",
     "kind": "check",
-    "given": "List supports prefix navigation",
-    "when": "Type matching prefixes repeatedly across groups, including Space during and after timeout",
-    "then": "Cycle visible matches in order, treating Space as text only during search",
+    "given": "Open list supports prefix navigation",
+    "when": "Type prefixes across groups, including Space during and after the timeout",
+    "then": "Highlight cycles visible matches in order and Space selects only after typing times out",
     "source": "zag.select"
   },
   {
@@ -58,8 +58,8 @@
   {
     "id": "select.arrows",
     "kind": "check",
-    "given": "Multiple enabled choices",
-    "when": "Open from both ends and navigate by hover, arrows, Home and End",
+    "given": "Open popup with several enabled choices",
+    "when": "Navigate by hover, arrows, Home and End",
     "then": "Highlight follows direction and wraps only when configured",
     "source": "zag.select"
   },
@@ -90,9 +90,65 @@
   {
     "id": "select.locked",
     "kind": "check",
-    "given": "Some choices become unavailable",
-    "when": "Open with disabled choice then disable active item before confirmation",
-    "then": "Skip locked items without accidental selection",
+    "given": "First of several saved choices is disabled",
+    "when": "Open by click and by keyboard",
+    "then": "Highlight starts on the first saved choice that is still enabled",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.toggle",
+    "kind": "check",
+    "given": "Closed select",
+    "when": "Click its trigger twice",
+    "then": "Popup opens then closes without changing the value",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.closed-arrows",
+    "kind": "check",
+    "given": "Closed select focused with and without a value",
+    "when": "Press Right then Left",
+    "then": "Value moves to the next or previous choice without opening the popup",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.closed-type",
+    "kind": "check",
+    "given": "Closed select focused",
+    "when": "Type a prefix, repeat a letter, then press Space after typing times out",
+    "then": "Value follows and cycles matches without opening, and the later Space opens the popup",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.open-arrows",
+    "kind": "check",
+    "given": "Closed select with several enabled choices and no value",
+    "when": "Press Down, then Up in a separate run",
+    "then": "Popup opens on the first choice for Down and the last for Up",
+    "source": "zag.select"
+  },
+  {
+    "id": "select.layer",
+    "kind": "check",
+    "given": "Select inside stacked dialogs whose popup mounts on first use",
+    "when": "Open it, choose by typing and by click, then reopen",
+    "then": "List appears above every dialog and choosing closes only the list",
+    "source": "zag.select-nested-dialog"
+  },
+  {
+    "id": "select.options",
+    "kind": "check",
+    "given": "Source of eligible choices is known",
+    "when": "Open the list without choosing",
+    "then": "Every eligible choice appears once in the agreed order",
+    "source": "webuiproof"
+  },
+  {
+    "id": "select.keep-disabled",
+    "kind": "check",
+    "given": "Saved option is highlighted then becomes disabled",
+    "when": "Press Enter, then Space in a separate run",
+    "then": "Option stays selected and the popup stays open",
     "source": "zag.select"
   }
 ]

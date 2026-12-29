@@ -19,8 +19,8 @@
     "id": "navigation-menu.dismiss",
     "kind": "check",
     "given": "Open navigation panel",
-    "when": "Escape from different links or dismiss outside with persistent hover",
-    "then": "Panel closes and focus follows dismissal target",
+    "when": "Press Escape from the trigger and different links, or press outside",
+    "then": "Panel closes and Escape restores focus to its trigger",
     "source": "zag.navigation-menu"
   },
   {
@@ -34,9 +34,49 @@
   {
     "id": "navigation-menu.arrows",
     "kind": "check",
-    "given": "Long panel with nonwrapping navigation",
-    "when": "Use arrows and Home or End across triggers and links",
-    "then": "Follow intended axis and stop at nonwrapping content edges",
+    "given": "Several navigation triggers",
+    "when": "Use arrows then Home and End on the triggers",
+    "then": "Focus moves between triggers along the menu axis and reaches both ends",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.persist",
+    "kind": "check",
+    "given": "Closing on pointer leave disabled",
+    "when": "Open by hover then move the pointer away",
+    "then": "Panel stays open until explicitly dismissed",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.activate",
+    "kind": "check",
+    "given": "Link focused inside an open panel",
+    "when": "Activate a link that keeps the page mounted",
+    "then": "Panel closes and focus returns to its trigger",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.close-delay",
+    "kind": "check",
+    "given": "Delayed close pending after an outside press",
+    "when": "Press Escape before it completes",
+    "then": "Panel closes once and does not reopen",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.open",
+    "kind": "check",
+    "given": "Closed navigation trigger",
+    "when": "Hover, click, Enter and Space in separate runs",
+    "then": "Matching panel opens for every supported input",
+    "source": "zag.navigation-menu"
+  },
+  {
+    "id": "navigation-menu.content-arrows",
+    "kind": "check",
+    "given": "Open panel with several links",
+    "when": "Use Up, Down, Home and End inside it",
+    "then": "Focus moves between links and stops at the first and last",
     "source": "zag.navigation-menu"
   }
 ]

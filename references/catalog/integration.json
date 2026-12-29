@@ -60,7 +60,7 @@
     "kind": "check",
     "given": "Embedded page suspended or recreated",
     "when": "Return from background in both states",
-    "then": "Page becomes interactive with restored or explicitly reset state",
+    "then": "Text and controls are painted and usable with restored or explicitly reset state",
     "source": "niche.frontend-report-triage"
   },
   {

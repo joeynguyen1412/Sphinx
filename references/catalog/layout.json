@@ -122,9 +122,9 @@
   {
     "id": "layout.content",
     "kind": "check",
-    "given": "Known title, instruction, caption or footer copy",
-    "when": "Read rendered section at supported sizes",
-    "then": "Expected text is complete, accurate and associated with correct section",
+    "given": "Known instruction, guidance or footer copy",
+    "when": "Read the rendered section at supported sizes",
+    "then": "Text is complete, accurate and placed in the correct section",
     "source": "webuiproof"
   },
   {
@@ -133,6 +133,54 @@
     "given": "A card design check has no complete acceptance criterion",
     "when": "Identify the approved reference and interaction state",
     "then": "Agree on the fields, visual states and comparison tolerance before grading",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.motion",
+    "kind": "check",
+    "given": "Approved reference includes animation",
+    "when": "Trigger it and sample start, intermediate and final frames",
+    "then": "Timing and intermediate frames match and one settled screenshot is not accepted as proof",
+    "source": "niche.design-to-code-fidelity"
+  },
+  {
+    "id": "layout.emphasis",
+    "kind": "check",
+    "given": "Item changes weight on hover or when current",
+    "when": "Hover and select items in each supported script",
+    "then": "Neighboring items keep their position",
+    "source": "niche.i18n-copy-and-layout"
+  },
+  {
+    "id": "layout.failure",
+    "kind": "check",
+    "given": "Page or section cannot load or throws while rendering",
+    "when": "Open it in the failing state then retry after recovery",
+    "then": "Specific message and recovery action appear instead of a blank screen, then content returns",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.sidebar",
+    "kind": "check",
+    "given": "Page with a collapsible sidebar",
+    "when": "Collapse then expand it",
+    "then": "Main content uses the released space and the control stays reachable in both states",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.scroll",
+    "kind": "check",
+    "given": "Page longer than its viewport",
+    "when": "Scroll to the end and back by wheel, touch and keyboard",
+    "then": "Every section can be reached and none stays covered by fixed content",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.view",
+    "kind": "check",
+    "given": "Same records offered in two views",
+    "when": "Switch view then switch back",
+    "then": "Records, order and selection stay the same in both",
     "source": "webuiproof"
   }
 ]

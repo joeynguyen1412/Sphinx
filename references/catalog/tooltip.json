@@ -10,9 +10,9 @@
   {
     "id": "tooltip.escape",
     "kind": "check",
-    "given": "Tooltip open or pending from focus or hover",
-    "when": "Dismiss with Escape or press then keep focus or return from popup",
-    "then": "Description stays dismissed until fresh activation",
+    "given": "Tooltip open, or pending after focus, by keyboard or hover",
+    "when": "Press Escape or move focus away",
+    "then": "Description closes and stays closed until the pointer returns or another trigger is reached",
     "source": "zag.tooltip"
   },
   {
@@ -78,5 +78,29 @@
     "when": "Escape twice over dialog",
     "then": "Tooltip closes before dialog",
     "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.press",
+    "kind": "check",
+    "given": "Tooltip opened by hover or focus",
+    "when": "Press its trigger",
+    "then": "Description closes and stays closed until a fresh hover or focus",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.focus-return",
+    "kind": "check",
+    "given": "Trigger has a tooltip and also opens a popup",
+    "when": "Close the popup with Escape",
+    "then": "Focus returns to the trigger without showing the tooltip",
+    "source": "zag.tooltip"
+  },
+  {
+    "id": "tooltip.content",
+    "kind": "check",
+    "given": "Several records with their own hover details",
+    "when": "Hover or focus two different records",
+    "then": "Each tooltip shows the values of its own record",
+    "source": "webuiproof"
   }
 ]

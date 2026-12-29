@@ -6,5 +6,13 @@
     "when": "Type to limit, exceed it and delete",
     "then": "Remaining count and accessible error recover together",
     "source": "uswds.character-count"
+  },
+  {
+    "id": "character-count.announce",
+    "kind": "check",
+    "given": "Limited text field with a screen reader running",
+    "when": "Focus the field, type several characters then pause",
+    "then": "Label, limit and updated remaining count are announced without interrupting each keystroke",
+    "source": "uswds.character-count"
   }
 ]

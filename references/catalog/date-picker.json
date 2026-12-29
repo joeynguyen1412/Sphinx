@@ -1,13 +1,5 @@
 [
   {
-    "id": "date-picker.week",
-    "kind": "check",
-    "given": "March 3, 2028 focused",
-    "when": "Press Up",
-    "then": "Focus moves to February 25, 2028",
-    "source": "zag.date-picker"
-  },
-  {
     "id": "date-picker.range",
     "kind": "check",
     "given": "Only a subset of dates allowed",
@@ -48,22 +40,6 @@
     "source": "original"
   },
   {
-    "id": "date-picker.month-preview",
-    "kind": "check",
-    "given": "Range anchored in a year grid",
-    "when": "Hover earlier and later months across year boundary",
-    "then": "Preview spans anchor and hovered month without commit",
-    "source": "zag.date-picker-month"
-  },
-  {
-    "id": "date-picker.year-preview",
-    "kind": "check",
-    "given": "Range anchored in a decade grid",
-    "when": "Hover earlier and later years across decade boundary then leave",
-    "then": "Temporary band spans both endpoints and clears without editing saved range",
-    "source": "zag.date-picker-year"
-  },
-  {
     "id": "date-picker.timezone",
     "kind": "check",
     "given": "Date-only booking saved",
@@ -98,9 +74,9 @@
   {
     "id": "date-picker.days",
     "kind": "check",
-    "given": "Day grid in LTR",
-    "when": "Navigate left, right and down in LTR grid",
-    "then": "Move one day horizontally or seven days vertically",
+    "given": "Day grid in LTR with a date near the start of a month focused",
+    "when": "Press Right, Left, Down and Up in separate runs",
+    "then": "Focus moves one day horizontally or seven days vertically, crossing into the adjacent month when needed",
     "source": "zag.date-picker"
   },
   {
@@ -163,8 +139,8 @@
     "id": "date-picker.restart",
     "kind": "check",
     "given": "Completed date range",
-    "when": "Confirm new start over complete range then reopen",
-    "then": "Discard stale end and resume preview from new start with end ready",
+    "when": "Confirm a new start over it",
+    "then": "Old end is discarded and the next choice sets the new end",
     "source": "zag.date-picker"
   },
   {
@@ -203,16 +179,48 @@
     "id": "date-picker.months",
     "kind": "check",
     "given": "Month selection grid",
-    "when": "Navigate year boundaries and select months with and without constraints",
-    "then": "All months appear and only in-range choices commit",
+    "when": "Inspect the year then press Home and End",
+    "then": "All twelve months appear and focus reaches the first and last",
     "source": "zag.date-picker-month"
   },
   {
     "id": "date-picker.years",
     "kind": "check",
     "given": "Decade grid with adjacent years",
-    "when": "Navigate decade boundaries then choose adjacent year",
-    "then": "Decade updates and only bounds disable choices",
+    "when": "Press Home and End then choose a year outside the decade",
+    "then": "Focus reaches the ends of the decade and the grid moves to the chosen year",
     "source": "zag.date-picker-year"
+  },
+  {
+    "id": "date-picker.preview",
+    "kind": "check",
+    "given": "Range start chosen in a day, month or decade grid",
+    "when": "Hover before and after it, across the edge of the visible grid, then leave",
+    "then": "Temporary band spans start to hovered cell and clears without changing the saved range",
+    "source": "zag.date-picker-month"
+  },
+  {
+    "id": "date-picker.resume",
+    "kind": "check",
+    "given": "Only the range start is chosen",
+    "when": "Close then reopen the picker and choose a later date",
+    "then": "Choice becomes the range end instead of a new start",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.recommit",
+    "kind": "check",
+    "given": "Start field already holds a valid date",
+    "when": "Retype the same date unformatted and move straight to the end field",
+    "then": "Start is reformatted in place and the end field stays empty",
+    "source": "zag.date-picker"
+  },
+  {
+    "id": "date-picker.view-limits",
+    "kind": "check",
+    "given": "Month and decade grids shown with and without date limits",
+    "when": "Inspect and choose cells inside and outside the limits",
+    "then": "Only out-of-range cells are disabled and in-range cells commit",
+    "source": "zag.date-picker-month"
   }
 ]

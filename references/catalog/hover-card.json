@@ -18,9 +18,9 @@
   {
     "id": "hover-card.transit",
     "kind": "check",
-    "given": "Shared hover and focus trigger",
-    "when": "Hover, focus, blur while hovered and cross between trigger and preview",
-    "then": "Remain visible while either region owns hover or focus",
+    "given": "Preview opened by hover or focus",
+    "when": "Blur the trigger while hovering then cross between trigger and preview",
+    "then": "Preview stays visible while either region owns hover or focus",
     "source": "zag.hover-card"
   },
   {
@@ -30,5 +30,13 @@
     "when": "Leave both regions or press Escape",
     "then": "No preview remains",
     "source": "zag.hover-card-multiple-trigger"
+  },
+  {
+    "id": "hover-card.open",
+    "kind": "check",
+    "given": "Preview closed",
+    "when": "Hover its trigger, then focus it by keyboard in a separate run",
+    "then": "Preview is absent beforehand and appears for either input",
+    "source": "zag.hover-card"
   }
 ]

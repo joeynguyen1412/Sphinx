@@ -3,8 +3,8 @@
     "id": "data-table.filter",
     "kind": "check",
     "given": "Several categories and at least one distractor record",
-    "when": "Apply single and combined filters",
-    "then": "Every displayed item matches and any filtered counts or subtotals use the same records",
+    "when": "Apply one filter, combine another then remove the first",
+    "then": "Every displayed item and dependent count matches the filter controls shown as active",
     "source": "webuiproof"
   },
   {
@@ -130,9 +130,9 @@
   {
     "id": "data-table.columns",
     "kind": "check",
-    "given": "Structured records",
-    "when": "Inspect headers and row cells at both ends",
-    "then": "Column labels, units and row values correspond",
+    "given": "Structured records with distinct known values",
+    "when": "Compare headers and sampled cells by record and column, including both ends",
+    "then": "Each value sits under the correct header with the expected unit and format",
     "source": "webuiproof"
   },
   {
@@ -157,14 +157,6 @@
     "given": "Filter settings hidden",
     "when": "Open then close filter panel without applying",
     "then": "Filter controls become reachable and untouched result set stays intact",
-    "source": "webuiproof"
-  },
-  {
-    "id": "data-table.cell",
-    "kind": "check",
-    "given": "Rows have distinct known values",
-    "when": "Compare selected cells with fixture by row and column ID",
-    "then": "Each cell preserves correct record, format and unit",
     "source": "webuiproof"
   },
   {

@@ -30,7 +30,7 @@ test('every source location maps once to an existing scenario with no extra entr
     }
   }
   assert.equal(count,4867)
-  assert.equal(unique.size,650)
+  assert.equal(unique.size,778)
 })
 
 test('equivalent interactions converge across projects and implementations', () => {
@@ -68,4 +68,29 @@ test('incomplete upstream expectation remains a decision and section IDs are exa
   assert.equal(row.scenario.kind,'decision')
   const [cancel] = JSON.parse(run('playwright','todo','3.2').stdout)
   assert.equal(cancel.scenario.id,'editable-list.cancel')
+})
+
+test('retired IDs resolve to live replacements and stay out of the catalog', () => {
+  const retired = read('retired')
+  for (const [old, next] of Object.entries(retired)) {
+    assert.ok(!ids.has(old), old+' is still in the catalog')
+    assert.ok(next.length)
+    for (const id of next) assert.ok(ids.has(id), old+' points to '+id)
+  }
+  const rows = JSON.parse(run('form.contact').stdout)
+  assert.deepEqual(rows.map(x=>x.scenario.id),['text-input.entry','form.invalid'])
+  assert.ok(rows.every(x=>x.replaces === 'form.contact' && x.origins.length))
+})
+
+test('split outcomes keep separate destinations', () => {
+  const at = (source,file,key) => read('mapping/'+source)[file][key]
+  const pairs = [
+    ['uswds','button',5,6], ['uswds','card',8,9], ['zag','select',207,75],
+    ['zag','select',411,422], ['zag','presence',12,34], ['zag','slider',166,398],
+    ['aria-at','tabs-manual-activation',1,13], ['aria-at','banner',1,13]
+  ]
+  for (const [source,file,a,b] of pairs) {
+    assert.notEqual(at(source,file,a),at(source,file,b),source+' '+file+' '+a+' and '+b)
+  }
+  assert.equal(at('webuiproof','000139','data_display_testing/1'),'layout.content')
 })

@@ -2,6 +2,7 @@
   {
     "id": "image-cropper.bounds",
     "kind": "check",
+    "verify": "browser",
     "given": "Crop frame touching an image edge",
     "when": "Push it outward by pointer and arrow keys",
     "then": "Frame stays inside the image",
@@ -10,6 +11,7 @@
   {
     "id": "image-cropper.ratio",
     "kind": "check",
+    "verify": "browser",
     "given": "Aspect ratio locked",
     "when": "Resize using a corner",
     "then": "Result preserves ratio",
@@ -18,6 +20,7 @@
   {
     "id": "image-cropper.viewport",
     "kind": "check",
+    "verify": "browser",
     "given": "Image larger than viewport",
     "when": "Zoom by wheel, keys and external control",
     "then": "Image scales beneath the frame without losing alignment",
@@ -26,6 +29,7 @@
   {
     "id": "image-cropper.transform",
     "kind": "check",
+    "verify": "browser",
     "given": "Asymmetric image",
     "when": "Rotate, flip each axis then reset one flip",
     "then": "Preview reflects each remaining transform",
@@ -34,6 +38,7 @@
   {
     "id": "image-cropper.step",
     "kind": "check",
+    "verify": "browser",
     "given": "Adjustable keyboard resize increments",
     "when": "Resize width and height by keyboard alone then with each larger-step modifier",
     "then": "Chosen dimension changes by the configured increment",
@@ -42,6 +47,7 @@
   {
     "id": "image-cropper.fixed",
     "kind": "check",
+    "verify": "browser",
     "given": "Fixed selection mode",
     "when": "Drag, resize and press arrows",
     "then": "Frame stays fixed and arrows move the image under it",
@@ -50,6 +56,7 @@
   {
     "id": "image-cropper.handles",
     "kind": "check",
+    "verify": "browser",
     "given": "Resizable rectangle away from bounds",
     "when": "Grow and shrink from each side and corner",
     "then": "Dragged edges move and opposite anchors stay fixed",
@@ -58,6 +65,7 @@
   {
     "id": "image-cropper.rect",
     "kind": "check",
+    "verify": "browser",
     "given": "Programmatic rectangle support",
     "when": "Programmatically set a rectangle then fill available space",
     "then": "Requested crop fits viewport without changing pan or zoom",
@@ -66,6 +74,7 @@
   {
     "id": "image-cropper.responsive",
     "kind": "check",
+    "verify": "browser",
     "given": "Responsive container and constrained selection",
     "when": "Repeatedly grow and shrink viewport",
     "then": "Scale crop proportionally within current ratio and size limits",
@@ -74,6 +83,7 @@
   {
     "id": "image-cropper.initial",
     "kind": "check",
+    "verify": "browser",
     "given": "Image with cropping enabled",
     "when": "Finish loading without interaction",
     "then": "Image and an adjustable crop frame are both visible",
@@ -82,6 +92,7 @@
   {
     "id": "image-cropper.move",
     "kind": "check",
+    "verify": "browser",
     "given": "Crop frame away from image edges",
     "when": "Drag it then move it with arrow keys",
     "then": "Position changes and size stays the same",
@@ -90,6 +101,7 @@
   {
     "id": "image-cropper.limits",
     "kind": "check",
+    "verify": "browser",
     "given": "Minimum and maximum crop sizes configured",
     "when": "Resize past each by pointer, keyboard and external control",
     "then": "Size stops at the limit for every input",
@@ -98,6 +110,7 @@
   {
     "id": "image-cropper.rtl",
     "kind": "check",
+    "verify": "browser",
     "given": "Cropper inside an RTL page",
     "when": "Move, resize and pan with horizontal arrows",
     "then": "Result follows the physical direction pressed",
@@ -106,6 +119,7 @@
   {
     "id": "image-cropper.shift",
     "kind": "check",
+    "verify": "browser",
     "given": "No fixed aspect ratio",
     "when": "Hold Shift while dragging a corner",
     "then": "Ratio from the start of the drag is kept",
@@ -114,6 +128,7 @@
   {
     "id": "image-cropper.pan",
     "kind": "check",
+    "verify": "browser",
     "given": "Image larger than its viewport",
     "when": "Drag outside the crop frame",
     "then": "Image moves beneath an unchanged frame and zoom",
@@ -122,6 +137,7 @@
   {
     "id": "image-cropper.export",
     "kind": "check",
+    "verify": "browser",
     "given": "Cropped image rotated and flipped",
     "when": "Export the result",
     "then": "Exported orientation and pixels match the preview",

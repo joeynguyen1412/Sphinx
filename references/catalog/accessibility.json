@@ -2,6 +2,7 @@
   {
     "id": "accessibility.focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Interactive controls beside sticky or overlapping content",
     "when": "Focus each control by keyboard at normal and high zoom",
     "then": "Indicator is visible with sufficient size and contrast and the focused control is not obscured",
@@ -10,6 +11,7 @@
   {
     "id": "accessibility.contrast",
     "kind": "check",
+    "verify": "browser",
     "given": "Controls and text in multiple states",
     "when": "Measure foreground, boundaries and focus cues in each theme",
     "then": "Required contrast holds for applicable roles",
@@ -18,6 +20,7 @@
   {
     "id": "accessibility.target",
     "kind": "check",
+    "verify": "touch",
     "given": "Adjacent touch controls",
     "when": "Tap edges on a physical device",
     "then": "Intended control activates without touching its neighbor",
@@ -26,6 +29,7 @@
   {
     "id": "accessibility.noncolor",
     "kind": "check",
+    "verify": "browser",
     "given": "Status uses color",
     "when": "Inspect without color cues",
     "then": "Meaning still available from text or shape",
@@ -34,6 +38,7 @@
   {
     "id": "accessibility.reflow",
     "kind": "check",
+    "verify": "browser",
     "given": "Long translated content",
     "when": "Zoom to 400% then enlarge text separately",
     "then": "No clipping, overlap or lost controls",
@@ -42,6 +47,7 @@
   {
     "id": "accessibility.orientation",
     "kind": "check",
+    "verify": "touch",
     "given": "Small touchscreen",
     "when": "Rotate both ways mid-task",
     "then": "Content and actions remain available without resetting edits",
@@ -50,6 +56,7 @@
   {
     "id": "accessibility.headings",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Page with nested sections",
     "when": "Navigate by heading with a screen reader",
     "then": "Levels convey structure and headings describe each section",
@@ -58,6 +65,7 @@
   {
     "id": "accessibility.purpose",
     "kind": "check",
+    "verify": "dom",
     "given": "Interactive labels visible",
     "when": "Navigate by links and controls",
     "then": "Names describe purpose and destinations in context",
@@ -66,6 +74,7 @@
   {
     "id": "accessibility.context",
     "kind": "check",
+    "verify": "browser",
     "given": "Interactive field",
     "when": "Move focus through without activating",
     "then": "No unexpected navigation or submission",
@@ -74,6 +83,7 @@
   {
     "id": "accessibility.keyboard",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer actions available",
     "when": "Complete task using only keyboard",
     "then": "Every operation has a reachable keyboard equivalent",
@@ -82,6 +92,7 @@
   {
     "id": "accessibility.audit",
     "kind": "check",
+    "verify": "browser",
     "given": "Each supported component state",
     "when": "Run automated accessibility checks before and after interaction",
     "then": "No new rule failures, with manual checks recorded separately",
@@ -90,6 +101,7 @@
   {
     "id": "accessibility.order",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Reading and interactive content interleaved",
     "when": "Traverse with screen reader forward then backward",
     "then": "Spoken order preserves meaningful visual sequence",
@@ -98,6 +110,7 @@
   {
     "id": "accessibility.semantic",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Named control or region with state",
     "when": "Inspect it using a screen reader before and after activation",
     "then": "Role, name, value, group and applicable state match the visible UI",
@@ -106,6 +119,7 @@
   {
     "id": "accessibility.instructions",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Field with requirements",
     "when": "Focus field and read associated hint",
     "then": "Format and constraints available visually and audibly before entry",
@@ -114,6 +128,7 @@
   {
     "id": "accessibility.list",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Flat and nested collections",
     "when": "Read by list and item",
     "then": "List type, hierarchy, sequence and item count correspond to visible structure",
@@ -122,6 +137,7 @@
   {
     "id": "accessibility.plain",
     "kind": "check",
+    "verify": "browser",
     "given": "Instructions for a multi-step task",
     "when": "Ask a first-time reader to follow them",
     "then": "Required actions and success criteria can be located without internal terminology",
@@ -130,6 +146,7 @@
   {
     "id": "accessibility.trap",
     "kind": "check",
+    "verify": "browser",
     "given": "Component contains focusable content and is not a modal layer",
     "when": "Enter it by keyboard then leave using Tab, Shift+Tab or a documented exit key",
     "then": "Focus continues to content outside in either direction",
@@ -138,6 +155,7 @@
   {
     "id": "accessibility.focus-order",
     "kind": "check",
+    "verify": "browser",
     "given": "Several focusable controls in a visual sequence",
     "when": "Tab forward through them then Shift+Tab back",
     "then": "Focus follows reading order without skipping or repeating a control",

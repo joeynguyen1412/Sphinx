@@ -2,6 +2,7 @@
   {
     "id": "calculator.expression",
     "kind": "check",
+    "verify": "dom",
     "given": "Calculator accepts digits and operators",
     "when": "Enter two operands with an operator then evaluate",
     "then": "Expression shows each input in order and the result is correct",
@@ -10,6 +11,7 @@
   {
     "id": "calculator.edit",
     "kind": "check",
+    "verify": "dom",
     "given": "Expression with several digits and operators",
     "when": "Delete once then clear",
     "then": "Only the last character is removed, then the whole expression empties",
@@ -18,6 +20,7 @@
   {
     "id": "calculator.history",
     "kind": "check",
+    "verify": "dom",
     "given": "History enabled",
     "when": "Complete two calculations",
     "then": "Each expression and result is listed once in order",

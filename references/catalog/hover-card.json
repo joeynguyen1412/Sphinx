@@ -2,6 +2,7 @@
   {
     "id": "hover-card.blur",
     "kind": "check",
+    "verify": "browser",
     "given": "Focusable preview trigger",
     "when": "Focus then Tab away from preview",
     "then": "Preview closes when focus leaves both regions",
@@ -10,6 +11,7 @@
   {
     "id": "hover-card.owner",
     "kind": "check",
+    "verify": "browser",
     "given": "Two triggers share preview",
     "when": "Move focus between triggers",
     "then": "Content and anchor track latest trigger",
@@ -18,6 +20,7 @@
   {
     "id": "hover-card.transit",
     "kind": "check",
+    "verify": "browser",
     "given": "Preview opened by hover or focus",
     "when": "Blur the trigger while hovering then cross between trigger and preview",
     "then": "Preview stays visible while either region owns hover or focus",
@@ -26,6 +29,7 @@
   {
     "id": "hover-card.close",
     "kind": "check",
+    "verify": "browser",
     "given": "Visible preview",
     "when": "Leave both regions or press Escape",
     "then": "No preview remains",
@@ -34,6 +38,7 @@
   {
     "id": "hover-card.open",
     "kind": "check",
+    "verify": "dom",
     "given": "Preview closed",
     "when": "Hover its trigger, then focus it by keyboard in a separate run",
     "then": "Preview is absent beforehand and appears for either input",

@@ -2,6 +2,7 @@
   {
     "id": "editable-list.cancel",
     "kind": "check",
+    "verify": "dom",
     "given": "Editing saved title",
     "when": "Replace then Escape",
     "then": "Original title remains",
@@ -10,6 +11,7 @@
   {
     "id": "editable-list.trim",
     "kind": "decision",
+    "verify": "policy",
     "given": "Draft has surrounding spaces",
     "when": "Commit",
     "then": "Decide whether spaces are significant",
@@ -18,6 +20,7 @@
   {
     "id": "editable-list.blur",
     "kind": "decision",
+    "verify": "policy",
     "given": "Draft has changes",
     "when": "Click another row",
     "then": "Choose save, discard or prompt",
@@ -26,6 +29,7 @@
   {
     "id": "editable-list.clear",
     "kind": "check",
+    "verify": "dom",
     "given": "Two complete rows and one active",
     "when": "Clear completed",
     "then": "Only active row remains",
@@ -34,6 +38,7 @@
   {
     "id": "editable-list.filter",
     "kind": "check",
+    "verify": "dom",
     "given": "Active-only filter",
     "when": "Complete row then show all",
     "then": "Row disappears from active view but remains in all",
@@ -42,6 +47,7 @@
   {
     "id": "editable-list.persist",
     "kind": "check",
+    "verify": "browser",
     "given": "Local persistence enabled",
     "when": "Reload after creation",
     "then": "Record appears exactly once",
@@ -50,6 +56,7 @@
   {
     "id": "editable-list.add",
     "kind": "check",
+    "verify": "dom",
     "given": "Empty collection",
     "when": "Submit one title then two more",
     "then": "Three distinct rows appear once in insertion order and editor clears",
@@ -58,6 +65,7 @@
   {
     "id": "editable-list.create-trim",
     "kind": "decision",
+    "verify": "policy",
     "given": "New title surrounded by spaces",
     "when": "Submit",
     "then": "Choose trimming or preservation on creation",
@@ -66,6 +74,7 @@
   {
     "id": "editable-list.done",
     "kind": "check",
+    "verify": "dom",
     "given": "Multiple active rows",
     "when": "Complete two then reopen one",
     "then": "Only chosen rows change and remaining count follows",
@@ -74,6 +83,7 @@
   {
     "id": "editable-list.bulk",
     "kind": "check",
+    "verify": "dom",
     "given": "Mixed completion",
     "when": "Mark all complete then all incomplete",
     "then": "Every row and aggregate control agree after each action",
@@ -82,6 +92,7 @@
   {
     "id": "editable-list.edit",
     "kind": "check",
+    "verify": "dom",
     "given": "Double-click editing supported",
     "when": "Double-click one row, change title and confirm",
     "then": "Only that row updates",
@@ -90,6 +101,7 @@
   {
     "id": "editable-list.erase",
     "kind": "decision",
+    "verify": "policy",
     "given": "Editing a saved title",
     "when": "Commit empty text",
     "then": "Choose deletion, validation or revert",
@@ -98,6 +110,7 @@
   {
     "id": "editable-list.delete",
     "kind": "check",
+    "verify": "browser",
     "given": "Several saved records",
     "when": "Delete one and refresh then remove last record",
     "then": "Only intended IDs disappear and count and empty-state controls update",
@@ -106,6 +119,7 @@
   {
     "id": "editable-list.completed",
     "kind": "check",
+    "verify": "dom",
     "given": "Mixed completion",
     "when": "Show completed then all",
     "then": "Only completed rows initially, then full set in original order",

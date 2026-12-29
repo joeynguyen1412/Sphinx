@@ -2,6 +2,7 @@
   {
     "id": "dialog.nest",
     "kind": "check",
+    "verify": "browser",
     "given": "Child modal is open",
     "when": "Press Escape once",
     "then": "Only child closes and focus returns inside parent",
@@ -10,6 +11,7 @@
   {
     "id": "dialog.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Named modal starts on a field",
     "when": "Open with a screen reader",
     "then": "Dialog name, context and field are conveyed",
@@ -18,6 +20,7 @@
   {
     "id": "dialog.isolate",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Two modals overlap",
     "when": "Browse headings with assistive technology",
     "then": "Only top layer is exposed",
@@ -26,6 +29,7 @@
   {
     "id": "dialog.cycle",
     "kind": "check",
+    "verify": "browser",
     "given": "Two controls are focusable",
     "when": "Tab past last then Shift+Tab from first",
     "then": "Focus wraps inside both ways",
@@ -34,6 +38,7 @@
   {
     "id": "dialog.rotate",
     "kind": "check",
+    "verify": "touch",
     "given": "Long form on phone",
     "when": "Rotate to landscape",
     "then": "Submit and close remain reachable",
@@ -42,6 +47,7 @@
   {
     "id": "dialog.motion",
     "kind": "check",
+    "verify": "browser",
     "given": "Reduced motion or cancelled exit animation",
     "when": "Dismiss without waiting for transition events",
     "then": "Focus and scroll recover even when no end event fires",
@@ -50,6 +56,7 @@
   {
     "id": "dialog.locks",
     "kind": "check",
+    "verify": "browser",
     "given": "Drawer locks scroll",
     "when": "Open and close nested modal",
     "then": "Page stays locked until drawer closes",
@@ -58,6 +65,7 @@
   {
     "id": "dialog.late",
     "kind": "check",
+    "verify": "browser",
     "given": "Content is loading",
     "when": "Cancel then resolve load",
     "then": "No late focus transfer or page lock",
@@ -66,6 +74,7 @@
   {
     "id": "dialog.owner",
     "kind": "check",
+    "verify": "browser",
     "given": "Shared dialog launched from multiple controls",
     "when": "Open from one control then from another and dismiss each time",
     "then": "Only the active launcher signals expansion and receives restored focus",
@@ -74,6 +83,7 @@
   {
     "id": "dialog.tab",
     "kind": "check",
+    "verify": "browser",
     "given": "Modal deliberately suppresses initial focus",
     "when": "Open then Tab and dismiss by Escape",
     "then": "Opening skips autofocus while keyboard containment and dismissal still work",
@@ -82,6 +92,7 @@
   {
     "id": "dialog.outside",
     "kind": "check",
+    "verify": "browser",
     "given": "Modeless popup visible",
     "when": "Click outside editable field",
     "then": "Clicked field retains focus",
@@ -90,6 +101,7 @@
   {
     "id": "dialog.initial",
     "kind": "check",
+    "verify": "browser",
     "given": "Opening animation pending",
     "when": "Open and immediately type",
     "then": "Initial input receives first keystroke",
@@ -98,6 +110,7 @@
   {
     "id": "dialog.updates",
     "kind": "check",
+    "verify": "dom",
     "given": "Externally controlled dialog",
     "when": "Request closed then open in one update",
     "then": "Final open state wins",
@@ -106,6 +119,7 @@
   {
     "id": "dialog.boundary",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Single and nested modal with screen reader",
     "when": "Read to both boundaries and try continuing beyond each",
     "then": "Focus remains in active reading context without exposing background",
@@ -114,6 +128,7 @@
   {
     "id": "dialog.transition",
     "kind": "check",
+    "verify": "browser",
     "given": "Exit animation active",
     "when": "Reopen before completion",
     "then": "Old cleanup cannot remove reopened content",
@@ -122,6 +137,7 @@
   {
     "id": "dialog.dismiss",
     "kind": "check",
+    "verify": "browser",
     "given": "Closable modal open",
     "when": "Press Escape or use keyboard close control",
     "then": "Modal dismissed and focus restored to a valid invoker",
@@ -130,6 +146,7 @@
   {
     "id": "dialog.start",
     "kind": "check",
+    "verify": "browser",
     "given": "Explicit focus destination configured",
     "when": "Open outer and nested modals",
     "then": "Configured close action or field receives focus only in foreground layer",
@@ -138,6 +155,7 @@
   {
     "id": "dialog.open",
     "kind": "check",
+    "verify": "dom",
     "given": "An action reveals supplementary content",
     "when": "Activate from a known item",
     "then": "One correctly named panel appears with relevant details and usable dismissal",
@@ -146,6 +164,7 @@
   {
     "id": "dialog.parent",
     "kind": "check",
+    "verify": "browser",
     "given": "Child action may close entire stack",
     "when": "Close parent from child action",
     "then": "Both layers leave without stranded focus",
@@ -154,6 +173,7 @@
   {
     "id": "dialog.portal",
     "kind": "check",
+    "verify": "browser",
     "given": "Portal attached outside modal DOM subtree",
     "when": "Open portalled menu inside modal",
     "then": "Menu remains accessible while background stays hidden",
@@ -162,6 +182,7 @@
   {
     "id": "dialog.return",
     "kind": "check",
+    "verify": "browser",
     "given": "Modeless layer with return target",
     "when": "Dismiss via Escape, close control or nonfocusable backdrop",
     "then": "Restore invoker focus",
@@ -170,6 +191,7 @@
   {
     "id": "dialog.notify",
     "kind": "check",
+    "verify": "dom",
     "given": "Visibility notifications enabled",
     "when": "Repeat identical visibility requests",
     "then": "Emit once per effective transition",
@@ -178,6 +200,7 @@
   {
     "id": "dialog.launch",
     "kind": "check",
+    "verify": "dom",
     "given": "Launcher focused and dialog closed",
     "when": "Press Enter, then Space in a separate run",
     "then": "Dialog opens once per press",
@@ -186,6 +209,7 @@
   {
     "id": "dialog.closing",
     "kind": "check",
+    "verify": "browser",
     "given": "Layer is playing its exit animation",
     "when": "Press Tab repeatedly and activate page content before it finishes",
     "then": "Closing controls are unreachable and page interaction is already restored",
@@ -194,6 +218,7 @@
   {
     "id": "dialog.load-failure",
     "kind": "check",
+    "verify": "dom",
     "given": "Dialog content is fetched when opened",
     "when": "Fail the load, retry then open a different dialog",
     "then": "Failure releases open state and locks so both attempts can proceed",

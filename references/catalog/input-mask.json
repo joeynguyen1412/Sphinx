@@ -2,6 +2,7 @@
   {
     "id": "input-mask.incomplete",
     "kind": "check",
+    "verify": "dom",
     "given": "Partial masked value",
     "when": "Submit then complete missing positions",
     "then": "Feedback identifies invalid entry and clears on correction",

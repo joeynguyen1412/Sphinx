@@ -2,6 +2,7 @@
   {
     "id": "date-input.segment",
     "kind": "check",
+    "verify": "dom",
     "given": "Empty segment, never filled or cleared after typing, with a configured fallback date",
     "when": "Press Up or Down on it, including after the fallback date changes",
     "then": "Segment starts from the current fallback without restoring the erased value",
@@ -10,6 +11,7 @@
   {
     "id": "date-input.rollover",
     "kind": "check",
+    "verify": "dom",
     "given": "Valid date in a long month",
     "when": "Change month to February",
     "then": "No impossible date silently submitted",
@@ -18,6 +20,7 @@
   {
     "id": "date-input.focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Separate editable segments",
     "when": "Click a segment then outside",
     "then": "Only chosen segment gains focus then all lose it",
@@ -26,6 +29,7 @@
   {
     "id": "date-input.arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "At least two segments",
     "when": "Move horizontally across segments and past endpoints",
     "then": "Focus stops at outer edges",
@@ -34,6 +38,7 @@
   {
     "id": "date-input.advance",
     "kind": "check",
+    "verify": "dom",
     "given": "Known local segment order",
     "when": "Enter complete date and repeat with unambiguous single digits",
     "then": "Advance as each segment completes and commit correct date",
@@ -42,6 +47,7 @@
   {
     "id": "date-input.backspace",
     "kind": "check",
+    "verify": "dom",
     "given": "Partly typed and complete segment values",
     "when": "Press Backspace repeatedly then retype",
     "then": "Digits are removed from the end until the segment is empty and new digits extend what remains",
@@ -50,6 +56,7 @@
   {
     "id": "date-input.extrema",
     "kind": "check",
+    "verify": "dom",
     "given": "Segment with fixed bounds",
     "when": "Press Home and End on segment",
     "then": "Reach allowed extremes",
@@ -58,6 +65,7 @@
   {
     "id": "date-input.reject",
     "kind": "check",
+    "verify": "dom",
     "given": "Numeric segment focused",
     "when": "Enter letters in numeric segment",
     "then": "Draft stays numeric",
@@ -66,6 +74,7 @@
   {
     "id": "date-input.precision",
     "kind": "check",
+    "verify": "dom",
     "given": "Editable time precision",
     "when": "Change between day, hour, minute and second precision",
     "then": "Common segments and existing date survive",
@@ -74,6 +83,7 @@
   {
     "id": "date-input.era",
     "kind": "check",
+    "verify": "dom",
     "given": "Calendar supports explicit eras",
     "when": "Decrement across era boundary then type supported era initial",
     "then": "Display uses valid era year and underlying chronology stays continuous",
@@ -82,6 +92,7 @@
   {
     "id": "date-input.base",
     "kind": "check",
+    "verify": "dom",
     "given": "Configured fallback date",
     "when": "Complete, partially type and erase date",
     "then": "Configured placeholder date remains independent",
@@ -90,6 +101,7 @@
   {
     "id": "date-input.isolate",
     "kind": "check",
+    "verify": "dom",
     "given": "Month and day already entered",
     "when": "Replace or erase year including boundary steps and blur",
     "then": "Only edited segment changes and draft immediately visible",
@@ -98,6 +110,7 @@
   {
     "id": "date-input.rebase",
     "kind": "check",
+    "verify": "dom",
     "given": "Partly entered date",
     "when": "Update placeholder mid-entry",
     "then": "Untouched fields use new base without losing typed parts",
@@ -106,6 +119,7 @@
   {
     "id": "date-input.padding",
     "kind": "check",
+    "verify": "browser",
     "given": "Optional leading zero format",
     "when": "Toggle zero padding for single digit dates",
     "then": "Rendered width follows setting without value change",
@@ -114,6 +128,7 @@
   {
     "id": "date-input.paste",
     "kind": "check",
+    "verify": "dom",
     "given": "Date paste enabled",
     "when": "Paste valid ISO date then malformed text",
     "then": "Valid date commits and rejected paste preserves it",
@@ -122,6 +137,7 @@
   {
     "id": "date-input.range",
     "kind": "check",
+    "verify": "dom",
     "given": "Start and end groups",
     "when": "Cross from range start to end by typing or Right then backspace from empty end",
     "then": "Focus crosses boundary in intended direction",
@@ -130,6 +146,7 @@
   {
     "id": "date-input.group",
     "kind": "check",
+    "verify": "browser",
     "given": "Two range endpoints",
     "when": "Focus each endpoint then leave",
     "then": "Only current endpoint shows focus and neither after exit",
@@ -138,6 +155,7 @@
   {
     "id": "date-input.clock",
     "kind": "check",
+    "verify": "dom",
     "given": "Configurable hour cycle and locale",
     "when": "Switch from twelve to twenty-four hours and back",
     "then": "Hour is preserved and the day period appears only in twelve-hour mode",
@@ -146,6 +164,7 @@
   {
     "id": "date-input.zone",
     "kind": "check",
+    "verify": "dom",
     "given": "Visible time zone segment",
     "when": "Navigate to zone segment and toggle its visibility",
     "then": "Correct read-only zone label participates only when shown",
@@ -154,6 +173,7 @@
   {
     "id": "date-input.clamp",
     "kind": "check",
+    "verify": "dom",
     "given": "Blur clamping enabled",
     "when": "Enter out-of-bounds dates with blur clamping",
     "then": "Editing stays possible before blur applies limit",
@@ -162,6 +182,7 @@
   {
     "id": "date-input.exit",
     "kind": "check",
+    "verify": "browser",
     "given": "Completed segment before another field",
     "when": "Tab after typing",
     "then": "Focus stays outside",
@@ -170,6 +191,7 @@
   {
     "id": "date-input.step",
     "kind": "check",
+    "verify": "dom",
     "given": "Segment already has a value",
     "when": "Press Up then Down",
     "then": "Only that segment changes by one unit and returns",
@@ -178,6 +200,7 @@
   {
     "id": "date-input.backspace-empty",
     "kind": "check",
+    "verify": "dom",
     "given": "Empty segment in the middle and at the start",
     "when": "Press Backspace",
     "then": "Focus moves to the previous segment and stays put on the first",
@@ -186,6 +209,7 @@
   {
     "id": "date-input.range-erase",
     "kind": "check",
+    "verify": "dom",
     "given": "Range with a committed end date",
     "when": "Backspace through every end segment",
     "then": "End date clears without leaving partial segment values",
@@ -194,6 +218,7 @@
   {
     "id": "date-input.day-period",
     "kind": "check",
+    "verify": "dom",
     "given": "Twelve-hour time with a day period segment",
     "when": "Type its letters then use arrows on it",
     "then": "Period switches between morning and evening without changing the date or minutes",

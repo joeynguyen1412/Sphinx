@@ -2,6 +2,7 @@
   {
     "id": "language-selector.locale",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Languages labeled in native scripts",
     "when": "Navigate choices with screen reader",
     "then": "Each language is programmatically identifiable",

@@ -2,6 +2,7 @@
   {
     "id": "download.failure",
     "kind": "check",
+    "verify": "browser",
     "given": "Export request fails",
     "when": "Activate download",
     "then": "Visible failure and retry without misleading success",
@@ -10,6 +11,7 @@
   {
     "id": "download.columns",
     "kind": "check",
+    "verify": "browser",
     "given": "Structured export with quoted separators and multiline values",
     "when": "Export fixture and open in intended reader",
     "then": "Cell boundaries and literal text survive without unintended evaluation",
@@ -18,6 +20,7 @@
   {
     "id": "download.filename",
     "kind": "check",
+    "verify": "browser",
     "given": "Filename derives from private record",
     "when": "Export several documents",
     "then": "Names use permitted metadata and correct file extensions",
@@ -26,6 +29,7 @@
   {
     "id": "download.content",
     "kind": "check",
+    "verify": "browser",
     "given": "Known document ready",
     "when": "Request download and inspect resulting file",
     "then": "One readable file with requested format and current content",

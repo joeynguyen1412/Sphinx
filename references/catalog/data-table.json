@@ -2,6 +2,7 @@
   {
     "id": "data-table.filter",
     "kind": "check",
+    "verify": "dom",
     "given": "Several categories and at least one distractor record",
     "when": "Apply one filter, combine another then remove the first",
     "then": "Every displayed item and dependent count matches the filter controls shown as active",
@@ -10,6 +11,7 @@
   {
     "id": "data-table.sort",
     "kind": "check",
+    "verify": "dom",
     "given": "Records include numbers such as 11, 2 and 100 and distinct dates",
     "when": "Sort in each supported direction by number then date",
     "then": "Typed order correct and row labels remain attached",
@@ -18,6 +20,7 @@
   {
     "id": "data-table.empty",
     "kind": "check",
+    "verify": "dom",
     "given": "Visible rows have a total",
     "when": "Filter to zero matches",
     "then": "Previous rows and total disappear",
@@ -26,6 +29,7 @@
   {
     "id": "data-table.layout",
     "kind": "check",
+    "verify": "browser",
     "given": "Long translated label",
     "when": "Narrow viewport",
     "then": "Row actions remain reachable without obscuring values",
@@ -34,6 +38,7 @@
   {
     "id": "data-table.grid",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Interactive grid with headers",
     "when": "Navigate first to last cell with screen reader",
     "then": "Cell content, header context and coordinates track position",
@@ -42,6 +47,7 @@
   {
     "id": "data-table.virtual",
     "kind": "check",
+    "verify": "browser",
     "given": "Virtual rows of variable height",
     "when": "Prepend records while reading midway",
     "then": "Visible record stays anchored",
@@ -50,6 +56,7 @@
   {
     "id": "data-table.optimistic",
     "kind": "check",
+    "verify": "dom",
     "given": "Two edits pending",
     "when": "Accept second then reject first",
     "then": "Rollback preserves newer accepted edit",
@@ -58,6 +65,7 @@
   {
     "id": "data-table.export",
     "kind": "check",
+    "verify": "browser",
     "given": "Export schema and filter scope configured",
     "when": "Filter to known IDs then export with hidden fields present",
     "then": "File contains only permitted columns and rows for agreed export scope",
@@ -66,6 +74,7 @@
   {
     "id": "data-table.headers",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Multi-level headings",
     "when": "Read data cell under merged headings",
     "then": "All relevant row and column labels associated",
@@ -74,6 +83,7 @@
   {
     "id": "data-table.refresh",
     "kind": "check",
+    "verify": "dom",
     "given": "Cached rows in two scopes",
     "when": "Create, rename or remove records then revisit both scopes",
     "then": "Dependent views refresh without sharing unrelated data",
@@ -82,6 +92,7 @@
   {
     "id": "data-table.requests",
     "kind": "check",
+    "verify": "dom",
     "given": "Rows depend on remote details",
     "when": "Compare request count at two page sizes",
     "then": "Requests remain within defined budget and avoid repeated per-row lookups",
@@ -90,6 +101,7 @@
   {
     "id": "data-table.window",
     "kind": "check",
+    "verify": "browser",
     "given": "Virtual list has overscan",
     "when": "Scroll a large dataset and inspect mounted items",
     "then": "Only visible window and bounded buffer mounted without gaps",
@@ -98,6 +110,7 @@
   {
     "id": "data-table.virtual-focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Focused row can leave render window",
     "when": "Scroll it away and back using keyboard",
     "then": "Logical focus remains recoverable on correct record",
@@ -106,6 +119,7 @@
   {
     "id": "data-table.reconcile",
     "kind": "check",
+    "verify": "dom",
     "given": "Optimistic creation with temporary ID",
     "when": "Accept or reject then refresh list",
     "then": "Single canonical record on success and no ghost on failure",
@@ -114,6 +128,7 @@
   {
     "id": "data-table.items",
     "kind": "check",
+    "verify": "dom",
     "given": "Collection has known records and order",
     "when": "Render then compare first, middle and last entries",
     "then": "Identity, order, labels and values match dataset",
@@ -122,6 +137,7 @@
   {
     "id": "data-table.metrics",
     "kind": "check",
+    "verify": "dom",
     "given": "Known dataset and grouping rules",
     "when": "Compare displayed totals, percentages and units with independent calculation",
     "then": "Aggregates match expected scope and precision",
@@ -130,6 +146,7 @@
   {
     "id": "data-table.columns",
     "kind": "check",
+    "verify": "dom",
     "given": "Structured records with distinct known values",
     "when": "Compare headers and sampled cells by record and column, including both ends",
     "then": "Each value sits under the correct header with the expected unit and format",
@@ -138,6 +155,7 @@
   {
     "id": "data-table.reload",
     "kind": "check",
+    "verify": "dom",
     "given": "Fresh fixture differs from current response",
     "when": "Activate refresh and wait for completion",
     "then": "New data replaces stale values across affected views",
@@ -146,6 +164,7 @@
   {
     "id": "data-table.filter-reset",
     "kind": "check",
+    "verify": "dom",
     "given": "Several active filters",
     "when": "Reset all filters",
     "then": "Controls and complete unfiltered results return together",
@@ -154,6 +173,7 @@
   {
     "id": "data-table.filter-panel",
     "kind": "check",
+    "verify": "dom",
     "given": "Filter settings hidden",
     "when": "Open then close filter panel without applying",
     "then": "Filter controls become reachable and untouched result set stays intact",
@@ -162,6 +182,7 @@
   {
     "id": "data-table.clear",
     "kind": "check",
+    "verify": "dom",
     "given": "Disposable list with bulk deletion",
     "when": "Confirm removal of all records",
     "then": "Dataset and selection clear together with accurate empty state",

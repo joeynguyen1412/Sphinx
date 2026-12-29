@@ -2,6 +2,7 @@
   {
     "id": "breadcrumb.location",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Trail with links and current page",
     "when": "Explore from both ends with a screen reader",
     "then": "Navigation purpose and current item distinguishable from links",

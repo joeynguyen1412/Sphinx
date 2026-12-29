@@ -2,6 +2,7 @@
   {
     "id": "popover.exit",
     "kind": "check",
+    "verify": "browser",
     "given": "Modeless popup with its own focusable content",
     "when": "Tab past the last control and Shift+Tab before the first",
     "then": "Focus moves on through the page without being trapped or looping",
@@ -10,6 +11,7 @@
   {
     "id": "popover.owner",
     "kind": "check",
+    "verify": "browser",
     "given": "Two launchers share a popup",
     "when": "Switch launchers while open then dismiss",
     "then": "Position and expanded state follow the active launcher and focus returns to it",
@@ -18,6 +20,7 @@
   {
     "id": "popover.nested",
     "kind": "check",
+    "verify": "browser",
     "given": "Popup opened from inside another, possibly across a frame",
     "when": "Interact inside the child then press outside both",
     "then": "Parent stays open during child use and both close on the outside press",
@@ -26,6 +29,7 @@
   {
     "id": "popover.focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Configurable initial focus",
     "when": "Open with autofocus enabled and disabled",
     "then": "Only enabled mode moves focus inside",
@@ -34,6 +38,7 @@
   {
     "id": "popover.toggle",
     "kind": "check",
+    "verify": "dom",
     "given": "Dismissible popup",
     "when": "Open by click, Enter and Space, then close by trigger, Escape and close button in separate runs",
     "then": "One visibility transition per action",
@@ -42,6 +47,7 @@
   {
     "id": "popover.trap",
     "kind": "check",
+    "verify": "browser",
     "given": "Modal popup with one or more controls",
     "when": "Tab forward and back in modal mode with one or many stops",
     "then": "Focus stays inside",
@@ -50,6 +56,7 @@
   {
     "id": "popover.label",
     "kind": "check",
+    "verify": "dom",
     "given": "Title and description supplied",
     "when": "Reopen titled content",
     "then": "Name and description resolve to current nodes",
@@ -58,6 +65,7 @@
   {
     "id": "popover.siblings",
     "kind": "check",
+    "verify": "dom",
     "given": "Two independent popups, one possibly inside a shadow root",
     "when": "Open the second while the first is open",
     "then": "Only the second stays open",
@@ -66,6 +74,7 @@
   {
     "id": "popover.outside",
     "kind": "check",
+    "verify": "browser",
     "given": "Open popup and a focusable control outside it",
     "when": "Click that control",
     "then": "Popup closes and the clicked control keeps focus",

@@ -2,6 +2,7 @@
   {
     "id": "feed.reconnect",
     "kind": "check",
+    "verify": "dom",
     "given": "Live connection interrupted",
     "when": "Reconnect then receive one event",
     "then": "One update without duplicate subscriptions",
@@ -10,6 +11,7 @@
   {
     "id": "feed.snapshot",
     "kind": "check",
+    "verify": "dom",
     "given": "Subscribers mount at different times",
     "when": "Publish before and after mount and compare views",
     "then": "Late subscribers start with current snapshot and all active views advance once",
@@ -18,6 +20,7 @@
   {
     "id": "feed.sequence",
     "kind": "check",
+    "verify": "browser",
     "given": "Sequenced live updates",
     "when": "Resume after a gap with overlapping records",
     "then": "Replay missing events in order and apply duplicates once",
@@ -26,6 +29,7 @@
   {
     "id": "feed.expired",
     "kind": "check",
+    "verify": "dom",
     "given": "Live session expired",
     "when": "Resume with an expired session then reauthenticate",
     "then": "Visible recovery path and one working connection after sign-in",
@@ -34,6 +38,7 @@
   {
     "id": "feed.more",
     "kind": "check",
+    "verify": "browser",
     "given": "Paged list shorter than viewport",
     "when": "Load first page then scroll after filling viewport",
     "then": "Continue until last page or sentinel leaves view without repeated requests",
@@ -42,6 +47,7 @@
   {
     "id": "feed.message",
     "kind": "check",
+    "verify": "dom",
     "given": "Two conversations and a draft",
     "when": "Send to one conversation then receive a reply",
     "then": "Recipient, sender, message order and timestamps survive switching threads",
@@ -50,6 +56,7 @@
   {
     "id": "feed.backoff",
     "kind": "check",
+    "verify": "dom",
     "given": "Live service unavailable for several attempts",
     "when": "Observe retries from many clients then let one connect briefly and drop",
     "then": "Delays grow with variation up to a limit and reset only after a stable period",

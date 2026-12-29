@@ -2,6 +2,7 @@
   {
     "id": "cascade-select.parent",
     "kind": "check",
+    "verify": "dom",
     "given": "Nested choices require leaf selection",
     "when": "Open a branch then back out",
     "then": "No parent ID committed",
@@ -10,6 +11,7 @@
   {
     "id": "cascade-select.branch",
     "kind": "check",
+    "verify": "dom",
     "given": "Two branches have overlapping labels",
     "when": "Switch branches and select a leaf",
     "then": "Submitted path belongs to latest branch",
@@ -18,6 +20,7 @@
   {
     "id": "cascade-select.label",
     "kind": "check",
+    "verify": "browser",
     "given": "Associated visible label",
     "when": "Click associated label",
     "then": "Control gains focus",
@@ -26,6 +29,7 @@
   {
     "id": "cascade-select.invalid",
     "kind": "check",
+    "verify": "dom",
     "given": "Validation error available",
     "when": "Mark field invalid",
     "then": "Trigger exposes invalid state",
@@ -34,6 +38,7 @@
   {
     "id": "cascade-select.toggle",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed picker",
     "when": "Activate trigger twice",
     "then": "Open then close",
@@ -42,6 +47,7 @@
   {
     "id": "cascade-select.clear",
     "kind": "check",
+    "verify": "dom",
     "given": "Existing selection",
     "when": "Choose then clear",
     "then": "Clear action appears only for populated value and removes selection",
@@ -50,6 +56,7 @@
   {
     "id": "cascade-select.escape",
     "kind": "check",
+    "verify": "dom",
     "given": "Child list active",
     "when": "Escape while navigating",
     "then": "Close without an extra choice",
@@ -58,6 +65,7 @@
   {
     "id": "cascade-select.confirm",
     "kind": "check",
+    "verify": "dom",
     "given": "Enabled branch and leaf",
     "when": "Activate eligible item with Enter and Space",
     "then": "Respect branch policy and commit once",
@@ -66,6 +74,7 @@
   {
     "id": "cascade-select.boundaries",
     "kind": "check",
+    "verify": "browser",
     "given": "Long list with stationary pointer",
     "when": "Navigate Home and End under a stationary pointer",
     "then": "Edge item stays highlighted and visible",
@@ -74,6 +83,7 @@
   {
     "id": "cascade-select.path",
     "kind": "check",
+    "verify": "browser",
     "given": "Nested levels with pointer activation",
     "when": "Move across branches and diagonally into child panel in click and hover modes",
     "then": "Only configured gesture changes branch and transit toward child preserves path",
@@ -82,6 +92,7 @@
   {
     "id": "cascade-select.ancestor",
     "kind": "check",
+    "verify": "dom",
     "given": "Parent selection permitted",
     "when": "Activate selectable ancestors by keyboard and pointer",
     "then": "Chosen parent remains highlighted and descendants stay reachable",
@@ -90,6 +101,7 @@
   {
     "id": "cascade-select.multiple",
     "kind": "check",
+    "verify": "dom",
     "given": "Multiple leaves permitted",
     "when": "Toggle independent leaves with keys and pointer",
     "then": "Preserve unrelated selections and remove only toggled leaf",
@@ -98,6 +110,7 @@
   {
     "id": "cascade-select.close",
     "kind": "check",
+    "verify": "dom",
     "given": "Leaf dismissal configurable",
     "when": "Select leaf with dismissal enabled then disabled",
     "then": "Popup follows policy without stale path highlight",
@@ -106,6 +119,7 @@
   {
     "id": "cascade-select.exclusive",
     "kind": "check",
+    "verify": "dom",
     "given": "Exclusive ancestor and descendant paths",
     "when": "Choose ancestor then descendant and reverse under exclusive path policy",
     "then": "No conflicting pair remains selected",
@@ -114,6 +128,7 @@
   {
     "id": "cascade-select.format",
     "kind": "check",
+    "verify": "dom",
     "given": "Custom path formatting",
     "when": "Inspect one leaf, several leaves and selectable parent",
     "then": "Display uses configured path or list labels for actual IDs",
@@ -122,6 +137,7 @@
   {
     "id": "cascade-select.disabled",
     "kind": "check",
+    "verify": "dom",
     "given": "Disabled siblings in active branch",
     "when": "Hover, navigate past and click a disabled item",
     "then": "Item is identifiable as disabled, skipped by keys and never committed",
@@ -130,6 +146,7 @@
   {
     "id": "cascade-select.lock",
     "kind": "check",
+    "verify": "dom",
     "given": "Locked picker",
     "when": "Attempt opening locked control by key and pointer",
     "then": "Disabled or locked mode prevents opening",
@@ -138,6 +155,7 @@
   {
     "id": "cascade-select.focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Three navigable levels",
     "when": "Traverse levels then back",
     "then": "Focus stays within active picker",
@@ -146,6 +164,7 @@
   {
     "id": "cascade-select.initial",
     "kind": "check",
+    "verify": "dom",
     "given": "Initial selected path",
     "when": "Mount with default path",
     "then": "Trigger displays matching label",
@@ -154,6 +173,7 @@
   {
     "id": "cascade-select.reopen",
     "kind": "check",
+    "verify": "dom",
     "given": "Committed parent or leaf",
     "when": "Close then reopen the picker",
     "then": "Saved path is highlighted and its child list is shown",
@@ -162,6 +182,7 @@
   {
     "id": "cascade-select.base",
     "kind": "check",
+    "verify": "dom",
     "given": "Multiple mode with the popup staying open after a leaf is chosen",
     "when": "Activate a branch elsewhere in the first level",
     "then": "Lists switch to the new branch while the earlier leaf stays selected",
@@ -170,6 +191,7 @@
   {
     "id": "cascade-select.enter",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed picker focused in LTR",
     "when": "Open with Enter, move with Down then use Right and Left",
     "then": "Right enters the child list and Left returns to the parent item",
@@ -178,6 +200,7 @@
   {
     "id": "cascade-select.disabled-saved",
     "kind": "check",
+    "verify": "dom",
     "given": "Saved leaf is disabled",
     "when": "Open the picker by clicking",
     "then": "Its enabled parent is highlighted instead of the disabled leaf",
@@ -186,6 +209,7 @@
   {
     "id": "cascade-select.disabled-late",
     "kind": "check",
+    "verify": "dom",
     "given": "Highlighted item becomes disabled while the popup is open",
     "when": "Press Enter",
     "then": "Previous selection is kept and the popup stays open",

@@ -2,6 +2,7 @@
   {
     "id": "tour.advance",
     "kind": "check",
+    "verify": "browser",
     "given": "Tour with next, previous, skip and close controls",
     "when": "Start then activate each control by pointer and keyboard",
     "then": "Content and target follow each step and skip or close ends the tour",
@@ -10,6 +11,7 @@
   {
     "id": "tour.dismiss",
     "kind": "check",
+    "verify": "browser",
     "given": "Tour launched from focusable button",
     "when": "Escape or close tour",
     "then": "Restore launcher focus",
@@ -18,6 +20,7 @@
   {
     "id": "tour.target",
     "kind": "check",
+    "verify": "browser",
     "given": "Step targets may mount late",
     "when": "Replace target, delay mount then exceed wait limit",
     "then": "Reanchor to current node or exit cleanly after timeout",
@@ -26,6 +29,7 @@
   {
     "id": "tour.names",
     "kind": "check",
+    "verify": "dom",
     "given": "Tour controls with translated visible labels",
     "when": "Inspect the accessible name of each control",
     "then": "Next, previous, skip and close are named by their visible or translated label",
@@ -34,6 +38,7 @@
   {
     "id": "tour.keys",
     "kind": "check",
+    "verify": "dom",
     "given": "Keyboard step navigation enabled, then disabled",
     "when": "Press the step keys in each mode",
     "then": "Steps change only while keyboard navigation is enabled",

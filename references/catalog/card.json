@@ -2,6 +2,7 @@
   {
     "id": "card.detail",
     "kind": "check",
+    "verify": "dom",
     "given": "Several similar records",
     "when": "Open details from second card",
     "then": "Detail view shows correct record and values",
@@ -10,6 +11,7 @@
   {
     "id": "card.fields",
     "kind": "check",
+    "verify": "dom",
     "given": "Records have distinct titles, descriptions, media and attributes",
     "when": "Compare each visible field to the corresponding fixture",
     "then": "All required content belongs to the same record without omissions",
@@ -18,6 +20,7 @@
   {
     "id": "card.hover",
     "kind": "check",
+    "verify": "browser",
     "given": "Card reveals details or actions inside itself on hover",
     "when": "Hover then focus two different items and leave",
     "then": "Only the intended card reveals its content and it clears on exit",
@@ -26,6 +29,7 @@
   {
     "id": "card.expand",
     "kind": "check",
+    "verify": "dom",
     "given": "Collapsible detail area",
     "when": "Expand then collapse",
     "then": "Associated details toggle without disturbing other records",
@@ -34,6 +38,7 @@
   {
     "id": "card.status",
     "kind": "check",
+    "verify": "dom",
     "given": "Records with different statuses or severity levels",
     "when": "Compare each badge with its record then change one status",
     "then": "Text and visual cue match the record and update together",
@@ -42,6 +47,7 @@
   {
     "id": "card.placeholder",
     "kind": "check",
+    "verify": "dom",
     "given": "Panel has no data yet",
     "when": "View and hover it, then supply data",
     "then": "It is recognizable as empty without invented values and real content replaces it",
@@ -50,6 +56,7 @@
   {
     "id": "card.label",
     "kind": "check",
+    "verify": "browser",
     "given": "Record and a set of available labels",
     "when": "Apply one label to one record",
     "then": "Label appears on that record only and remains after refresh",
@@ -58,6 +65,7 @@
   {
     "id": "card.updated",
     "kind": "check",
+    "verify": "dom",
     "given": "Record shows when it last changed",
     "when": "Change it then view it in another time zone",
     "then": "Timestamp reflects the latest change in the viewer locale",
@@ -66,6 +74,7 @@
   {
     "id": "card.price",
     "kind": "check",
+    "verify": "dom",
     "given": "Plans or products with known prices, discounts and options",
     "when": "Compare each card then change its option or billing period",
     "then": "Amount, currency, discount and billing unit match the selected option",

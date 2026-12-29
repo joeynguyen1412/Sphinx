@@ -2,6 +2,7 @@
   {
     "id": "component.parity",
     "kind": "check",
+    "verify": "dom",
     "given": "Similar variants considered for consolidation",
     "when": "Compare states, labels, event order and independent updates in both contexts",
     "then": "Shared behavior remains consistent and intentional differences preserved",

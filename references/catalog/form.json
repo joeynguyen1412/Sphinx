@@ -2,6 +2,7 @@
   {
     "id": "form.validity",
     "kind": "check",
+    "verify": "browser",
     "given": "Two fields must match",
     "when": "Submit mismatch, correct it then retry",
     "then": "Old validity error clears in both native and custom feedback and retry succeeds",
@@ -10,6 +11,7 @@
   {
     "id": "form.duplicate",
     "kind": "check",
+    "verify": "dom",
     "given": "Save response pending",
     "when": "Activate submit again",
     "then": "One logical request and visible pending state",
@@ -18,6 +20,7 @@
   {
     "id": "form.storage",
     "kind": "check",
+    "verify": "browser",
     "given": "Draft persistence enabled with limited space",
     "when": "Simulate failed write and separately a low estimate with successful write",
     "then": "Retain draft and report actual save result rather than estimated quota",
@@ -26,6 +29,7 @@
   {
     "id": "form.error",
     "kind": "check",
+    "verify": "dom",
     "given": "Required fields missing",
     "when": "Submit then fix missing fields",
     "then": "Feedback identifies fields and no longer appears after correction",
@@ -34,6 +38,7 @@
   {
     "id": "form.failure",
     "kind": "check",
+    "verify": "dom",
     "given": "Asynchronous save can fail",
     "when": "Reject operation then retry",
     "then": "Pending clears, draft survives and successful retry removes error",
@@ -42,6 +47,7 @@
   {
     "id": "form.timing",
     "kind": "check",
+    "verify": "dom",
     "given": "Untouched required input",
     "when": "Observe initial, edited, blurred and submitted states",
     "then": "Validation cues follow configured timing without premature stale errors",
@@ -50,6 +56,7 @@
   {
     "id": "form.server",
     "kind": "check",
+    "verify": "dom",
     "given": "Server rejects one field",
     "when": "Submit, navigate to failed field and correct it",
     "then": "Feedback belongs to offending input and clears after correction",
@@ -58,6 +65,7 @@
   {
     "id": "form.open",
     "kind": "check",
+    "verify": "dom",
     "given": "Create or edit action offered",
     "when": "Open from a known context",
     "then": "Required controls appear with correct initial values and no premature write",
@@ -66,6 +74,7 @@
   {
     "id": "form.save",
     "kind": "check",
+    "verify": "browser",
     "given": "Valid draft",
     "when": "Save and revisit the record",
     "then": "Latest values persist exactly once and dirty state clears",
@@ -74,6 +83,7 @@
   {
     "id": "form.reset",
     "kind": "check",
+    "verify": "dom",
     "given": "Edited controls with defaults",
     "when": "Reset then inspect dependent content",
     "then": "Inputs and derived views return to initial state",
@@ -82,6 +92,7 @@
   {
     "id": "form.cancel",
     "kind": "check",
+    "verify": "dom",
     "given": "Uncommitted form open",
     "when": "Cancel and revisit",
     "then": "No new record or unintended change",
@@ -90,6 +101,7 @@
   {
     "id": "form.success",
     "kind": "check",
+    "verify": "dom",
     "given": "Required inputs valid",
     "when": "Submit once then await confirmation",
     "then": "One successful outcome corresponds to submitted values",
@@ -98,6 +110,7 @@
   {
     "id": "form.login",
     "kind": "check",
+    "verify": "browser",
     "given": "Test identity and signed-out state",
     "when": "Complete supported sign-in then visit protected view",
     "then": "Expected profile and authorized controls available",
@@ -106,6 +119,7 @@
   {
     "id": "form.logout",
     "kind": "check",
+    "verify": "browser",
     "given": "Signed-in test profile",
     "when": "Sign out then revisit previous route",
     "then": "Private view unavailable and guest actions restored",
@@ -114,6 +128,7 @@
   {
     "id": "form.empty",
     "kind": "check",
+    "verify": "dom",
     "given": "Collection has no entries",
     "when": "Open list then add a valid record",
     "then": "Helpful empty state replaced by content",
@@ -122,6 +137,7 @@
   {
     "id": "form.invalid",
     "kind": "check",
+    "verify": "dom",
     "given": "Email, phone, date or password field with an explicit format rule",
     "when": "Enter a malformed value then correct it",
     "then": "Invalid submission is blocked with feedback on that field, other fields keep their values and the corrected value is accepted",
@@ -130,6 +146,7 @@
   {
     "id": "form.created",
     "kind": "check",
+    "verify": "dom",
     "given": "Creation flow complete",
     "when": "Add one record using distinct values",
     "then": "New item appears once with expected attributes and updated count",
@@ -138,6 +155,7 @@
   {
     "id": "form.choice",
     "kind": "check",
+    "verify": "dom",
     "given": "Exclusive options presented",
     "when": "Select a different option and continue",
     "then": "Only chosen option stored and next step reflects it",
@@ -146,6 +164,7 @@
   {
     "id": "form.join",
     "kind": "check",
+    "verify": "dom",
     "given": "Joinable group and eligible profile",
     "when": "Join then revisit membership list",
     "then": "Group appears once with updated member count",
@@ -154,6 +173,7 @@
   {
     "id": "form.leave",
     "kind": "check",
+    "verify": "dom",
     "given": "Active session",
     "when": "Leave using the provided exit and confirm if required",
     "then": "Activity ends and membership indicators update",
@@ -162,6 +182,7 @@
   {
     "id": "form.copy",
     "kind": "check",
+    "verify": "dom",
     "given": "Saved item with unsaved edits",
     "when": "Save as a separate named copy",
     "then": "New record has latest edits and original remains intact",
@@ -170,6 +191,7 @@
   {
     "id": "form.dates",
     "kind": "check",
+    "verify": "dom",
     "given": "Form accepts travel or appointment dates",
     "when": "Enter a valid local date and change it",
     "then": "Review and submission preserve calendar day and required ordering",
@@ -178,6 +200,7 @@
   {
     "id": "form.multiline",
     "kind": "check",
+    "verify": "dom",
     "given": "Long text field accepts multiple lines",
     "when": "Enter paragraphs, replace a line then submit",
     "then": "Breaks and surrounding text preserved in saved value",
@@ -186,6 +209,7 @@
   {
     "id": "form.numeric",
     "kind": "check",
+    "verify": "dom",
     "given": "Quantity field with configured units",
     "when": "Enter allowed number then review",
     "then": "Displayed quantity and submitted magnitude agree in intended unit",
@@ -194,6 +218,7 @@
   {
     "id": "form.register",
     "kind": "check",
+    "verify": "browser",
     "given": "Valid new test account",
     "when": "Submit registration then revisit entry point",
     "then": "Expected success or verification step appears once",
@@ -202,6 +227,7 @@
   {
     "id": "form.replay",
     "kind": "check",
+    "verify": "browser",
     "given": "Opening a page can perform a write, such as confirming an order",
     "when": "Mount it twice, reload it and return with Back",
     "then": "One record exists for the original action",
@@ -210,6 +236,7 @@
   {
     "id": "form.server-race",
     "kind": "check",
+    "verify": "dom",
     "given": "Server rejection displayed beside a field",
     "when": "Let a delayed client check finish afterwards without editing",
     "then": "Server message remains until that field changes",
@@ -218,6 +245,7 @@
   {
     "id": "form.login-denied",
     "kind": "check",
+    "verify": "dom",
     "given": "Signed-out page with a test account",
     "when": "Submit a wrong password then the correct one",
     "then": "Error does not reveal which field was wrong, access stays denied and the later attempt succeeds",
@@ -226,6 +254,7 @@
   {
     "id": "form.fields",
     "kind": "check",
+    "verify": "dom",
     "given": "Form with a documented set of inputs",
     "when": "Open it without typing",
     "then": "Every expected field, label and action appears once in the intended order",
@@ -234,6 +263,7 @@
   {
     "id": "form.manual",
     "kind": "check",
+    "verify": "dom",
     "given": "Form submits only on an explicit action",
     "when": "Complete every field and wait",
     "then": "Nothing is sent until the submit action is used",
@@ -242,6 +272,7 @@
   {
     "id": "form.discard",
     "kind": "check",
+    "verify": "dom",
     "given": "Unsaved draft with a confirmation step",
     "when": "Choose discard, decline once then accept",
     "then": "Draft survives the declined confirmation and is removed only after acceptance",
@@ -250,6 +281,7 @@
   {
     "id": "form.summary",
     "kind": "check",
+    "verify": "dom",
     "given": "Order, booking or review step repeats earlier choices",
     "when": "Change each choice before confirming",
     "then": "Summary shows the latest value of every choice and nothing stale",

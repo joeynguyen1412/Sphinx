@@ -2,6 +2,7 @@
   {
     "id": "canvas.move",
     "kind": "check",
+    "verify": "browser",
     "given": "Interactive board with known state",
     "when": "Use supported directional keys and touch actions",
     "then": "Intended element moves by valid rule and dependent score updates once",
@@ -10,6 +11,7 @@
   {
     "id": "canvas.reset",
     "kind": "check",
+    "verify": "dom",
     "given": "Interactive board has changes",
     "when": "Start a fresh session",
     "then": "Initial pieces and counters restored independently of saved records",
@@ -18,6 +20,7 @@
   {
     "id": "canvas.select",
     "kind": "check",
+    "verify": "dom",
     "given": "Selectable nodes or tiles",
     "when": "Activate a specific element then another",
     "then": "Highlight and associated details track chosen element",
@@ -26,6 +29,7 @@
   {
     "id": "canvas.undo",
     "kind": "check",
+    "verify": "dom",
     "given": "Reversible edit complete",
     "when": "Undo last change",
     "then": "Previous state returns without reverting unrelated history",
@@ -34,6 +38,7 @@
   {
     "id": "canvas.best",
     "kind": "check",
+    "verify": "browser",
     "given": "Previous high value saved",
     "when": "Finish below then above it and reload",
     "then": "Only higher score replaces stored best",
@@ -42,6 +47,7 @@
   {
     "id": "canvas.sort",
     "kind": "check",
+    "verify": "browser",
     "given": "Draggable items have valid and invalid targets",
     "when": "Drop onto matching and nonmatching targets",
     "then": "Accept only valid placement and update progress once",
@@ -50,6 +56,7 @@
   {
     "id": "canvas.drag",
     "kind": "check",
+    "verify": "browser",
     "given": "Editable diagram with several nodes",
     "when": "Reposition node then apply layout",
     "then": "Connections remain attached to correct endpoints",
@@ -58,6 +65,7 @@
   {
     "id": "canvas.start",
     "kind": "check",
+    "verify": "dom",
     "given": "Game, simulation or exercise not yet started",
     "when": "Launch it",
     "then": "Documented initial state appears and the first input is accepted",
@@ -66,6 +74,7 @@
   {
     "id": "canvas.view",
     "kind": "check",
+    "verify": "browser",
     "given": "Pannable or zoomable view with a readout",
     "when": "Pan, zoom and move the pointer then reset the view",
     "then": "Readout matches each position and reset restores the default view without changing content",
@@ -74,6 +83,7 @@
   {
     "id": "canvas.hint",
     "kind": "check",
+    "verify": "dom",
     "given": "Selected piece has known permitted moves",
     "when": "Request available moves",
     "then": "Exactly the permitted destinations are highlighted",
@@ -82,6 +92,7 @@
   {
     "id": "canvas.history",
     "kind": "check",
+    "verify": "dom",
     "given": "Activity keeps a list of moves",
     "when": "Make several moves then undo one",
     "then": "Every move is listed once in order and the undone move is no longer current",
@@ -90,6 +101,7 @@
   {
     "id": "canvas.simulate",
     "kind": "check",
+    "verify": "dom",
     "given": "Simulation estimating a known value with a fixed seed",
     "when": "Run a short sample then a much longer one",
     "then": "Counters rise consistently and the longer estimate falls within its expected tolerance",

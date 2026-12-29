@@ -2,6 +2,7 @@
   {
     "id": "meter.update",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Bounded measurement",
     "when": "Change reading then inspect again with screen reader",
     "then": "New reading and bounds exposed",

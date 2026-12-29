@@ -2,6 +2,7 @@
   {
     "id": "landmark.boundaries",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Banner, navigation, main, complementary, form and footer regions",
     "when": "Enter then leave each region in both directions with a screen reader",
     "then": "Region role and name are conveyed on entry and its end is distinguishable on exit",
@@ -10,6 +11,7 @@
   {
     "id": "landmark.contents",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Page regions contain links, buttons, images, headings, lists and paragraphs",
     "when": "Move directly to each contained element from both directions with a screen reader",
     "then": "Element keeps its own role and name and the containing region is identifiable",

@@ -2,6 +2,7 @@
   {
     "id": "layout.resize",
     "kind": "check",
+    "verify": "browser",
     "given": "Observed container changes size",
     "when": "Resize across breakpoint repeatedly",
     "then": "Layout settles without repeated oscillation",
@@ -10,6 +11,7 @@
   {
     "id": "layout.theme",
     "kind": "check",
+    "verify": "browser",
     "given": "Multiple surfaces share a theme",
     "when": "Switch mode and inspect panels and actions",
     "then": "Labels remain readable and state cues remain distinct",
@@ -18,6 +20,7 @@
   {
     "id": "layout.hierarchy",
     "kind": "check",
+    "verify": "browser",
     "given": "Dense page with panels and actions",
     "when": "Inspect at narrow and wide widths",
     "then": "Headings remain associated with content and actions stay reachable",
@@ -26,6 +29,7 @@
   {
     "id": "layout.shift",
     "kind": "check",
+    "verify": "browser",
     "given": "Dynamic sections load asynchronously",
     "when": "Observe late content and hydration on constrained connection",
     "then": "Reserved space remains stable within agreed shift budget",
@@ -34,6 +38,7 @@
   {
     "id": "layout.locale",
     "kind": "check",
+    "verify": "dom",
     "given": "Localized dates, money and numbers",
     "when": "Change language and region",
     "then": "Display conventions follow locale without changing stored values",
@@ -42,6 +47,7 @@
   {
     "id": "layout.plural",
     "kind": "check",
+    "verify": "dom",
     "given": "Localized counts with variable word order",
     "when": "Display zero, one and several in supported languages",
     "then": "Complete sentences use locale-specific forms and matching counts",
@@ -50,6 +56,7 @@
   {
     "id": "layout.reference",
     "kind": "check",
+    "verify": "browser",
     "given": "Approved reference for same state and dimensions",
     "when": "Compare rendered frame with documented exclusions",
     "then": "Spacing, hierarchy and visible treatments match within agreed tolerance",
@@ -58,6 +65,7 @@
   {
     "id": "layout.hydrate",
     "kind": "check",
+    "verify": "browser",
     "given": "Server-rendered interactive page",
     "when": "Load from cold start then use first interactive control",
     "then": "Labels, IDs and values agree across handoff without replaced input or lost edits",
@@ -66,6 +74,7 @@
   {
     "id": "layout.load",
     "kind": "check",
+    "verify": "browser",
     "given": "Known route ready to load",
     "when": "Open and reload in a clean browser",
     "then": "Expected main content becomes usable without a blank state",
@@ -74,6 +83,7 @@
   {
     "id": "layout.palette",
     "kind": "check",
+    "verify": "browser",
     "given": "Approved colors for visible states",
     "when": "Compare rendered surfaces, type and interactive colors with design values",
     "then": "Role colors match specified mode across repeated elements",
@@ -82,6 +92,7 @@
   {
     "id": "layout.hover",
     "kind": "check",
+    "verify": "browser",
     "given": "Control has interaction styling",
     "when": "Hover then leave and compare keyboard focus",
     "then": "Appropriate affordance appears and base treatment returns after exit",
@@ -90,6 +101,7 @@
   {
     "id": "layout.alignment",
     "kind": "check",
+    "verify": "browser",
     "given": "Several panels sharing a grid",
     "when": "Compare edges, gutters and columns across content lengths",
     "then": "Alignment and spacing match reference without overlap",
@@ -98,6 +110,7 @@
   {
     "id": "layout.typography",
     "kind": "check",
+    "verify": "browser",
     "given": "Reference specifies typography for title, label and body",
     "when": "Inspect text at matching viewport and font availability",
     "then": "Hierarchy, weight, size and legibility match intended roles",
@@ -106,6 +119,7 @@
   {
     "id": "layout.visibility",
     "kind": "check",
+    "verify": "browser",
     "given": "Conditional UI has an explicit visibility rule",
     "when": "Enter supported state then leave it",
     "then": "Required elements are visible only in intended states without offscreen obstruction",
@@ -114,6 +128,7 @@
   {
     "id": "layout.controls",
     "kind": "check",
+    "verify": "browser",
     "given": "Repeated buttons and inputs in differing states",
     "when": "Compare appearance and available actions",
     "then": "Control type and active or disabled states remain visually distinguishable and consistent",
@@ -122,6 +137,7 @@
   {
     "id": "layout.content",
     "kind": "check",
+    "verify": "browser",
     "given": "Known instruction, guidance or footer copy",
     "when": "Read the rendered section at supported sizes",
     "then": "Text is complete, accurate and placed in the correct section",
@@ -130,6 +146,7 @@
   {
     "id": "layout.appearance-policy",
     "kind": "decision",
+    "verify": "policy",
     "given": "A card design check has no complete acceptance criterion",
     "when": "Identify the approved reference and interaction state",
     "then": "Agree on the fields, visual states and comparison tolerance before grading",
@@ -138,6 +155,7 @@
   {
     "id": "layout.motion",
     "kind": "check",
+    "verify": "browser",
     "given": "Approved reference includes animation",
     "when": "Trigger it and sample start, intermediate and final frames",
     "then": "Timing and intermediate frames match and one settled screenshot is not accepted as proof",
@@ -146,6 +164,7 @@
   {
     "id": "layout.emphasis",
     "kind": "check",
+    "verify": "browser",
     "given": "Item changes weight on hover or when current",
     "when": "Hover and select items in each supported script",
     "then": "Neighboring items keep their position",
@@ -154,6 +173,7 @@
   {
     "id": "layout.failure",
     "kind": "check",
+    "verify": "dom",
     "given": "Page or section cannot load or throws while rendering",
     "when": "Open it in the failing state then retry after recovery",
     "then": "Specific message and recovery action appear instead of a blank screen, then content returns",
@@ -162,6 +182,7 @@
   {
     "id": "layout.sidebar",
     "kind": "check",
+    "verify": "browser",
     "given": "Page with a collapsible sidebar",
     "when": "Collapse then expand it",
     "then": "Main content uses the released space and the control stays reachable in both states",
@@ -170,6 +191,7 @@
   {
     "id": "layout.scroll",
     "kind": "check",
+    "verify": "browser",
     "given": "Page longer than its viewport",
     "when": "Scroll to the end and back by wheel, touch and keyboard",
     "then": "Every section can be reached and none stays covered by fixed content",
@@ -178,6 +200,7 @@
   {
     "id": "layout.view",
     "kind": "check",
+    "verify": "dom",
     "given": "Same records offered in two views",
     "when": "Switch view then switch back",
     "then": "Records, order and selection stay the same in both",

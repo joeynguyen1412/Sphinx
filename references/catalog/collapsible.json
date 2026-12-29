@@ -2,6 +2,7 @@
   {
     "id": "collapsible.disabled",
     "kind": "check",
+    "verify": "browser",
     "given": "Trigger disabled with tab exclusion",
     "when": "Tab through then attempt click",
     "then": "Trigger skipped and panel unchanged",
@@ -10,6 +11,7 @@
   {
     "id": "collapsible.toggle",
     "kind": "check",
+    "verify": "dom",
     "given": "Toggle initially collapsed",
     "when": "Click header twice",
     "then": "Panel visibility and expanded state alternate",

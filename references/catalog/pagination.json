@@ -2,6 +2,7 @@
   {
     "id": "pagination.next",
     "kind": "check",
+    "verify": "dom",
     "given": "Page 2 of 5",
     "when": "Activate Next",
     "then": "One request for page 3",
@@ -10,6 +11,7 @@
   {
     "id": "pagination.previous",
     "kind": "check",
+    "verify": "dom",
     "given": "Page 3 active",
     "when": "Activate Previous",
     "then": "Page 2 becomes current after one request",
@@ -18,6 +20,7 @@
   {
     "id": "pagination.direct",
     "kind": "check",
+    "verify": "dom",
     "given": "Five pages available",
     "when": "Choose page 4",
     "then": "Only page 4 is current after one request",
@@ -26,6 +29,7 @@
   {
     "id": "pagination.boundary",
     "kind": "check",
+    "verify": "dom",
     "given": "Last page without wrapping",
     "when": "Attempt Next",
     "then": "No request beyond page count",
@@ -34,6 +38,7 @@
   {
     "id": "pagination.location",
     "kind": "check",
+    "verify": "dom",
     "given": "Multiple pages",
     "when": "Read current page without relying on color",
     "then": "Current location distinguishable visually and semantically",

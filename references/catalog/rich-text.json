@@ -2,6 +2,7 @@
   {
     "id": "rich-text.selection",
     "kind": "check",
+    "verify": "browser",
     "given": "Selection spans formatted nodes",
     "when": "Apply toolbar formatting",
     "then": "Only selected text changes and the same range stays selected",
@@ -10,6 +11,7 @@
   {
     "id": "rich-text.ime",
     "kind": "check",
+    "verify": "ime",
     "given": "Editor has send shortcut",
     "when": "Confirm IME candidate",
     "then": "No send until separate command",
@@ -18,6 +20,7 @@
   {
     "id": "rich-text.caret",
     "kind": "check",
+    "verify": "browser",
     "given": "Editor rerenders or remounts",
     "when": "Type mid-paragraph then switch documents",
     "then": "Selection survives local edit and never leaks into another document",
@@ -26,6 +29,7 @@
   {
     "id": "rich-text.paste",
     "kind": "check",
+    "verify": "browser",
     "given": "Formatted content passes through text transforms",
     "when": "Paste fixture with unsupported formatting then save and reopen",
     "then": "Only permitted formatting and destinations remain after all transformations",
@@ -34,6 +38,7 @@
   {
     "id": "rich-text.undo",
     "kind": "check",
+    "verify": "browser",
     "given": "Editor manages its own document history",
     "when": "Undo the same edit by toolbar, shortcut and browser Edit menu in separate runs",
     "then": "Each path reverts the latest edit as one step",

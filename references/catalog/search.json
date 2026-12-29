@@ -2,6 +2,7 @@
   {
     "id": "search.clear",
     "kind": "check",
+    "verify": "dom",
     "given": "Search query narrows list",
     "when": "Clear query",
     "then": "All matching default records return",
@@ -10,6 +11,7 @@
   {
     "id": "search.none",
     "kind": "check",
+    "verify": "dom",
     "given": "Search has no matching records",
     "when": "Submit then edit query",
     "then": "Empty feedback clears when results return",
@@ -18,6 +20,7 @@
   {
     "id": "search.results",
     "kind": "check",
+    "verify": "dom",
     "given": "Known matches and distractors",
     "when": "Submit query then refine it",
     "then": "Only current matching items appear with updated result count",
@@ -26,6 +29,7 @@
   {
     "id": "search.live",
     "kind": "check",
+    "verify": "dom",
     "given": "Search updates while typing",
     "when": "Enter and remove one character at a time",
     "then": "Current suggestions follow latest prefix without requiring submit",
@@ -34,6 +38,7 @@
   {
     "id": "search.locate",
     "kind": "check",
+    "verify": "browser",
     "given": "Canvas or document contains a known item",
     "when": "Search for its name",
     "then": "Item is highlighted and brought into view without removing other content",
@@ -42,6 +47,7 @@
   {
     "id": "search.criteria",
     "kind": "check",
+    "verify": "dom",
     "given": "Search needs several inputs such as origin, destination and date",
     "when": "Submit with one missing, then complete",
     "then": "Missing input is identified and results satisfy every criterion",

@@ -2,6 +2,7 @@
   {
     "id": "sortable-list.escape",
     "kind": "check",
+    "verify": "dom",
     "given": "A row is lifted in a modal",
     "when": "Move down then Escape",
     "then": "Order reverts and modal stays open",
@@ -10,6 +11,7 @@
   {
     "id": "sortable-list.disabled",
     "kind": "check",
+    "verify": "browser",
     "given": "Disabled handle in a list that allows passing disabled rows",
     "when": "Try dragging the disabled handle then move another row past it",
     "then": "Disabled handle cannot initiate a move and passable rows do not block other moves",
@@ -24,6 +26,7 @@
   {
     "id": "sortable-list.focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Second item is lifted by keyboard",
     "when": "Move to first and drop",
     "then": "Focus follows the moved item",
@@ -32,6 +35,7 @@
   {
     "id": "sortable-list.interrupt",
     "kind": "decision",
+    "verify": "policy",
     "given": "Drag is active",
     "when": "Insert, remove or reorder siblings or accept a pending change during drag",
     "then": "Choose cancellation or reconciliation by ID",
@@ -50,6 +54,7 @@
   {
     "id": "sortable-list.scroll",
     "kind": "check",
+    "verify": "browser",
     "given": "List is below the fold",
     "when": "Update an unrelated row",
     "then": "Viewport stays put",
@@ -58,6 +63,7 @@
   {
     "id": "sortable-list.identity",
     "kind": "check",
+    "verify": "dom",
     "given": "Two items share a title",
     "when": "Move the second",
     "then": "Only the requested ID is moved",
@@ -66,6 +72,7 @@
   {
     "id": "sortable-list.lift",
     "kind": "check",
+    "verify": "dom",
     "given": "Keyboard reorder enabled",
     "when": "Use Space or Enter twice",
     "then": "Lift then drop same row",
@@ -81,6 +88,7 @@
   {
     "id": "sortable-list.arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Row lifted among variable heights",
     "when": "Move with supported arrow keys",
     "then": "One logical position per press independent of height",
@@ -98,6 +106,7 @@
   {
     "id": "sortable-list.extremes",
     "kind": "check",
+    "verify": "dom",
     "given": "Row lifted",
     "when": "Press Home then End",
     "then": "Reach first then last",
@@ -112,6 +121,7 @@
   {
     "id": "sortable-list.edge",
     "kind": "check",
+    "verify": "dom",
     "given": "First, last or only row lifted",
     "when": "Attempt to move beyond edge then drop",
     "then": "Order unchanged without redundant requests",
@@ -128,6 +138,7 @@
   {
     "id": "sortable-list.idle",
     "kind": "check",
+    "verify": "dom",
     "given": "Focused handle at rest",
     "when": "Press arrows or Escape",
     "then": "No reorder or cancellation request",
@@ -143,6 +154,7 @@
   {
     "id": "sortable-list.rollback",
     "kind": "check",
+    "verify": "dom",
     "given": "Keyboard reorder enabled",
     "when": "Escape after multiple moves or none",
     "then": "Restore starting order without redundant change on no-op",
@@ -158,6 +170,7 @@
   {
     "id": "sortable-list.handoff",
     "kind": "decision",
+    "verify": "policy",
     "given": "Row lifted by keyboard",
     "when": "Tab, blur, lift another row or press another handle",
     "then": "Define how pending move concludes",
@@ -175,6 +188,7 @@
   {
     "id": "sortable-list.retry",
     "kind": "check",
+    "verify": "dom",
     "given": "Previous gesture completed, cancelled or stopped externally",
     "when": "Repeat keyboard or pointer reorder",
     "then": "New gesture uses current order without old state",
@@ -192,6 +206,7 @@
   {
     "id": "sortable-list.drag",
     "kind": "check",
+    "verify": "browser",
     "given": "Several rows",
     "when": "Drag up and down across one or several rows by pointer or touch",
     "then": "Insert at intended index and preserve sibling order",
@@ -210,6 +225,7 @@
   {
     "id": "sortable-list.noop",
     "kind": "check",
+    "verify": "browser",
     "given": "Handle pressed",
     "when": "Release immediately or return to origin",
     "then": "No change request",
@@ -225,6 +241,7 @@
   {
     "id": "sortable-list.outside",
     "kind": "decision",
+    "verify": "policy",
     "given": "Reordering by pointer",
     "when": "Release above or below list",
     "then": "Choose edge insertion or cancellation",
@@ -240,6 +257,7 @@
   {
     "id": "sortable-list.cancel",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer or touch drag with rollback",
     "when": "Cancel gesture",
     "then": "Original order restored",
@@ -255,6 +273,7 @@
   {
     "id": "sortable-list.invalid-origin",
     "kind": "check",
+    "verify": "browser",
     "given": "Handle-only drag",
     "when": "Use nonprimary button or press content",
     "then": "No drag",
@@ -271,6 +290,7 @@
   {
     "id": "sortable-list.multitouch",
     "kind": "check",
+    "verify": "touch",
     "given": "One finger dragging",
     "when": "Tap same or another handle with second finger",
     "then": "First pointer retains sole control",
@@ -286,6 +306,7 @@
   {
     "id": "sortable-list.exclusive",
     "kind": "check",
+    "verify": "browser",
     "given": "One input mode owns gesture",
     "when": "Press active keyboard handle or use activation, arrow and unrelated keys during drag",
     "then": "No competing operation or duplicate move",
@@ -303,6 +324,7 @@
   {
     "id": "sortable-list.escape-pointer",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer or touch held",
     "when": "Escape before or after movement including focus on another handle",
     "then": "Cancel without committing on release",
@@ -320,6 +342,7 @@
   {
     "id": "sortable-list.invalidate",
     "kind": "check",
+    "verify": "browser",
     "given": "Drag or keyboard lift active",
     "when": "Disable list, disable active item or remove it",
     "then": "Stop operation and reject stale completion",
@@ -339,6 +362,7 @@
   {
     "id": "sortable-list.stable",
     "kind": "check",
+    "verify": "browser",
     "given": "Drag active",
     "when": "Disable unrelated item or resend identical order",
     "then": "Gesture continues",
@@ -354,6 +378,7 @@
   {
     "id": "sortable-list.teardown",
     "kind": "check",
+    "verify": "browser",
     "given": "Drag or keyboard lift active",
     "when": "Unmount then remount",
     "then": "No pending reorder or leftover gesture",
@@ -370,6 +395,7 @@
   {
     "id": "sortable-list.reconcile",
     "kind": "check",
+    "verify": "dom",
     "given": "Keyboard lift survives external updates",
     "when": "Reorder, add or remove siblings then Escape with and without prior moves",
     "then": "Undo only local move while preserving external edits",
@@ -388,6 +414,7 @@
   {
     "id": "sortable-list.midpoint",
     "kind": "check",
+    "verify": "browser",
     "given": "Rows vary in height and midpoint targeting enabled",
     "when": "Drag across short and tall rows",
     "then": "Destination changes at each actual midpoint",
@@ -402,6 +429,7 @@
   {
     "id": "sortable-list.empty",
     "kind": "check",
+    "verify": "browser",
     "given": "No rows",
     "when": "Render and Tab past list",
     "then": "No phantom handle or reorder request",
@@ -416,6 +444,7 @@
   {
     "id": "sortable-list.locked",
     "kind": "check",
+    "verify": "browser",
     "given": "Entire list disabled",
     "when": "Attempt keyboard and pointer reorder",
     "then": "No usable drag handle changes order",
@@ -430,6 +459,7 @@
   {
     "id": "sortable-list.partial",
     "kind": "decision",
+    "verify": "policy",
     "given": "Order references unknown IDs or omits rows",
     "when": "Render partial ordering",
     "then": "Define missing and unlisted ID treatment",
@@ -446,6 +476,7 @@
   {
     "id": "sortable-list.rejected",
     "kind": "check",
+    "verify": "dom",
     "given": "Controlled list refuses change",
     "when": "Move by keyboard then blur or drop by pointer",
     "then": "Parent order remains and gesture ends",
@@ -462,6 +493,7 @@
   {
     "id": "sortable-list.delayed",
     "kind": "check",
+    "verify": "browser",
     "given": "Controlled updates delayed",
     "when": "Accept a keyboard move or pointer drop later",
     "then": "Order updates on acceptance, focus follows handle and keyboard lift survives intermediate move",
@@ -479,6 +511,7 @@
   {
     "id": "sortable-list.pending-undo",
     "kind": "check",
+    "verify": "dom",
     "given": "Delayed keyboard update",
     "when": "Escape before acknowledgement",
     "then": "Final request restores initial position",
@@ -493,6 +526,7 @@
   {
     "id": "sortable-list.local",
     "kind": "check",
+    "verify": "dom",
     "given": "Internal order initialized with default",
     "when": "Reorder by pointer and keyboard, rerender then cancel another move",
     "then": "Preserve accepted local order and roll back only last gesture",
@@ -510,6 +544,7 @@
   {
     "id": "sortable-list.children",
     "kind": "decision",
+    "verify": "policy",
     "given": "List derives order from children",
     "when": "Insert, replace or reorder children before and after manual sorting",
     "then": "Define how new rows merge with user order",
@@ -528,6 +563,7 @@
   {
     "id": "sortable-list.remeasure",
     "kind": "check",
+    "verify": "browser",
     "given": "Rows replaced together",
     "when": "Immediately drag a new handle",
     "then": "Use current row geometry and IDs",

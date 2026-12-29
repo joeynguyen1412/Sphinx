@@ -2,6 +2,7 @@
   {
     "id": "navigation-menu.hidden",
     "kind": "check",
+    "verify": "browser",
     "given": "Hidden links among visible items",
     "when": "Arrow through items",
     "then": "Hidden links skipped",
@@ -10,6 +11,7 @@
   {
     "id": "navigation-menu.switch",
     "kind": "check",
+    "verify": "browser",
     "given": "Several disclosure triggers",
     "when": "Alternate hover, click, Enter and Space across triggers rapidly",
     "then": "Exactly one matching panel and indicator remain without delayed reopen",
@@ -18,6 +20,7 @@
   {
     "id": "navigation-menu.dismiss",
     "kind": "check",
+    "verify": "browser",
     "given": "Open navigation panel",
     "when": "Press Escape from the trigger and different links, or press outside",
     "then": "Panel closes and Escape restores focus to its trigger",
@@ -26,6 +29,7 @@
   {
     "id": "navigation-menu.tab",
     "kind": "check",
+    "verify": "browser",
     "given": "Focusable triggers and links",
     "when": "Tab and reverse across triggers and panels including rapid reentry",
     "then": "Traversal stays ordered and active panel remains reachable",
@@ -34,6 +38,7 @@
   {
     "id": "navigation-menu.arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Several navigation triggers",
     "when": "Use arrows then Home and End on the triggers",
     "then": "Focus moves between triggers along the menu axis and reaches both ends",
@@ -42,6 +47,7 @@
   {
     "id": "navigation-menu.persist",
     "kind": "check",
+    "verify": "browser",
     "given": "Closing on pointer leave disabled",
     "when": "Open by hover then move the pointer away",
     "then": "Panel stays open until explicitly dismissed",
@@ -50,6 +56,7 @@
   {
     "id": "navigation-menu.activate",
     "kind": "check",
+    "verify": "browser",
     "given": "Link focused inside an open panel",
     "when": "Activate a link that keeps the page mounted",
     "then": "Panel closes and focus returns to its trigger",
@@ -58,6 +65,7 @@
   {
     "id": "navigation-menu.close-delay",
     "kind": "check",
+    "verify": "browser",
     "given": "Delayed close pending after an outside press",
     "when": "Press Escape before it completes",
     "then": "Panel closes once and does not reopen",
@@ -66,6 +74,7 @@
   {
     "id": "navigation-menu.open",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed navigation trigger",
     "when": "Hover, click, Enter and Space in separate runs",
     "then": "Matching panel opens for every supported input",
@@ -74,6 +83,7 @@
   {
     "id": "navigation-menu.content-arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Open panel with several links",
     "when": "Use Up, Down, Home and End inside it",
     "then": "Focus moves between links and stops at the first and last",

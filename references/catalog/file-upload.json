@@ -2,6 +2,7 @@
   {
     "id": "file-upload.nested",
     "kind": "check",
+    "verify": "browser",
     "given": "Picker inside clickable drop area",
     "when": "Click picker once",
     "then": "One chooser opens",
@@ -10,6 +11,7 @@
   {
     "id": "file-upload.reject",
     "kind": "check",
+    "verify": "browser",
     "given": "Images only",
     "when": "Drop text file",
     "then": "Absent from submitted files",
@@ -18,6 +20,7 @@
   {
     "id": "file-upload.drag",
     "kind": "check",
+    "verify": "browser",
     "given": "Picker and drop area accept same file",
     "when": "Choose by trigger and drop area click then drop file separately",
     "then": "Each method adds intended file once and submitted filename agrees",
@@ -26,6 +29,7 @@
   {
     "id": "file-upload.zoom",
     "kind": "check",
+    "verify": "browser",
     "given": "Long filename at high zoom",
     "when": "Navigate to replace control",
     "then": "Name and action remain distinguishable",
@@ -34,6 +38,7 @@
   {
     "id": "file-upload.name",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Two uploads required",
     "when": "Visit each with screen reader",
     "then": "Each announces required document",
@@ -42,6 +47,7 @@
   {
     "id": "file-upload.cancel",
     "kind": "check",
+    "verify": "browser",
     "given": "A file is already selected",
     "when": "Open the replacement chooser and dismiss with Escape",
     "then": "Existing selection survives and chooser does not reopen",
@@ -50,6 +56,7 @@
   {
     "id": "file-upload.remove",
     "kind": "check",
+    "verify": "browser",
     "given": "Two files selected",
     "when": "Remove one",
     "then": "Only remaining file submitted",
@@ -58,6 +65,7 @@
   {
     "id": "file-upload.preview",
     "kind": "check",
+    "verify": "browser",
     "given": "Local preview enabled",
     "when": "Replace file and leave page",
     "then": "Latest preview shown and unused resources released",
@@ -66,6 +74,7 @@
   {
     "id": "file-upload.feedback",
     "kind": "check",
+    "verify": "dom",
     "given": "Unsupported extension",
     "when": "Attempt selection",
     "then": "Visible error identifies required file type",
@@ -74,6 +83,7 @@
   {
     "id": "file-upload.disabled",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer carrying a valid file",
     "when": "Disable mid-drag then drop",
     "then": "Drag cues clear and no file added",
@@ -82,6 +92,7 @@
   {
     "id": "file-upload.wildcard",
     "kind": "check",
+    "verify": "browser",
     "given": "MIME category filters supported",
     "when": "Compare unrestricted and category wildcard filters",
     "then": "Only files matching configured categories enter submission",
@@ -90,6 +101,7 @@
   {
     "id": "file-upload.locked",
     "kind": "check",
+    "verify": "dom",
     "given": "Upload control disabled before interaction",
     "when": "Try its button, drop area and keyboard access",
     "then": "No chooser opens and disabled semantics are exposed",
@@ -98,6 +110,7 @@
   {
     "id": "file-upload.outside-drop",
     "kind": "check",
+    "verify": "browser",
     "given": "Drop area inside a page",
     "when": "Drop a file just outside it",
     "then": "Page does not navigate to the file and nothing is attached",
@@ -106,6 +119,7 @@
   {
     "id": "file-upload.folder",
     "kind": "check",
+    "verify": "browser",
     "given": "Drop contains files, a folder and a non-file item",
     "when": "Drop them together",
     "then": "Files are accepted and unsupported entries are named without failing the rest",
@@ -114,6 +128,7 @@
   {
     "id": "file-upload.size",
     "kind": "check",
+    "verify": "browser",
     "given": "Maximum file size configured",
     "when": "Choose then drop an oversized file",
     "then": "File is rejected with the limit named before its content is processed",

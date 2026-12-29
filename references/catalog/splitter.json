@@ -2,6 +2,7 @@
   {
     "id": "splitter.resize",
     "kind": "check",
+    "verify": "browser",
     "given": "Adjacent panes have minimum widths",
     "when": "Drag divider beyond both limits",
     "then": "Both minima respected and total width preserved",
@@ -10,6 +11,7 @@
   {
     "id": "splitter.pointer",
     "kind": "check",
+    "verify": "browser",
     "given": "Narrow resize target",
     "when": "Drag past boundary then cancel and move again",
     "then": "Only active pointer changes size and cancellation ends capture",
@@ -18,6 +20,7 @@
   {
     "id": "splitter.keyboard",
     "kind": "check",
+    "verify": "browser",
     "given": "Splitter supports keyboard adjustment",
     "when": "Tab to handle then use arrows in both layouts",
     "then": "Relevant pane resizes along configured axis and retains focus",
@@ -26,6 +29,7 @@
   {
     "id": "splitter.orientation",
     "kind": "check",
+    "verify": "browser",
     "given": "Vertical or horizontal panel layout",
     "when": "Inspect handle and available movement at bounds including RTL",
     "then": "Separator orientation and cursor match permitted movement",
@@ -34,6 +38,7 @@
   {
     "id": "splitter.nested",
     "kind": "check",
+    "verify": "browser",
     "given": "Nested pane layout",
     "when": "Resize outer panes around inner splitter",
     "then": "Inner proportions remain coherent",
@@ -42,6 +47,7 @@
   {
     "id": "splitter.rtl",
     "kind": "check",
+    "verify": "browser",
     "given": "Side-by-side panes in an RTL page",
     "when": "Drag the divider left then right",
     "then": "Divider follows the pointer",
@@ -50,6 +56,7 @@
   {
     "id": "splitter.pointer-focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Divider dragged with the pointer",
     "when": "Release then press an arrow key",
     "then": "Divider keeps focus without a keyboard focus ring and the arrow still resizes",

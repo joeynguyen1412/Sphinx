@@ -81,13 +81,22 @@ You can also call the skill directly with `/sphinx` in Claude Code and `$sphinx`
 
 The agent picks the matching topics, here `combobox`, `text-input` and `dialog`. It leaves out cases that do not apply, asks about open decisions, and reports results by scenario ID.
 
-Each scenario has a starting condition, an action and an expected result:
+Each scenario has a starting condition, an action, an expected result and a `verify` environment tag:
 
-| ID | Given | When | Then |
-| --- | --- | --- | --- |
-| `combobox.ime` | IME is composing over a highlighted suggestion | Press Enter to confirm text | No option is chosen and the form stays idle |
+| ID | Verify | Given | When | Then |
+| --- | --- | --- | --- | --- |
+| `combobox.ime` | `ime` | IME is composing over a highlighted suggestion | Press Enter to confirm text | No option is chosen and the form stays idle |
 
-Some checks need a real input method, a touch device or a screen reader. The agent should mark those as unverified instead of passed.
+Every catalog entry specifies `verify` so agents route tests to the right runner instead of cramming browser or hardware checks into jsdom/happy-dom:
+
+- `dom` — deterministic state, ARIA or keyboard logic verifiable in a simulated DOM or browser.
+- `browser` — requires a real browser engine (focus management, pointer capture, drag geometry, scroll-into-view, zoom/layout, native form submission, CSS/presence timing, clipboard/download).
+- `ime` — requires real OS/browser IME composition.
+- `screen-reader` — requires real assistive technology (VoiceOver, NVDA, JAWS).
+- `touch` — requires real touch or coarse-pointer input.
+- `policy` — paired 1:1 with `kind: "decision"` entries to settle before testing.
+
+Checks marked `ime`, `screen-reader` or `touch` (and any unavailable browser checks) should be reported as unverified instead of passed.
 
 ## What is inside
 
@@ -100,12 +109,17 @@ The scenarios are written from public test suites and guidelines: Zag, ARIA-AT, 
 
 ## Use the scripts
 
-The scripts are optional and need Node.js 20 or later. Agents without Node can read the JSON files directly. Run these from a clone of this repository or from the installed `sphinx` folder.
+The scripts are optional, have zero external dependencies, and run under Node.js 20+ or Bun. Agents without Node or Bun can read the JSON files directly. Run these from a clone of this repository or from the installed `sphinx` folder.
 
 ```sh
-node scripts/scenarios.mjs                       # list topics
-node scripts/scenarios.mjs combobox dialog       # print a checklist
-node scripts/scenarios.mjs number-input --json   # print JSON
+node scripts/scenarios.mjs                                   # list topics
+node scripts/scenarios.mjs --summary                         # per-topic counts by kind and verify
+node scripts/scenarios.mjs combobox dialog                   # print a checklist with [verify] tags
+node scripts/scenarios.mjs combobox --kind decision          # open product decisions only
+node scripts/scenarios.mjs combobox --verify dom,browser     # automated DOM + browser checks
+node scripts/scenarios.mjs --verify screen-reader,ime        # manual AT / IME checks across catalog
+node scripts/scenarios.mjs number-input --json               # print JSON
+bun scripts/scenarios.mjs combobox --summary                 # also runs under Bun
 ```
 
 Look up where a scenario comes from, or find related source cases:
@@ -212,6 +226,6 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 
 Read [AGENTS.md](AGENTS.md) for branch names and checks.
 
-Add an object to the corresponding JSON array. Use a stable component.slug ID, kind (check or decision), given, when, then and source. Keep a single observable interaction per case. State optional features in given. For a decision, put the alternatives in then. Preserve IDs when editing wording. When merging entries, remove the old one and list its replacements in [retired.json](references/retired.json). Include a failing example when available and avoid customer data.
+Add an object to the corresponding JSON array. Use a stable component.slug ID, kind (check or decision), verify (`dom`, `browser`, `ime`, `screen-reader`, `touch`, or `policy` for decisions), given, when, then and source. Keep a single observable interaction per case. State optional features in given. For a decision, put the alternatives in then. Preserve IDs when editing wording. When merging entries, remove the old one and list its replacements in [retired.json](references/retired.json). Include a failing example when available and avoid customer data.
 
 Use original for a new case or add a pinned URL to [sources.json](references/sources.json) for the behavior that prompted it. Write your own fixtures and descriptions. Run `node --test` from the root and update the table above. See [source notes](SOURCES.md) and [MIT license](LICENSE).

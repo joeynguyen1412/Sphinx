@@ -2,6 +2,7 @@
   {
     "id": "rating-group.readonly",
     "kind": "check",
+    "verify": "dom",
     "given": "Rating locked",
     "when": "Hover then click new rating",
     "then": "Stored score stays unchanged",
@@ -10,6 +11,7 @@
   {
     "id": "rating-group.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Rating exposed as radio options or range",
     "when": "Change score with a screen reader",
     "then": "New rating and scale are understandable",
@@ -18,6 +20,7 @@
   {
     "id": "rating-group.preview",
     "kind": "check",
+    "verify": "dom",
     "given": "Rating with temporary hover feedback",
     "when": "Hover another score then leave",
     "then": "Preview follows pointer and original rating returns without a write",
@@ -26,6 +29,7 @@
   {
     "id": "rating-group.score",
     "kind": "check",
+    "verify": "dom",
     "given": "Rating without a saved score",
     "when": "Select one score",
     "then": "Value updates and only that score is marked checked",
@@ -34,6 +38,7 @@
   {
     "id": "rating-group.keys",
     "kind": "check",
+    "verify": "dom",
     "given": "Focusable rating with limits",
     "when": "Navigate with arrows and Home or End",
     "then": "Reach adjacent and extreme scores",
@@ -42,6 +47,7 @@
   {
     "id": "rating-group.read",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Rating shown with no score and with a saved score",
     "when": "Enter and leave from both directions then request details with a screen reader",
     "then": "Group label, current score and scale are conveyed without changing the score",
@@ -50,6 +56,7 @@
   {
     "id": "rating-group.label",
     "kind": "check",
+    "verify": "browser",
     "given": "Rating with a saved score and visible label",
     "when": "Click the label",
     "then": "Saved score item receives focus without changing",
@@ -58,6 +65,7 @@
   {
     "id": "rating-group.zero",
     "kind": "check",
+    "verify": "browser",
     "given": "Score reset to zero",
     "when": "Tab into the rating",
     "then": "It remains reachable and no score is marked checked",

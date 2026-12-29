@@ -2,6 +2,7 @@
   {
     "id": "tree-view.range",
     "kind": "check",
+    "verify": "dom",
     "given": "Extended selection enabled",
     "when": "Use Shift with click and arrows, reverse direction and repeat from no anchor",
     "then": "Range follows visible span from original or initial fallback anchor",
@@ -10,6 +11,7 @@
   {
     "id": "tree-view.entry",
     "kind": "check",
+    "verify": "browser",
     "given": "Tree with and without a selection",
     "when": "Tab into it",
     "then": "First selected node receives focus, otherwise the first available node",
@@ -18,6 +20,7 @@
   {
     "id": "tree-view.expand",
     "kind": "check",
+    "verify": "dom",
     "given": "Nested branches with siblings",
     "when": "Use horizontal arrows then the expand-siblings key",
     "then": "Only the focused branch or its siblings change and focus stays visible",
@@ -26,6 +29,7 @@
   {
     "id": "tree-view.all",
     "kind": "check",
+    "verify": "dom",
     "given": "Collapsed branch containing selectable nodes",
     "when": "Select all after collapsing a branch",
     "then": "Only eligible visible nodes selected",
@@ -34,6 +38,7 @@
   {
     "id": "tree-view.navigate",
     "kind": "check",
+    "verify": "dom",
     "given": "Several levels expanded",
     "when": "Use vertical arrows and Home or End",
     "then": "Follow visible tree order",
@@ -42,6 +47,7 @@
   {
     "id": "tree-view.type",
     "kind": "check",
+    "verify": "browser",
     "given": "Prefix search enabled",
     "when": "Search a prefix and press Space before and after timeout",
     "then": "Space extends active query without scrolling or selects after timeout",
@@ -50,6 +56,7 @@
   {
     "id": "tree-view.anchor",
     "kind": "check",
+    "verify": "dom",
     "given": "Anchor hidden by collapsing parent",
     "when": "Collapse branch containing anchor then extend by click, arrows, Home or End",
     "then": "Visible parent substitutes for hidden anchor",
@@ -58,6 +65,7 @@
   {
     "id": "tree-view.rename",
     "kind": "check",
+    "verify": "dom",
     "given": "Editable node",
     "when": "Start keyboard rename and commit text",
     "then": "Editor starts with current label and only intended node changes",
@@ -66,6 +74,7 @@
   {
     "id": "tree-view.select",
     "kind": "check",
+    "verify": "dom",
     "given": "Tree supporting multiple selection",
     "when": "Click a node then modifier-click another twice",
     "then": "Plain click selects one node and modifier-click adds then removes the other",
@@ -74,6 +83,7 @@
   {
     "id": "tree-view.expand-all",
     "kind": "check",
+    "verify": "dom",
     "given": "Several nested branches",
     "when": "Expand all then collapse all",
     "then": "Every branch opens then closes with selection unchanged",
@@ -82,6 +92,7 @@
   {
     "id": "tree-view.replace-hidden",
     "kind": "check",
+    "verify": "dom",
     "given": "Selected node hidden inside a collapsed branch",
     "when": "Extend selection by Shift and an arrow onto that branch",
     "then": "Branch becomes selected and the hidden node is no longer selected",

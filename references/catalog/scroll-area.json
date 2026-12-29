@@ -2,6 +2,7 @@
   {
     "id": "scroll-area.axis",
     "kind": "check",
+    "verify": "browser",
     "given": "Container overflows both axes",
     "when": "Scroll vertically only",
     "then": "Only vertical position changes",
@@ -10,6 +11,7 @@
   {
     "id": "scroll-area.rtl",
     "kind": "check",
+    "verify": "browser",
     "given": "Horizontal scroll range in RTL",
     "when": "Wheel over horizontal scrollbar in RTL",
     "then": "Scroll from logical start toward remaining content",

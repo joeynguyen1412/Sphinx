@@ -2,6 +2,7 @@
   {
     "id": "color-picker.alpha",
     "kind": "check",
+    "verify": "dom",
     "given": "Nonopaque color selected",
     "when": "Adjust opacity only",
     "then": "RGB channels remain stable and alpha reflects control",
@@ -10,6 +11,7 @@
   {
     "id": "color-picker.plane",
     "kind": "check",
+    "verify": "browser",
     "given": "Two-axis color area",
     "when": "Drag to opposite corners",
     "then": "Both coordinates stay within ranges",
@@ -18,6 +20,7 @@
   {
     "id": "color-picker.invalid",
     "kind": "check",
+    "verify": "dom",
     "given": "Invalid color field",
     "when": "Set validation error",
     "then": "Channel inputs and thumbs expose invalid state",
@@ -26,6 +29,7 @@
   {
     "id": "color-picker.parse",
     "kind": "check",
+    "verify": "dom",
     "given": "Multiple channel formats supported",
     "when": "Enter equivalent and different supported color formats including alpha",
     "then": "Normalize display, preserving hue for equivalent edits and replacing it for new colors",
@@ -34,6 +38,7 @@
   {
     "id": "color-picker.toggle",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed palette",
     "when": "Use trigger twice then reopen and Escape",
     "then": "Visibility follows each activation",
@@ -42,6 +47,7 @@
   {
     "id": "color-picker.focus",
     "kind": "check",
+    "verify": "browser",
     "given": "Focusable color plane and channels",
     "when": "Open, navigate channels and dismiss on background",
     "then": "Initial focus reaches color area and returns per dismissal policy",
@@ -50,6 +56,7 @@
   {
     "id": "color-picker.swatch",
     "kind": "check",
+    "verify": "dom",
     "given": "Known preset",
     "when": "Choose preset",
     "then": "Preview and channels update together",
@@ -58,6 +65,7 @@
   {
     "id": "color-picker.reset",
     "kind": "check",
+    "verify": "browser",
     "given": "Initial form value",
     "when": "Reset enclosing form",
     "then": "Initial color returns",
@@ -66,6 +74,7 @@
   {
     "id": "color-picker.hue",
     "kind": "check",
+    "verify": "dom",
     "given": "Hue bar with keyboard adjustments",
     "when": "Click hue then use arrows and page steps on vivid, dark and gray colors",
     "then": "Continue from edited hue even where rendered colors look identical",
@@ -74,6 +83,7 @@
   {
     "id": "color-picker.release",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer held on color plane",
     "when": "Release after dragging color area",
     "then": "Picker stays open",
@@ -82,6 +92,7 @@
   {
     "id": "color-picker.disabled",
     "kind": "check",
+    "verify": "dom",
     "given": "Channel sliders and plane visible",
     "when": "Disable the control",
     "then": "All interactive thumbs expose disabled state",
@@ -90,6 +101,7 @@
   {
     "id": "color-picker.callback",
     "kind": "check",
+    "verify": "browser",
     "given": "Consumer handles value changes",
     "when": "Move focus elsewhere in change handler",
     "then": "Picker does not reclaim focus",
@@ -98,6 +110,7 @@
   {
     "id": "color-picker.keep-hue",
     "kind": "check",
+    "verify": "dom",
     "given": "Hue edited on a gray color whose hex text did not change",
     "when": "Focus the hex field, leave without typing then reopen",
     "then": "Edited hue is kept",

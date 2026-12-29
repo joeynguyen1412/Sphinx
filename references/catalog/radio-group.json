@@ -2,6 +2,7 @@
   {
     "id": "radio-group.entry",
     "kind": "check",
+    "verify": "browser",
     "given": "Third option checked",
     "when": "Tab in",
     "then": "Third option receives focus",
@@ -10,6 +11,7 @@
   {
     "id": "radio-group.arrow",
     "kind": "check",
+    "verify": "browser",
     "given": "Two enabled choices in a standard LTR group",
     "when": "Use Right after pointer activation and after Tab entry",
     "then": "Next option alone becomes checked and keyboard focus becomes visible",
@@ -18,6 +20,7 @@
   {
     "id": "radio-group.empty",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "No selection",
     "when": "Enter with screen reader",
     "then": "Group and focused option name and state are conveyed",
@@ -26,6 +29,7 @@
   {
     "id": "radio-group.disabled",
     "kind": "check",
+    "verify": "dom",
     "given": "Disabled choice has a label",
     "when": "Activate label",
     "then": "Previous selection remains",
@@ -34,6 +38,7 @@
   {
     "id": "radio-group.active",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Radio group using managed focus",
     "when": "Move selection between options with screen reader",
     "then": "Current name and checked state follow selection",
@@ -42,6 +47,7 @@
   {
     "id": "radio-group.choose",
     "kind": "check",
+    "verify": "dom",
     "given": "Two unselected choices",
     "when": "Click then use Space on another radio",
     "then": "One checked choice per group",
@@ -50,6 +56,7 @@
   {
     "id": "radio-group.sync",
     "kind": "check",
+    "verify": "dom",
     "given": "Controlled disabled group",
     "when": "Change selected ID while disabled",
     "then": "Native checked state reflects external change",
@@ -58,6 +65,7 @@
   {
     "id": "radio-group.read",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Group with one checked option",
     "when": "Enter from both directions then request details with a screen reader",
     "then": "Group name, option name, checked state and position are conveyed",
@@ -66,6 +74,7 @@
   {
     "id": "radio-group.leave",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Reading position on the first or last option",
     "when": "Move out past either end with a screen reader",
     "then": "Leaving the group is conveyed and selection stays unchanged",

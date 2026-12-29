@@ -2,6 +2,7 @@
   {
     "id": "tabs.manual",
     "kind": "check",
+    "verify": "dom",
     "given": "Manual activation",
     "when": "Arrow to adjacent tabs and use Home",
     "then": "Focus moves while original selection and panel stay unchanged",
@@ -10,6 +11,7 @@
   {
     "id": "tabs.commit",
     "kind": "check",
+    "verify": "dom",
     "given": "Inactive manual tab focused",
     "when": "Press Enter",
     "then": "Its panel replaces previous panel",
@@ -18,6 +20,7 @@
   {
     "id": "tabs.auto",
     "kind": "check",
+    "verify": "dom",
     "given": "Automatic activation",
     "when": "Use Left and Right across enabled tabs",
     "then": "Focus, selection and visible panel agree",
@@ -26,6 +29,7 @@
   {
     "id": "tabs.race",
     "kind": "check",
+    "verify": "dom",
     "given": "Panels load asynchronously",
     "when": "Switch to B then finish loading A",
     "then": "B stays visible",
@@ -34,6 +38,7 @@
   {
     "id": "tabs.hidden",
     "kind": "check",
+    "verify": "browser",
     "given": "Hidden tab between two visible tabs",
     "when": "Arrow to next tab",
     "then": "Skip hidden item",
@@ -42,6 +47,7 @@
   {
     "id": "tabs.modified",
     "kind": "check",
+    "verify": "browser",
     "given": "Tabs navigate via links",
     "when": "Use modified click",
     "then": "Browser handles alternate navigation without switching current panel",
@@ -50,6 +56,7 @@
   {
     "id": "tabs.indicator",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrollable tab strip",
     "when": "Scroll and change width of preceding tabs",
     "then": "Marker stays aligned to selected tab",
@@ -58,6 +65,7 @@
   {
     "id": "tabs.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Manual or automatic activation",
     "when": "Move between tabs then activate one with a screen reader",
     "then": "Focused tab and any selection change are distinguishable",
@@ -66,6 +74,7 @@
   {
     "id": "tabs.close",
     "kind": "check",
+    "verify": "browser",
     "given": "Closable tabs with an active document",
     "when": "Close active tab",
     "then": "Surviving tab receives focus and corresponding document becomes visible",
@@ -74,6 +83,7 @@
   {
     "id": "tabs.ends",
     "kind": "check",
+    "verify": "dom",
     "given": "Automatic activation without wrapping",
     "when": "Press End, Home, then arrow past each end",
     "then": "Last then first tab activates and selection stays at the edge",
@@ -82,6 +92,7 @@
   {
     "id": "tabs.click",
     "kind": "check",
+    "verify": "dom",
     "given": "Several tabs with distinct panels",
     "when": "Click each tab in turn",
     "then": "Only the matching panel is visible and its tab is selected",
@@ -90,6 +101,7 @@
   {
     "id": "tabs.exit",
     "kind": "check",
+    "verify": "browser",
     "given": "Keyboard focus inside tab list",
     "when": "Tab immediately after arrow navigation",
     "then": "Focus stays outside tab strip",
@@ -98,6 +110,7 @@
   {
     "id": "tabs.external",
     "kind": "check",
+    "verify": "dom",
     "given": "Linked tabs with controlled selection",
     "when": "Change active ID programmatically",
     "then": "Selection updates without navigation",
@@ -106,6 +119,7 @@
   {
     "id": "tabs.follow",
     "kind": "check",
+    "verify": "browser",
     "given": "Linked tabs with manual and automatic modes",
     "when": "Click or activate linked tab by keyboard then veto navigation",
     "then": "Follow once on allowed activation and never on focus alone in manual mode or after veto",
@@ -114,6 +128,7 @@
   {
     "id": "tabs.reveal",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrollable list wider than container",
     "when": "Activate offscreen tab initially and programmatically then select visible tab",
     "then": "Scroll strip only as needed without moving page",
@@ -122,6 +137,7 @@
   {
     "id": "tabs.read",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Tab list containing selected and unselected tabs",
     "when": "Enter from both directions then request details with a screen reader",
     "then": "Tab name, role, position and selected state are conveyed",
@@ -130,6 +146,7 @@
   {
     "id": "tabs.panel",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Visible panel labelled by its tab",
     "when": "Move into it from the tab list and from content below with a screen reader",
     "then": "Panel role and its tab name are conveyed before the content",
@@ -138,6 +155,7 @@
   {
     "id": "tabs.deselect",
     "kind": "check",
+    "verify": "dom",
     "given": "Tabs allow clearing the selection",
     "when": "Click the active tab, then in another run press Home or End on the already active tab",
     "then": "Click clears the panel and keyboard navigation keeps it",

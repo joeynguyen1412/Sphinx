@@ -2,6 +2,7 @@
   {
     "id": "clipboard.copy",
     "kind": "check",
+    "verify": "browser",
     "given": "Clipboard permission granted",
     "when": "Copy distinct text",
     "then": "Clipboard matches source and success feedback appears",
@@ -10,6 +11,7 @@
   {
     "id": "clipboard.failure",
     "kind": "check",
+    "verify": "browser",
     "given": "Clipboard access unavailable",
     "when": "Attempt copy",
     "then": "Show recovery path without success feedback",

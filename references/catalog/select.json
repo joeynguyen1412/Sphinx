@@ -2,6 +2,7 @@
   {
     "id": "select.label",
     "kind": "check",
+    "verify": "browser",
     "given": "Closed select with linked label",
     "when": "Click label",
     "then": "Trigger receives focus",
@@ -10,6 +11,7 @@
   {
     "id": "select.sync",
     "kind": "check",
+    "verify": "browser",
     "given": "Parent or native form owns selection",
     "when": "Reject a choice, update externally and simulate supported autofill",
     "then": "Trigger, submitted value and selected option agree with latest accepted ID",
@@ -18,6 +20,7 @@
   {
     "id": "select.blur",
     "kind": "check",
+    "verify": "browser",
     "given": "Popup open with nothing newly chosen",
     "when": "Press Escape, click outside or Tab out in separate runs",
     "then": "Popup closes and the previous value is kept",
@@ -26,6 +29,7 @@
   {
     "id": "select.type",
     "kind": "check",
+    "verify": "dom",
     "given": "Open list supports prefix navigation",
     "when": "Type prefixes across groups, including Space during and after the timeout",
     "then": "Highlight cycles visible matches in order and Space selects only after typing times out",
@@ -34,6 +38,7 @@
   {
     "id": "select.cascade",
     "kind": "check",
+    "verify": "browser",
     "given": "Select inside two dismissible dialogs",
     "when": "Press Escape three times",
     "then": "Close list then inner then outer with correct focus return",
@@ -42,6 +47,7 @@
   {
     "id": "select.choose",
     "kind": "check",
+    "verify": "dom",
     "given": "Several options with distinct IDs",
     "when": "Choose a nondefault option",
     "then": "Trigger and dependent view reflect selected ID",
@@ -50,6 +56,7 @@
   {
     "id": "select.clear",
     "kind": "check",
+    "verify": "browser",
     "given": "Clearable selection",
     "when": "Reopen then clear or toggle selected option in deselectable mode",
     "then": "Value clears and trigger regains focus",
@@ -58,6 +65,7 @@
   {
     "id": "select.arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Open popup with several enabled choices",
     "when": "Navigate by hover, arrows, Home and End",
     "then": "Highlight follows direction and wraps only when configured",
@@ -66,6 +74,7 @@
   {
     "id": "select.confirm",
     "kind": "check",
+    "verify": "dom",
     "given": "Keyboard selection and configurable dismissal",
     "when": "Open and confirm via Space and Enter",
     "then": "One choice commits and configured dismissal applies",
@@ -74,6 +83,7 @@
   {
     "id": "select.multi",
     "kind": "check",
+    "verify": "dom",
     "given": "Multiple selections allowed",
     "when": "Toggle two choices then remove one",
     "then": "Other choice remains",
@@ -82,6 +92,7 @@
   {
     "id": "select.pointer",
     "kind": "check",
+    "verify": "browser",
     "given": "Scroll area beneath stationary cursor",
     "when": "Navigate under resting pointer then move it",
     "then": "Only real pointer movement changes keyboard highlight",
@@ -90,6 +101,7 @@
   {
     "id": "select.locked",
     "kind": "check",
+    "verify": "dom",
     "given": "First of several saved choices is disabled",
     "when": "Open by click and by keyboard",
     "then": "Highlight starts on the first saved choice that is still enabled",
@@ -98,6 +110,7 @@
   {
     "id": "select.toggle",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed select",
     "when": "Click its trigger twice",
     "then": "Popup opens then closes without changing the value",
@@ -106,6 +119,7 @@
   {
     "id": "select.closed-arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed select focused with and without a value",
     "when": "Press Right then Left",
     "then": "Value moves to the next or previous choice without opening the popup",
@@ -114,6 +128,7 @@
   {
     "id": "select.closed-type",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed select focused",
     "when": "Type a prefix, repeat a letter, then press Space after typing times out",
     "then": "Value follows and cycles matches without opening, and the later Space opens the popup",
@@ -122,6 +137,7 @@
   {
     "id": "select.open-arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed select with several enabled choices and no value",
     "when": "Press Down, then Up in a separate run",
     "then": "Popup opens on the first choice for Down and the last for Up",
@@ -130,6 +146,7 @@
   {
     "id": "select.layer",
     "kind": "check",
+    "verify": "browser",
     "given": "Select inside stacked dialogs whose popup mounts on first use",
     "when": "Open it, choose by typing and by click, then reopen",
     "then": "List appears above every dialog and choosing closes only the list",
@@ -138,6 +155,7 @@
   {
     "id": "select.options",
     "kind": "check",
+    "verify": "dom",
     "given": "Source of eligible choices is known",
     "when": "Open the list without choosing",
     "then": "Every eligible choice appears once in the agreed order",
@@ -146,6 +164,7 @@
   {
     "id": "select.keep-disabled",
     "kind": "check",
+    "verify": "dom",
     "given": "Saved option is highlighted then becomes disabled",
     "when": "Press Enter, then Space in a separate run",
     "then": "Option stays selected and the popup stays open",

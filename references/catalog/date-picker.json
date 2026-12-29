@@ -2,6 +2,7 @@
   {
     "id": "date-picker.range",
     "kind": "check",
+    "verify": "dom",
     "given": "Only a subset of dates allowed",
     "when": "Choose inside and beyond bounds by click and keyboard",
     "then": "Only valid dates commit and picker remains responsive",
@@ -10,6 +11,7 @@
   {
     "id": "date-picker.grid",
     "kind": "check",
+    "verify": "browser",
     "given": "Grid uses one tab stop",
     "when": "Tab from active day",
     "then": "Focus exits without visiting every date",
@@ -18,6 +20,7 @@
   {
     "id": "date-picker.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "A date is selected",
     "when": "Reopen with screen reader",
     "then": "Selected day identifiable by date and state",
@@ -26,6 +29,7 @@
   {
     "id": "date-picker.format",
     "kind": "check",
+    "verify": "dom",
     "given": "Numeric date order ambiguous",
     "when": "Focus empty field",
     "then": "Expected order available before entry",
@@ -34,6 +38,7 @@
   {
     "id": "date-picker.invalid",
     "kind": "check",
+    "verify": "dom",
     "given": "Gregorian dates",
     "when": "Enter February 29, 2027",
     "then": "No silent rollover to March 1",
@@ -42,6 +47,7 @@
   {
     "id": "date-picker.timezone",
     "kind": "check",
+    "verify": "dom",
     "given": "Date-only booking saved",
     "when": "View in zones on either side of UTC",
     "then": "Civil date stays unchanged",
@@ -50,6 +56,7 @@
   {
     "id": "date-picker.dst",
     "kind": "check",
+    "verify": "dom",
     "given": "Recurring calendar event in region with clock changes",
     "when": "Advance across both clock transitions",
     "then": "Local time and occurrence count follow recurrence policy",
@@ -58,6 +65,7 @@
   {
     "id": "date-picker.open",
     "kind": "check",
+    "verify": "browser",
     "given": "No selected date",
     "when": "Open empty picker then Escape",
     "then": "Current date takes focus then popup closes without commit",
@@ -66,6 +74,7 @@
   {
     "id": "date-picker.pick",
     "kind": "check",
+    "verify": "dom",
     "given": "Several available days",
     "when": "Choose and replace a day by click, Space and Enter",
     "then": "Selected date and field update and popup follows close policy",
@@ -74,6 +83,7 @@
   {
     "id": "date-picker.days",
     "kind": "check",
+    "verify": "dom",
     "given": "Day grid in LTR with a date near the start of a month focused",
     "when": "Press Right, Left, Down and Up in separate runs",
     "then": "Focus moves one day horizontally or seven days vertically, crossing into the adjacent month when needed",
@@ -82,6 +92,7 @@
   {
     "id": "date-picker.ends",
     "kind": "check",
+    "verify": "dom",
     "given": "Home and End target month limits",
     "when": "Press Home and End in month navigation mode",
     "then": "Reach first and last day",
@@ -90,6 +101,7 @@
   {
     "id": "date-picker.locale",
     "kind": "check",
+    "verify": "dom",
     "given": "Localized date entry",
     "when": "Type localized separators and native digits",
     "then": "Parse intended calendar date",
@@ -98,6 +110,7 @@
   {
     "id": "date-picker.name",
     "kind": "check",
+    "verify": "dom",
     "given": "Calendar with month heading",
     "when": "Change month and locale",
     "then": "Accessible grid name matches visible localized period",
@@ -106,6 +119,7 @@
   {
     "id": "date-picker.clear",
     "kind": "check",
+    "verify": "dom",
     "given": "Current selection present",
     "when": "Erase field",
     "then": "Calendar selection clears",
@@ -114,6 +128,7 @@
   {
     "id": "date-picker.clamp",
     "kind": "check",
+    "verify": "dom",
     "given": "Both date limits defined",
     "when": "Commit out-of-bounds dates via Enter and blur with clamping",
     "then": "Use nearest permitted date",
@@ -122,6 +137,7 @@
   {
     "id": "date-picker.end-first",
     "kind": "check",
+    "verify": "dom",
     "given": "Empty date range",
     "when": "Fill range end first, blur twice, edit then select start",
     "then": "Partial range stays usable until complete",
@@ -130,6 +146,7 @@
   {
     "id": "date-picker.normalize",
     "kind": "check",
+    "verify": "dom",
     "given": "Reversed endpoints with sorting enabled",
     "when": "Blur reversed range with auto-sort enabled",
     "then": "Earlier date becomes start",
@@ -138,6 +155,7 @@
   {
     "id": "date-picker.restart",
     "kind": "check",
+    "verify": "dom",
     "given": "Completed date range",
     "when": "Confirm a new start over it",
     "then": "Old end is discarded and the next choice sets the new end",
@@ -146,6 +164,7 @@
   {
     "id": "date-picker.readonly",
     "kind": "check",
+    "verify": "dom",
     "given": "Read-only calendar",
     "when": "Navigate locked calendar then try pointer, Enter and clear",
     "then": "Focus can move without changing value",
@@ -154,6 +173,7 @@
   {
     "id": "date-picker.controlled",
     "kind": "check",
+    "verify": "dom",
     "given": "Parent owns popup state",
     "when": "Mount closed controlled picker with initially-open default",
     "then": "Controlled visibility wins",
@@ -162,6 +182,7 @@
   {
     "id": "date-picker.view",
     "kind": "check",
+    "verify": "dom",
     "given": "Month-level precision",
     "when": "Set month as finest available unit",
     "then": "Open directly on month choices",
@@ -170,6 +191,7 @@
   {
     "id": "date-picker.callback",
     "kind": "check",
+    "verify": "browser",
     "given": "Consumer redirects focus after commit",
     "when": "Redirect focus after selecting date",
     "then": "Picker respects new focus",
@@ -178,6 +200,7 @@
   {
     "id": "date-picker.months",
     "kind": "check",
+    "verify": "dom",
     "given": "Month selection grid",
     "when": "Inspect the year then press Home and End",
     "then": "All twelve months appear and focus reaches the first and last",
@@ -186,6 +209,7 @@
   {
     "id": "date-picker.years",
     "kind": "check",
+    "verify": "dom",
     "given": "Decade grid with adjacent years",
     "when": "Press Home and End then choose a year outside the decade",
     "then": "Focus reaches the ends of the decade and the grid moves to the chosen year",
@@ -194,6 +218,7 @@
   {
     "id": "date-picker.preview",
     "kind": "check",
+    "verify": "browser",
     "given": "Range start chosen in a day, month or decade grid",
     "when": "Hover before and after it, across the edge of the visible grid, then leave",
     "then": "Temporary band spans start to hovered cell and clears without changing the saved range",
@@ -202,6 +227,7 @@
   {
     "id": "date-picker.resume",
     "kind": "check",
+    "verify": "dom",
     "given": "Only the range start is chosen",
     "when": "Close then reopen the picker and choose a later date",
     "then": "Choice becomes the range end instead of a new start",
@@ -210,6 +236,7 @@
   {
     "id": "date-picker.recommit",
     "kind": "check",
+    "verify": "dom",
     "given": "Start field already holds a valid date",
     "when": "Retype the same date unformatted and move straight to the end field",
     "then": "Start is reformatted in place and the end field stays empty",
@@ -218,6 +245,7 @@
   {
     "id": "date-picker.view-limits",
     "kind": "check",
+    "verify": "dom",
     "given": "Month and decade grids shown with and without date limits",
     "when": "Inspect and choose cells inside and outside the limits",
     "then": "Only out-of-range cells are disabled and in-range cells commit",

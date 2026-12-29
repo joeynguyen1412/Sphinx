@@ -2,6 +2,7 @@
   {
     "id": "carousel.stride",
     "kind": "check",
+    "verify": "browser",
     "given": "Carousel with several visible slides",
     "when": "Advance with one, two and automatic page-sized steps",
     "then": "Advance by configured count or visible page size",
@@ -10,6 +11,7 @@
   {
     "id": "carousel.pause",
     "kind": "check",
+    "verify": "dom",
     "given": "Auto rotation supports pause",
     "when": "Pause then wait beyond interval",
     "then": "Slide stays put until resumed",
@@ -18,6 +20,7 @@
   {
     "id": "carousel.gesture",
     "kind": "check",
+    "verify": "touch",
     "given": "Horizontal swipe inside vertical page",
     "when": "Start primarily vertical touch over slide",
     "then": "Page scrolls without changing slide",
@@ -26,6 +29,7 @@
   {
     "id": "carousel.route",
     "kind": "check",
+    "verify": "browser",
     "given": "Several pages with direct controls",
     "when": "Reach a page via controls, direct index, indicator and drag",
     "then": "Visible slide, page and controls agree",
@@ -34,6 +38,7 @@
   {
     "id": "carousel.tap",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer on settled slide",
     "when": "Release tiny drag",
     "then": "Keep current page",
@@ -42,6 +47,7 @@
   {
     "id": "carousel.resize",
     "kind": "check",
+    "verify": "browser",
     "given": "Transition toward known page",
     "when": "Resize content mid-drag or during settling",
     "then": "Finish at intended destination",
@@ -50,6 +56,7 @@
   {
     "id": "carousel.supersede",
     "kind": "check",
+    "verify": "browser",
     "given": "Pending animation toward another page",
     "when": "Interrupt settling with another gesture, indicator or repeated next action",
     "then": "Final intent wins without stale animation",
@@ -58,6 +65,7 @@
   {
     "id": "carousel.axis",
     "kind": "check",
+    "verify": "browser",
     "given": "Direction and orientation configurable",
     "when": "Navigate via wheel, arrows and controls in vertical and RTL modes",
     "then": "Horizontal follows local direction, vertical stays top to bottom",
@@ -66,6 +74,7 @@
   {
     "id": "carousel.limit",
     "kind": "check",
+    "verify": "dom",
     "given": "Loop disabled",
     "when": "Navigate beyond either non-looping end repeatedly",
     "then": "Clamp page and disable unavailable action",
@@ -74,6 +83,7 @@
   {
     "id": "carousel.configure",
     "kind": "check",
+    "verify": "browser",
     "given": "Current index above zero",
     "when": "Change orientation, direction, page size or stride away from start",
     "then": "Preserve valid page or clamp and update navigation",
@@ -82,6 +92,7 @@
   {
     "id": "carousel.wrap",
     "kind": "check",
+    "verify": "dom",
     "given": "Loop enabled",
     "when": "Move beyond either end with looping enabled",
     "then": "Opposite end appears with synchronized indicator",
@@ -90,6 +101,7 @@
   {
     "id": "carousel.hold",
     "kind": "check",
+    "verify": "browser",
     "given": "Drag with snap points",
     "when": "Pause mid-drag then release or reverse several times",
     "then": "Each snap matches its indicator",
@@ -98,6 +110,7 @@
   {
     "id": "carousel.keys",
     "kind": "check",
+    "verify": "dom",
     "given": "Keyboard focus on indicators",
     "when": "Use arrows and Home or End on indicators",
     "then": "Reach adjacent and boundary pages",
@@ -106,6 +119,7 @@
   {
     "id": "carousel.editor",
     "kind": "check",
+    "verify": "browser",
     "given": "Text field inside slide",
     "when": "Use arrows inside slide input",
     "then": "Caret moves without changing page",
@@ -114,6 +128,7 @@
   {
     "id": "carousel.insert",
     "kind": "check",
+    "verify": "browser",
     "given": "Existing carousel at final slide",
     "when": "Append slide then navigate to it",
     "then": "New content appears once",
@@ -122,6 +137,7 @@
   {
     "id": "carousel.persist",
     "kind": "check",
+    "verify": "browser",
     "given": "Carousel inside retained dialog",
     "when": "Reopen containing dialog with retained carousel state",
     "then": "Last page remains visible",
@@ -130,6 +146,7 @@
   {
     "id": "carousel.reveal",
     "kind": "check",
+    "verify": "browser",
     "given": "Focusable controls on hidden or partial slides",
     "when": "Tab into offscreen slide then compare pointer press in partially visible field",
     "then": "Reveal keyboard target without hijacking pointer editing",
@@ -138,6 +155,7 @@
   {
     "id": "carousel.jump",
     "kind": "check",
+    "verify": "browser",
     "given": "Instant movement enabled",
     "when": "Jump several pages with instant navigation enabled",
     "then": "No intermediate pages are presented",
@@ -146,6 +164,7 @@
   {
     "id": "carousel.initial",
     "kind": "check",
+    "verify": "browser",
     "given": "Several slides per page",
     "when": "Render without interaction",
     "then": "Only the first page is in view and its indicator is current",

@@ -2,6 +2,7 @@
   {
     "id": "scroll-lock.ownership",
     "kind": "check",
+    "verify": "browser",
     "given": "Body already locked externally",
     "when": "Mount and unmount another lock",
     "then": "External lock survives",
@@ -10,6 +11,7 @@
   {
     "id": "scroll-lock.root",
     "kind": "check",
+    "verify": "browser",
     "given": "Root element owns page scroll",
     "when": "Lock a page whose root scrolls independently of body",
     "then": "Actual scrolling element stops even with existing body lock",

@@ -2,6 +2,7 @@
   {
     "id": "menu.disabled",
     "kind": "check",
+    "verify": "dom",
     "given": "Trigger disabled",
     "when": "Attempt keyboard activation",
     "then": "No menu opens",
@@ -10,6 +11,7 @@
   {
     "id": "menu.end",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrollable menu beneath stationary pointer",
     "when": "Use End or prefix navigation then physically move pointer",
     "then": "Scrolling preserves keyboard highlight until real pointer motion",
@@ -18,6 +20,7 @@
   {
     "id": "menu.outside",
     "kind": "check",
+    "verify": "browser",
     "given": "Outside dismissal enabled",
     "when": "Click outside",
     "then": "Closes without running commands",
@@ -26,6 +29,7 @@
   {
     "id": "menu.stay",
     "kind": "check",
+    "verify": "dom",
     "given": "Check item keeps menu open",
     "when": "Toggle",
     "then": "State changes and menu remains open",
@@ -34,6 +38,7 @@
   {
     "id": "menu.type",
     "kind": "check",
+    "verify": "dom",
     "given": "Typeahead highlighted a command",
     "when": "Wait for timeout then Space",
     "then": "Command runs once",
@@ -42,6 +47,7 @@
   {
     "id": "menu.portal",
     "kind": "check",
+    "verify": "browser",
     "given": "Menu is reparented on open",
     "when": "Select item after relocation",
     "then": "Correct action runs once",
@@ -50,6 +56,7 @@
   {
     "id": "menu.focus-outside",
     "kind": "check",
+    "verify": "browser",
     "given": "Menu open next to field",
     "when": "Click field directly",
     "then": "Menu closes without stealing field focus",
@@ -58,6 +65,7 @@
   {
     "id": "menu.owner",
     "kind": "check",
+    "verify": "browser",
     "given": "Two launchers share commands",
     "when": "Switch launcher, activate by pointer or keyboard and dismiss",
     "then": "Position, expanded state, action target and return focus follow active launcher",
@@ -66,6 +74,7 @@
   {
     "id": "menu.child",
     "kind": "check",
+    "verify": "browser",
     "given": "Parent menu with submenu",
     "when": "Open using supported focus, activation and directional keys then return by Left or Escape",
     "then": "Only child closes and parent trigger is restored",
@@ -74,6 +83,7 @@
   {
     "id": "menu.check",
     "kind": "check",
+    "verify": "dom",
     "given": "Menu includes checkbox and exclusive radio commands",
     "when": "Activate each by pointer and keyboard twice",
     "then": "Checkbox toggles independently and radio set retains one selection",
@@ -82,6 +92,7 @@
   {
     "id": "menu.immediate",
     "kind": "check",
+    "verify": "browser",
     "given": "Menu entering",
     "when": "Escape before next paint",
     "then": "No orphan menu or late focus",
@@ -90,6 +101,7 @@
   {
     "id": "menu.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Menu or submenu with a screen reader running",
     "when": "Open at the first or last item, activate an item then reopen and close",
     "then": "Each expansion change and the resulting focus location are conveyed",
@@ -98,6 +110,7 @@
   {
     "id": "menu.read-toggle",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Checkable and radio menu commands",
     "when": "Read before and after changing state",
     "then": "Command type and checked status announced without losing menu context",
@@ -106,6 +119,7 @@
   {
     "id": "menu.navigate",
     "kind": "check",
+    "verify": "browser",
     "given": "Menu contains entries hidden by page styling",
     "when": "Arrow and type past a hidden entry",
     "then": "Highlight skips it and lands on a visible command",
@@ -114,6 +128,7 @@
   {
     "id": "menu.leave",
     "kind": "check",
+    "verify": "dom",
     "given": "Item highlighted by hover",
     "when": "Leave item with pointer",
     "then": "Clear hover highlight",
@@ -122,6 +137,7 @@
   {
     "id": "menu.toggle",
     "kind": "check",
+    "verify": "dom",
     "given": "Closed menu",
     "when": "Click trigger twice",
     "then": "Open then dismiss",
@@ -130,6 +146,7 @@
   {
     "id": "menu.links",
     "kind": "check",
+    "verify": "browser",
     "given": "Navigable link commands",
     "when": "Activate link by Enter with and without platform modifier",
     "then": "Navigate once using expected browsing context",
@@ -138,6 +155,7 @@
   {
     "id": "menu.targets",
     "kind": "check",
+    "verify": "browser",
     "given": "Custom focus policy",
     "when": "Configure explicit initial and return targets then suppress initial focus",
     "then": "Respect configured destinations on open and close",
@@ -146,6 +164,7 @@
   {
     "id": "menu.transit",
     "kind": "check",
+    "verify": "browser",
     "given": "Submenu next to sibling commands",
     "when": "Hover toward child across siblings then return and leave",
     "then": "Pointer corridor keeps intended submenu open until definite departure",
@@ -154,6 +173,7 @@
   {
     "id": "menu.read-button",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Closed menu button",
     "when": "Reach it from both directions then request details with a screen reader",
     "then": "Name, button role and collapsed popup are conveyed",
@@ -162,6 +182,7 @@
   {
     "id": "menu.read-item",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Open menu with enabled and disabled items",
     "when": "Move to the first, last, adjacent and typed-prefix item then request details with a screen reader",
     "then": "Name, item role and any unavailable or expandable state are conveyed for the reached item",
@@ -170,6 +191,7 @@
   {
     "id": "menu.menubar",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Persistent menu bar",
     "when": "Enter it from both directions and start interacting with a screen reader",
     "then": "Menu bar name and its active item are conveyed before any submenu opens",
@@ -178,6 +200,7 @@
   {
     "id": "menu.launch",
     "kind": "check",
+    "verify": "browser",
     "given": "Closed menu with its button focused",
     "when": "Press Enter, then Space in a separate run",
     "then": "Menu opens and keyboard focus enters it",
@@ -186,6 +209,7 @@
   {
     "id": "menu.select",
     "kind": "check",
+    "verify": "dom",
     "given": "Open menu with an enabled command",
     "when": "Activate it by keyboard then by pointer in separate runs",
     "then": "Command runs once and the menu closes",
@@ -194,6 +218,7 @@
   {
     "id": "menu.arrows",
     "kind": "check",
+    "verify": "dom",
     "given": "Open menu with several enabled commands",
     "when": "Press Down then Up",
     "then": "Highlight moves one command and returns",
@@ -202,6 +227,7 @@
   {
     "id": "menu.search",
     "kind": "check",
+    "verify": "dom",
     "given": "Open menu or submenu with similarly named commands",
     "when": "Type a letter repeatedly then a longer prefix",
     "then": "Highlight cycles matches and the longer prefix narrows to one",
@@ -210,6 +236,7 @@
   {
     "id": "menu.dismiss-stack",
     "kind": "check",
+    "verify": "browser",
     "given": "Submenu open inside its parent menu",
     "when": "Click outside both or move focus away",
     "then": "Every open level closes",

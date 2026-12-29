@@ -2,6 +2,7 @@
   {
     "id": "editor.preview",
     "kind": "check",
+    "verify": "browser",
     "given": "Source editor with live preview",
     "when": "Edit valid source then switch views and refresh",
     "then": "Preview represents latest text and source remains intact",
@@ -10,6 +11,7 @@
   {
     "id": "editor.run",
     "kind": "check",
+    "verify": "dom",
     "given": "Safe local example with known output",
     "when": "Invoke preview execution then edit and run again",
     "then": "Console shows latest expected output and stops pending indicator",
@@ -18,6 +20,7 @@
   {
     "id": "editor.open",
     "kind": "check",
+    "verify": "dom",
     "given": "Saved files with different content",
     "when": "Open one file then another",
     "then": "Editor shows the saved text of the active file exactly",
@@ -26,6 +29,7 @@
   {
     "id": "editor.files",
     "kind": "check",
+    "verify": "dom",
     "given": "Project with a known set of files",
     "when": "Open the workspace",
     "then": "Every file is listed with its full name and each open file has one matching tab",
@@ -34,6 +38,7 @@
   {
     "id": "editor.highlight",
     "kind": "check",
+    "verify": "browser",
     "given": "Source in a supported language",
     "when": "Open it then type a keyword, string and comment",
     "then": "Tokens are distinguished by syntax without altering the text",

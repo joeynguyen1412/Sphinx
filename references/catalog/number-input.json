@@ -2,6 +2,7 @@
   {
     "id": "number-input.precision",
     "kind": "check",
+    "verify": "dom",
     "given": "Display rounds a stored 1234.5678",
     "when": "Tab through untouched",
     "then": "No write and full precision remains",
@@ -16,6 +17,7 @@
   {
     "id": "number-input.readonly",
     "kind": "check",
+    "verify": "dom",
     "given": "Read-only value outside display precision or bounds",
     "when": "Focus then blur",
     "then": "No rounding or clamping writes back",
@@ -24,6 +26,7 @@
   {
     "id": "number-input.wheel",
     "kind": "check",
+    "verify": "browser",
     "given": "Read-only value is 7",
     "when": "Scroll over the field",
     "then": "It stays 7",
@@ -32,6 +35,7 @@
   {
     "id": "number-input.caret",
     "kind": "check",
+    "verify": "browser",
     "given": "Thousands grouping is live",
     "when": "Insert two digits mid-number",
     "then": "Both appear together at insertion point",
@@ -40,6 +44,7 @@
   {
     "id": "number-input.bounds",
     "kind": "check",
+    "verify": "dom",
     "given": "Home and End supported with limits -4 and 9",
     "when": "Press Home then End",
     "then": "Values reach -4 then 9",
@@ -48,6 +53,7 @@
   {
     "id": "number-input.repeat",
     "kind": "check",
+    "verify": "browser",
     "given": "Held stepper has repeated twice",
     "when": "Leave, return and immediately release",
     "then": "Release adds no extra increment",
@@ -62,6 +68,7 @@
   {
     "id": "number-input.reject",
     "kind": "check",
+    "verify": "dom",
     "given": "Controlled step of 1 with parent rejecting increments or enforcing cap at 2",
     "when": "Try repeated clicks, held repeats and keyboard steps from 2",
     "then": "Each request is for 3 until parent accepts another value",
@@ -81,6 +88,7 @@
   {
     "id": "number-input.cancel",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrubbing is active",
     "when": "Cancel pointer then move",
     "then": "Steps stop and text selection recovers",
@@ -89,6 +97,7 @@
   {
     "id": "number-input.empty",
     "kind": "decision",
+    "verify": "policy",
     "given": "Minimum is positive",
     "when": "Clear then blur",
     "then": "Decide whether empty stays unset or restores a value",
@@ -97,6 +106,7 @@
   {
     "id": "number-input.grouping",
     "kind": "check",
+    "verify": "dom",
     "given": "Locales using a dot, comma or space for grouping and either decimal separator",
     "when": "Commit plain and grouped decimals with Enter then blur",
     "then": "Intended number is parsed and emitted once with no extra write on blur",
@@ -113,6 +123,7 @@
   {
     "id": "number-input.draft",
     "kind": "check",
+    "verify": "dom",
     "given": "Commit-on-confirm mode",
     "when": "Type digits without confirming",
     "then": "No intermediate value request",
@@ -127,6 +138,7 @@
   {
     "id": "number-input.partial",
     "kind": "check",
+    "verify": "dom",
     "given": "Signed decimals supported",
     "when": "Commit a trailing separator, lone minus and completed negative separately",
     "then": "Accept valid numeric parts and reject lone sign without mutation",
@@ -143,6 +155,7 @@
   {
     "id": "number-input.paste",
     "kind": "check",
+    "verify": "dom",
     "given": "Strict numeric input",
     "when": "Paste padded digits then currency-prefixed text",
     "then": "Trim whitespace and reject unsupported currency",
@@ -158,6 +171,7 @@
   {
     "id": "number-input.invalid",
     "kind": "decision",
+    "verify": "policy",
     "given": "Invalid draft",
     "when": "Blur then refocus",
     "then": "Define retention, feedback and recovery",
@@ -172,6 +186,7 @@
   {
     "id": "number-input.clear",
     "kind": "check",
+    "verify": "dom",
     "given": "Nullable field",
     "when": "Clear, restore externally then clear again",
     "then": "One empty request per transition",
@@ -187,6 +202,7 @@
   {
     "id": "number-input.refused",
     "kind": "check",
+    "verify": "dom",
     "given": "Parent rejects changes",
     "when": "Clear or edit then confirm with blur or Enter",
     "then": "Restore accepted value without duplicate requests",
@@ -204,6 +220,7 @@
   {
     "id": "number-input.clamp",
     "kind": "check",
+    "verify": "dom",
     "given": "Blur clamping enabled",
     "when": "Enter above maximum then below minimum and blur each",
     "then": "Snap to corresponding limit",
@@ -219,6 +236,7 @@
   {
     "id": "number-input.overflow",
     "kind": "decision",
+    "verify": "policy",
     "given": "Blur clamping disabled",
     "when": "Commit out-of-range input by blur and Enter separately",
     "then": "Define validation versus clamping for each trigger",
@@ -234,6 +252,7 @@
   {
     "id": "number-input.step-grid",
     "kind": "check",
+    "verify": "dom",
     "given": "Step rounding with fractional step and nonzero lower bound",
     "when": "Commit between steps then focus",
     "then": "Round relative to minimum and preserve configured precision",
@@ -250,6 +269,7 @@
   {
     "id": "number-input.untouched",
     "kind": "check",
+    "verify": "dom",
     "given": "External value outside bounds",
     "when": "Tab through untouched",
     "then": "No automatic correction",
@@ -264,6 +284,7 @@
   {
     "id": "number-input.composition",
     "kind": "check",
+    "verify": "ime",
     "given": "Numeric draft under IME",
     "when": "Press Enter and arrows",
     "then": "No premature commit or step",
@@ -279,6 +300,7 @@
   {
     "id": "number-input.external",
     "kind": "check",
+    "verify": "dom",
     "given": "Focused pristine field",
     "when": "Update parent value",
     "then": "Display refreshes",
@@ -293,6 +315,7 @@
   {
     "id": "number-input.draft-conflict",
     "kind": "decision",
+    "verify": "policy",
     "given": "Unsaved text",
     "when": "Update parent then blur",
     "then": "Define which value wins",
@@ -307,6 +330,7 @@
   {
     "id": "number-input.lock",
     "kind": "decision",
+    "verify": "policy",
     "given": "Draft exists",
     "when": "Switch to disabled or read-only",
     "then": "Define draft disposal without implicit write",
@@ -322,6 +346,7 @@
   {
     "id": "number-input.acknowledgment",
     "kind": "check",
+    "verify": "dom",
     "given": "Parent caps or delays commit",
     "when": "Confirm a larger number",
     "then": "Display follows accepted value when supplied",
@@ -337,6 +362,7 @@
   {
     "id": "number-input.delayed-repeat",
     "kind": "check",
+    "verify": "browser",
     "given": "Parent delays repeated steps",
     "when": "Hold through acknowledgement",
     "then": "Requests advance from accepted values only",
@@ -351,6 +377,7 @@
   {
     "id": "number-input.step-origin",
     "kind": "check",
+    "verify": "dom",
     "given": "Valid draft or rejected commit",
     "when": "Step twice by keyboard",
     "then": "Start from valid draft or last accepted value after rejection then advance normally",
@@ -366,6 +393,7 @@
   {
     "id": "number-input.activation",
     "kind": "check",
+    "verify": "dom",
     "given": "Stepper enabled",
     "when": "Use brief clicks, taps and pointerless activation for both directions",
     "then": "Exactly one configured increment or decrement per activation",
@@ -383,6 +411,7 @@
   {
     "id": "number-input.cadence",
     "kind": "check",
+    "verify": "browser",
     "given": "Auto-repeat in both directions",
     "when": "Hold each across configured delay and two intervals then release",
     "then": "No early step, one per tick and no release increment",
@@ -397,6 +426,7 @@
   {
     "id": "number-input.secondary",
     "kind": "check",
+    "verify": "dom",
     "given": "Stepper idle",
     "when": "Use secondary button",
     "then": "No step or timer",
@@ -411,6 +441,7 @@
   {
     "id": "number-input.return",
     "kind": "check",
+    "verify": "browser",
     "given": "Initial repeat delay pending",
     "when": "Leave and return before delay then click",
     "then": "One normal click",
@@ -425,6 +456,7 @@
   {
     "id": "number-input.interrupted",
     "kind": "check",
+    "verify": "browser",
     "given": "Press before or during repeat",
     "when": "Release outside or over opposite button or cancel mouse or touch, then activate normally",
     "then": "No stray release step and next activation works",
@@ -443,6 +475,7 @@
   {
     "id": "number-input.lock-repeat",
     "kind": "check",
+    "verify": "browser",
     "given": "Press pending or repeating",
     "when": "Disable, hide controls or make read-only then restore before release",
     "then": "Repeat stops without resuming until fresh activation",
@@ -462,6 +495,7 @@
   {
     "id": "number-input.reached-limit",
     "kind": "check",
+    "verify": "browser",
     "given": "Hold reaches maximum",
     "when": "Parent reduces value while still held",
     "then": "Repeat remains stopped",
@@ -476,6 +510,7 @@
   {
     "id": "number-input.scrub-step",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrubbing enabled on field, handle or affixes",
     "when": "Drag each supported origin by one and two configured intervals, including touch",
     "then": "Emit corresponding steps at interval boundaries",
@@ -494,6 +529,7 @@
   {
     "id": "number-input.scrub-tap",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrub-enabled field, handle or affix",
     "when": "Press or tap with movement below drag threshold",
     "then": "Focus field without stepping",
@@ -512,6 +548,7 @@
   {
     "id": "number-input.no-scrub",
     "kind": "check",
+    "verify": "browser",
     "given": "Stepper adjacent to scrub region",
     "when": "Drag from stepper",
     "then": "No scrub gesture starts",
@@ -526,6 +563,7 @@
   {
     "id": "number-input.direction",
     "kind": "check",
+    "verify": "browser",
     "given": "Direction-aware scrubbing",
     "when": "Drag both ways with local direction matching and overriding page direction",
     "then": "Use local inline direction for increase",
@@ -543,6 +581,7 @@
   {
     "id": "number-input.threshold",
     "kind": "check",
+    "verify": "browser",
     "given": "Distance threshold configured",
     "when": "Reach threshold horizontally or vertically then return and release",
     "then": "Gesture stays classified as drag without click focus",
@@ -559,6 +598,7 @@
   {
     "id": "number-input.modifiers",
     "kind": "check",
+    "verify": "browser",
     "given": "Fine and coarse modifiers supported",
     "when": "Drag with each modifier and both",
     "then": "Apply configured distance and step multipliers independently",
@@ -575,6 +615,7 @@
   {
     "id": "number-input.mid-modifier",
     "kind": "check",
+    "verify": "browser",
     "given": "Partial movement accumulated",
     "when": "Enable fine mode or toggle coarse mode during drag",
     "then": "No retroactive jump or residual step at old rate",
@@ -591,6 +632,7 @@
   {
     "id": "number-input.sensitivity",
     "kind": "check",
+    "verify": "browser",
     "given": "Perpendicular distance adjusts precision",
     "when": "Drag away from axis then along it",
     "then": "Step frequency follows configured sensitivity",
@@ -605,6 +647,7 @@
   {
     "id": "number-input.reverse",
     "kind": "check",
+    "verify": "browser",
     "given": "Bounded scrubber",
     "when": "Overshoot either bound by whole or partial steps including starting at max then reverse",
     "then": "No duplicate boundary requests or excess distance to repay",
@@ -623,6 +666,7 @@
   {
     "id": "number-input.empty-origin",
     "kind": "decision",
+    "verify": "policy",
     "given": "Empty value with and without minimum",
     "when": "Begin dragging",
     "then": "Define baseline for first step",
@@ -638,6 +682,7 @@
   {
     "id": "number-input.preserve",
     "kind": "check",
+    "verify": "browser",
     "given": "Empty or edited field",
     "when": "Click field or handle or drag less than one step",
     "then": "No scrub change and pending text remains available",
@@ -655,6 +700,7 @@
   {
     "id": "number-input.undo",
     "kind": "check",
+    "verify": "browser",
     "given": "Escape rollback enabled",
     "when": "Scrub from empty, saved, valid draft and invalid draft then Escape",
     "then": "Restore pre-gesture value and draft separately",
@@ -672,6 +718,7 @@
   {
     "id": "number-input.origin",
     "kind": "decision",
+    "verify": "policy",
     "given": "Uncommitted text",
     "when": "Start scrubbing valid then invalid drafts",
     "then": "Define draft parsing and fallback",
@@ -687,6 +734,7 @@
   {
     "id": "number-input.early-escape",
     "kind": "check",
+    "verify": "browser",
     "given": "Pointer down without movement",
     "when": "Escape with or without draft",
     "then": "No value request or text loss",
@@ -702,6 +750,7 @@
   {
     "id": "number-input.pointer-cancel",
     "kind": "decision",
+    "verify": "policy",
     "given": "Mouse or touch press before or after a step",
     "when": "Cancel pointer",
     "then": "Define retention versus rollback without accidental focus",
@@ -718,6 +767,7 @@
   {
     "id": "number-input.nonprimary",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrub handle idle",
     "when": "Drag with middle or secondary button",
     "then": "No gesture starts",
@@ -733,6 +783,7 @@
   {
     "id": "number-input.blocked",
     "kind": "check",
+    "verify": "browser",
     "given": "Read-only, disabled or scrubbing off at press",
     "when": "Enable while pointer remains down then move",
     "then": "No drag without a fresh press",
@@ -749,6 +800,7 @@
   {
     "id": "number-input.terminate",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrub active",
     "when": "Disable field or scrubbing or make read-only then restore and move",
     "then": "Session ends immediately without restarting",
@@ -769,6 +821,7 @@
   {
     "id": "number-input.configure",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrub active",
     "when": "Change min, max or step then move again",
     "then": "Next request respects latest parameters",
@@ -785,6 +838,7 @@
   {
     "id": "number-input.external-scrub",
     "kind": "decision",
+    "verify": "policy",
     "given": "Parent changes value while dragging",
     "when": "Inspect field then Escape",
     "then": "Specify immediate display and rollback target",
@@ -800,6 +854,7 @@
   {
     "id": "number-input.teardown",
     "kind": "check",
+    "verify": "browser",
     "given": "Drag active",
     "when": "Unmount then move and release",
     "then": "Document cursor and selection restored and listeners inactive",
@@ -814,6 +869,7 @@
   {
     "id": "number-input.response",
     "kind": "check",
+    "verify": "browser",
     "given": "Controlled scrubber",
     "when": "Reject, cap or delay a drag step",
     "then": "Display follows accepted value including delayed update",
@@ -830,6 +886,7 @@
   {
     "id": "number-input.pending-undo",
     "kind": "check",
+    "verify": "browser",
     "given": "Delayed parent and rollback enabled",
     "when": "Press Escape before acknowledgement",
     "then": "Request original value last",
@@ -844,6 +901,7 @@
   {
     "id": "number-input.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Numeric step field",
     "when": "Reach it from both directions then step up and down with a screen reader",
     "then": "Name, role, limits and each updated quantity are conveyed",
@@ -852,6 +910,7 @@
   {
     "id": "number-input.money",
     "kind": "check",
+    "verify": "dom",
     "given": "Decimal currency with explicit rounding rule",
     "when": "Total fractional prices including 0.10 and 0.20, then save and reopen",
     "then": "Use agreed line or invoice rounding and preserve exact 0.30 sum for the two-price example",
@@ -860,6 +919,7 @@
   {
     "id": "number-input.key-step",
     "kind": "check",
+    "verify": "dom",
     "given": "Step control focused",
     "when": "Increment and decrement via arrows before and after Enter",
     "then": "Exactly one configured step per supported key",
@@ -868,6 +928,7 @@
   {
     "id": "number-input.increments",
     "kind": "check",
+    "verify": "dom",
     "given": "Custom small and large steps",
     "when": "Use large and small modifier steps with custom increments",
     "then": "Advance by configured amount",
@@ -876,6 +937,7 @@
   {
     "id": "number-input.numeric",
     "kind": "check",
+    "verify": "dom",
     "given": "Signed decimal values allowed",
     "when": "Enter signed integers, decimals and zero after clearing",
     "then": "Commit corresponding finite value",
@@ -884,6 +946,7 @@
   {
     "id": "number-input.format",
     "kind": "check",
+    "verify": "dom",
     "given": "Display formatter enabled",
     "when": "Commit via Enter and blur",
     "then": "Display uses configured formatting",
@@ -892,6 +955,7 @@
   {
     "id": "number-input.syntax",
     "kind": "check",
+    "verify": "dom",
     "given": "Numeric grammar enforced",
     "when": "Mix letters, leading zeros and repeated decimal separators",
     "then": "Only supported syntax can become a numeric value",
@@ -900,6 +964,7 @@
   {
     "id": "number-input.replace",
     "kind": "check",
+    "verify": "browser",
     "given": "Editable decimal with text selection",
     "when": "Replace whole number or selected fractional digits with valid then invalid text",
     "then": "Preserve untouched digits and apply validation to replacement",
@@ -908,6 +973,7 @@
   {
     "id": "number-input.delete",
     "kind": "check",
+    "verify": "dom",
     "given": "Signed decimal with leading zero",
     "when": "Delete or backspace around sign, separator and leading zero",
     "then": "Remove intended character and retain editable remainder",
@@ -916,6 +982,7 @@
   {
     "id": "number-input.announce-invalid",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Numeric step field holding an out-of-range or malformed value",
     "when": "Enter the value then request details with a screen reader",
     "then": "Invalid state is conveyed with the current text",

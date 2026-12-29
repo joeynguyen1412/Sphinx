@@ -2,6 +2,7 @@
   {
     "id": "character-count.limit",
     "kind": "check",
+    "verify": "dom",
     "given": "Character budget configured",
     "when": "Type to limit, exceed it and delete",
     "then": "Remaining count and accessible error recover together",
@@ -10,6 +11,7 @@
   {
     "id": "character-count.announce",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Limited text field with a screen reader running",
     "when": "Focus the field, type several characters then pause",
     "then": "Label, limit and updated remaining count are announced without interrupting each keystroke",

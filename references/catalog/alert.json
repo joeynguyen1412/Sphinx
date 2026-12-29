@@ -2,6 +2,7 @@
   {
     "id": "alert.live",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Screen reader running",
     "when": "Trigger alert without moving focus",
     "then": "Message is conveyed without taking focus",

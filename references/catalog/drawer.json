@@ -2,6 +2,7 @@
   {
     "id": "drawer.axis",
     "kind": "check",
+    "verify": "browser",
     "given": "Dismissal direction can change",
     "when": "Change edge then drag toward old and new dismissal directions by mouse and touch",
     "then": "Only current direction dismisses after threshold",
@@ -10,6 +11,7 @@
   {
     "id": "drawer.backdrop",
     "kind": "check",
+    "verify": "browser",
     "given": "Background transforms with drawer",
     "when": "Swipe partway then cancel",
     "then": "Background returns to matching settled state",
@@ -18,6 +20,7 @@
   {
     "id": "drawer.latest",
     "kind": "check",
+    "verify": "dom",
     "given": "Snap positions controlled externally",
     "when": "Set two targets in one update then repeat last one",
     "then": "Settle at last target without duplicate notifications",
@@ -26,6 +29,7 @@
   {
     "id": "drawer.edge",
     "kind": "check",
+    "verify": "touch",
     "given": "Edge gesture enabled",
     "when": "Press, swipe below the threshold then swipe fully",
     "then": "Only the full swipe opens the sheet",
@@ -34,6 +38,7 @@
   {
     "id": "drawer.threshold",
     "kind": "check",
+    "verify": "browser",
     "given": "Sheet has distance and velocity thresholds",
     "when": "Try short slow pull, long pull and short fast flick on the handle by mouse and touch",
     "then": "Only gestures satisfying a threshold dismiss and the rest settle at the open height",
@@ -42,6 +47,7 @@
   {
     "id": "drawer.dismiss",
     "kind": "check",
+    "verify": "browser",
     "given": "Closed dismissible drawer",
     "when": "Open then dismiss by backdrop, Escape and close control",
     "then": "Visibility resets and keyboard focus returns",
@@ -50,6 +56,7 @@
   {
     "id": "drawer.scroll",
     "kind": "check",
+    "verify": "touch",
     "given": "Sheet with content taller than its viewport",
     "when": "Scroll the content by touch and wheel",
     "then": "Content scrolls without moving or dismissing the sheet",
@@ -58,6 +65,7 @@
   {
     "id": "drawer.text",
     "kind": "check",
+    "verify": "browser",
     "given": "Selectable content inside sheet",
     "when": "Select text then drag selection",
     "then": "Text interaction does not move sheet",
@@ -66,6 +74,7 @@
   {
     "id": "drawer.snap",
     "kind": "check",
+    "verify": "browser",
     "given": "Multiple snap positions",
     "when": "Swipe between detents including fast downward swipe",
     "then": "Stop at configured intermediate point before dismissal",
@@ -74,6 +83,7 @@
   {
     "id": "drawer.stack",
     "kind": "check",
+    "verify": "browser",
     "given": "Several nested sheets",
     "when": "Drag and release front sheet then change nested depth",
     "then": "Background sheets track depth and front height without replaying entrance",
@@ -82,6 +92,7 @@
   {
     "id": "drawer.height",
     "kind": "check",
+    "verify": "browser",
     "given": "Dynamic sheet content",
     "when": "Resize content during close and reopen before settling",
     "then": "Final sheet matches its own current content",
@@ -90,6 +101,7 @@
   {
     "id": "drawer.edge-dismiss",
     "kind": "check",
+    "verify": "touch",
     "given": "Sheet opened by an edge swipe",
     "when": "Dismiss by backdrop, Escape, close control and reverse swipe in separate runs",
     "then": "Each path closes the sheet and restores page interaction",
@@ -98,6 +110,7 @@
   {
     "id": "drawer.no-drag",
     "kind": "check",
+    "verify": "browser",
     "given": "Sheet marks regions, an axis or its body as not draggable",
     "when": "Drag from each marked area then along an allowed axis",
     "then": "Sheet stays still for blocked drags and the allowed drag still works",

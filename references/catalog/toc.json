@@ -2,6 +2,7 @@
   {
     "id": "toc.scroll",
     "kind": "check",
+    "verify": "browser",
     "given": "Last section shorter than viewport",
     "when": "Jump to last section",
     "then": "Current marker follows reachable target",
@@ -10,6 +11,7 @@
   {
     "id": "toc.active",
     "kind": "check",
+    "verify": "browser",
     "given": "Several headings visible at once",
     "when": "Scroll through several visible headings in both tracking modes",
     "then": "Mark all intersecting headings or only leading one per policy",
@@ -18,6 +20,7 @@
   {
     "id": "toc.reveal",
     "kind": "check",
+    "verify": "browser",
     "given": "Scrollable navigation beside long document",
     "when": "Reach offscreen navigation item while reading",
     "then": "Only navigation container scrolls to reveal active item",
@@ -26,6 +29,7 @@
   {
     "id": "toc.interrupt",
     "kind": "check",
+    "verify": "browser",
     "given": "Link jump to a section still in progress",
     "when": "Scroll away or stop short of the section",
     "then": "Marker follows the actual reading position instead of the clicked link",

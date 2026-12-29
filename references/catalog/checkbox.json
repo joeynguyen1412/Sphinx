@@ -2,6 +2,7 @@
   {
     "id": "checkbox.space",
     "kind": "check",
+    "verify": "dom",
     "given": "Unchecked box focused",
     "when": "Press Space",
     "then": "One checked transition occurs",
@@ -10,6 +11,7 @@
   {
     "id": "checkbox.disabled",
     "kind": "check",
+    "verify": "dom",
     "given": "Native disabled checkbox with a visible label",
     "when": "Inspect disabled semantics then click label",
     "then": "Disabled state exposed and no change requested",
@@ -18,6 +20,7 @@
   {
     "id": "checkbox.mixed",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Aggregate checkbox with none, some or all children selected",
     "when": "Visit from both directions with screen reader and toggle in each state",
     "then": "Label and mixed, checked or unchecked state track actual selection",
@@ -26,6 +29,7 @@
   {
     "id": "checkbox.reset",
     "kind": "check",
+    "verify": "browser",
     "given": "Initially checked native field",
     "when": "Uncheck then reset form",
     "then": "Display and submitted state return to checked",
@@ -34,6 +38,7 @@
   {
     "id": "checkbox.native",
     "kind": "check",
+    "verify": "dom",
     "given": "Partial state at mount",
     "when": "Inspect native control before interaction",
     "then": "Native mixed state agrees with rendered marker",
@@ -42,6 +47,7 @@
   {
     "id": "checkbox.binary",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Single checkbox",
     "when": "Toggle on and off with screen reader",
     "then": "Name remains stable and checked state follows",
@@ -50,6 +56,7 @@
   {
     "id": "checkbox.label",
     "kind": "check",
+    "verify": "browser",
     "given": "Label bound to checkbox",
     "when": "Click label and box separately",
     "then": "One toggle per click with focus retained",
@@ -58,6 +65,7 @@
   {
     "id": "checkbox.entry",
     "kind": "check",
+    "verify": "browser",
     "given": "Native disabled and enabled examples",
     "when": "Tab past enabled and natively disabled fields",
     "then": "Only enabled box receives focus",
@@ -66,6 +74,7 @@
   {
     "id": "checkbox.group",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Related checkboxes answer one visible question",
     "when": "Enter the group from both directions with a screen reader",
     "then": "Group question is announced before each checkbox name and state",

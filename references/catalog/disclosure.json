@@ -2,6 +2,7 @@
   {
     "id": "disclosure.state",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Collapsed disclosure",
     "when": "Expand then move inside and collapse",
     "then": "State announced and hidden content no longer reachable",
@@ -10,6 +11,7 @@
   {
     "id": "disclosure.link",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Open navigation disclosure",
     "when": "Traverse links in both directions, dismiss then reopen and activate one",
     "then": "Only visible links reachable and intended destination announced",

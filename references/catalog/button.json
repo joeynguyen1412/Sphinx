@@ -2,6 +2,7 @@
   {
     "id": "button.control",
     "kind": "check",
+    "verify": "screen-reader",
     "given": "Named command with visible text",
     "when": "Navigate from both directions and inspect screen reader details",
     "then": "Name and button role match action without redundant labeling",
@@ -10,6 +11,7 @@
   {
     "id": "button.reaction",
     "kind": "check",
+    "verify": "dom",
     "given": "Reaction paired with count",
     "when": "Activate then undo",
     "then": "Selected indicator and displayed count return together",
@@ -18,6 +20,7 @@
   {
     "id": "button.variant",
     "kind": "check",
+    "verify": "dom",
     "given": "Mutually exclusive appearances",
     "when": "Change variant while pending and disabled",
     "then": "Only current appearance applies and interaction constraints remain intact",
@@ -26,6 +29,7 @@
   {
     "id": "button.activate",
     "kind": "check",
+    "verify": "browser",
     "given": "Form action with keyboard access",
     "when": "Activate using Space, Enter and implicit form submission",
     "then": "Each supported path runs intended action once",
@@ -34,6 +38,7 @@
   {
     "id": "button.activation",
     "kind": "check",
+    "verify": "browser",
     "given": "Browser command may require user activation",
     "when": "Invoke directly and after delayed work in supported browsers",
     "then": "No false success when blocked and retry offered through user action",
@@ -42,6 +47,7 @@
   {
     "id": "button.run",
     "kind": "check",
+    "verify": "dom",
     "given": "A command is available for a valid fixture",
     "when": "Activate once then await a terminal state",
     "then": "One matching operation starts and result or recoverable failure replaces pending state",
@@ -50,6 +56,7 @@
   {
     "id": "button.share",
     "kind": "check",
+    "verify": "dom",
     "given": "Shareable item selected",
     "when": "Open share action then cancel or complete",
     "then": "Share target references selected item and cancellation does not report completion",
@@ -58,6 +65,7 @@
   {
     "id": "button.purchase",
     "kind": "check",
+    "verify": "dom",
     "given": "Sandbox confirmation flow",
     "when": "Begin transaction, inspect summary, cancel then confirm once with test provider",
     "then": "Only confirmation creates one test record with selected details",
@@ -66,6 +74,7 @@
   {
     "id": "button.follow",
     "kind": "check",
+    "verify": "browser",
     "given": "Account, team or item can be followed or marked favorite",
     "when": "Mark it, open the saved list then unmark it",
     "then": "Control state and list membership agree after refresh",
@@ -74,6 +83,7 @@
   {
     "id": "button.vote",
     "kind": "check",
+    "verify": "dom",
     "given": "Single vote allowed per fixture",
     "when": "Choose answer then cast vote",
     "then": "Chosen count and total update once without duplicate credit",
@@ -82,6 +92,7 @@
   {
     "id": "button.score",
     "kind": "check",
+    "verify": "dom",
     "given": "Post accepts up and down votes",
     "when": "Vote up, switch to down then undo",
     "then": "One direction is active at a time and the total changes by the documented amount",

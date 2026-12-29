@@ -3,8 +3,8 @@
     "id": "rich-text.selection",
     "kind": "check",
     "given": "Selection spans formatted nodes",
-    "when": "Apply toolbar formatting then undo",
-    "then": "Only selected text changes and selection remains recoverable",
+    "when": "Apply toolbar formatting",
+    "then": "Only selected text changes and the same range stays selected",
     "source": "niche.contenteditable-selection-contracts"
   },
   {
@@ -29,6 +29,14 @@
     "given": "Formatted content passes through text transforms",
     "when": "Paste fixture with unsupported formatting then save and reopen",
     "then": "Only permitted formatting and destinations remain after all transformations",
+    "source": "niche.contenteditable-selection-contracts"
+  },
+  {
+    "id": "rich-text.undo",
+    "kind": "check",
+    "given": "Editor manages its own document history",
+    "when": "Undo the same edit by toolbar, shortcut and browser Edit menu in separate runs",
+    "then": "Each path reverts the latest edit as one step",
     "source": "niche.contenteditable-selection-contracts"
   }
 ]

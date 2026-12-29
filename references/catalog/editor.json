@@ -14,5 +14,29 @@
     "when": "Invoke preview execution then edit and run again",
     "then": "Console shows latest expected output and stops pending indicator",
     "source": "webuiproof"
+  },
+  {
+    "id": "editor.open",
+    "kind": "check",
+    "given": "Saved files with different content",
+    "when": "Open one file then another",
+    "then": "Editor shows the saved text of the active file exactly",
+    "source": "webuiproof"
+  },
+  {
+    "id": "editor.files",
+    "kind": "check",
+    "given": "Project with a known set of files",
+    "when": "Open the workspace",
+    "then": "Every file is listed with its full name and each open file has one matching tab",
+    "source": "webuiproof"
+  },
+  {
+    "id": "editor.highlight",
+    "kind": "check",
+    "given": "Source in a supported language",
+    "when": "Open it then type a keyword, string and comment",
+    "then": "Tokens are distinguished by syntax without altering the text",
+    "source": "webuiproof"
   }
 ]

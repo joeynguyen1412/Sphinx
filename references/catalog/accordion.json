@@ -48,14 +48,6 @@
     "source": "uswds.accordion"
   },
   {
-    "id": "accordion.first",
-    "kind": "check",
-    "given": "Header navigation enabled",
-    "when": "Press Home from last header",
-    "then": "First header receives focus",
-    "source": "zag.accordion"
-  },
-  {
     "id": "accordion.panel",
     "kind": "check",
     "given": "Accessible accordion",
@@ -72,19 +64,27 @@
     "source": "uswds.accordion"
   },
   {
-    "id": "accordion.last",
-    "kind": "check",
-    "given": "Header navigation enabled",
-    "when": "Press End",
-    "then": "Focus last header",
-    "source": "zag.accordion"
-  },
-  {
     "id": "accordion.required",
     "kind": "check",
     "given": "At least one panel must stay open",
     "when": "Try collapsing the only required open panel",
     "then": "It stays expanded",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.extremes",
+    "kind": "check",
+    "given": "Header navigation enabled with focus on a middle header",
+    "when": "Press Home then End",
+    "then": "First then last header receives focus without toggling",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.open",
+    "kind": "check",
+    "given": "Collapsed header",
+    "when": "Click it",
+    "then": "Its own panel content becomes visible",
     "source": "zag.accordion"
   }
 ]

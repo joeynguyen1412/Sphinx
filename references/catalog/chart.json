@@ -62,5 +62,13 @@
     "when": "Select another record in one view",
     "then": "Linked panels and graph switch to same scope",
     "source": "webuiproof"
+  },
+  {
+    "id": "chart.compare",
+    "kind": "check",
+    "given": "Several series that share a unit",
+    "when": "Choose two then add a third",
+    "then": "Only chosen series appear, on one labeled scale",
+    "source": "webuiproof"
   }
 ]

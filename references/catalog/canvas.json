@@ -54,5 +54,45 @@
     "when": "Reposition node then apply layout",
     "then": "Connections remain attached to correct endpoints",
     "source": "webuiproof"
+  },
+  {
+    "id": "canvas.start",
+    "kind": "check",
+    "given": "Game, simulation or exercise not yet started",
+    "when": "Launch it",
+    "then": "Documented initial state appears and the first input is accepted",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.view",
+    "kind": "check",
+    "given": "Pannable or zoomable view with a readout",
+    "when": "Pan, zoom and move the pointer then reset the view",
+    "then": "Readout matches each position and reset restores the default view without changing content",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.hint",
+    "kind": "check",
+    "given": "Selected piece has known permitted moves",
+    "when": "Request available moves",
+    "then": "Exactly the permitted destinations are highlighted",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.history",
+    "kind": "check",
+    "given": "Activity keeps a list of moves",
+    "when": "Make several moves then undo one",
+    "then": "Every move is listed once in order and the undone move is no longer current",
+    "source": "webuiproof"
+  },
+  {
+    "id": "canvas.simulate",
+    "kind": "check",
+    "given": "Simulation estimating a known value with a fixed seed",
+    "when": "Run a short sample then a much longer one",
+    "then": "Counters rise consistently and the longer estimate falls within its expected tolerance",
+    "source": "webuiproof"
   }
 ]

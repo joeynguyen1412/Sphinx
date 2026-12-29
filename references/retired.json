@@ -1,0 +1,52 @@
+{
+  "accordion.first": [
+    "accordion.extremes"
+  ],
+  "accordion.last": [
+    "accordion.extremes"
+  ],
+  "combobox.skip": [
+    "combobox.opening"
+  ],
+  "data-table.cell": [
+    "data-table.columns"
+  ],
+  "date-picker.month-preview": [
+    "date-picker.preview"
+  ],
+  "date-picker.week": [
+    "date-picker.days"
+  ],
+  "date-picker.year-preview": [
+    "date-picker.preview"
+  ],
+  "form.check-filter": [
+    "data-table.filter"
+  ],
+  "form.contact": [
+    "text-input.entry",
+    "form.invalid"
+  ],
+  "form.region": [
+    "landmark.boundaries"
+  ],
+  "form.status": [
+    "form.success",
+    "form.failure"
+  ],
+  "image.caption": [
+    "image.content"
+  ],
+  "navigation.category": [
+    "navigation.destination"
+  ],
+  "navigation.external": [
+    "link.context"
+  ],
+  "number-input.locale": [
+    "number-input.grouping"
+  ],
+  "tabs.home": [
+    "tabs.ends"
+  ]
+}

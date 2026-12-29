@@ -90,9 +90,9 @@
   {
     "id": "menu.announce",
     "kind": "check",
-    "given": "Action or navigation menu",
-    "when": "Open, move across enabled and disabled options then close with screen reader",
-    "then": "Expanded state, active label and unavailable state conveyed",
+    "given": "Menu or submenu with a screen reader running",
+    "when": "Open at the first or last item, activate an item then reopen and close",
+    "then": "Each expansion change and the resulting focus location are conveyed",
     "source": "aria-at.menu-button-actions"
   },
   {
@@ -106,9 +106,9 @@
   {
     "id": "menu.navigate",
     "kind": "check",
-    "given": "Commands include hidden entries",
-    "when": "Search or arrow past hidden items then confirm",
-    "then": "Only visible eligible action runs",
+    "given": "Menu contains entries hidden by page styling",
+    "when": "Arrow and type past a hidden entry",
+    "then": "Highlight skips it and lands on a visible command",
     "source": "zag.menu"
   },
   {
@@ -149,6 +149,70 @@
     "given": "Submenu next to sibling commands",
     "when": "Hover toward child across siblings then return and leave",
     "then": "Pointer corridor keeps intended submenu open until definite departure",
+    "source": "zag.menu-nested"
+  },
+  {
+    "id": "menu.read-button",
+    "kind": "check",
+    "given": "Closed menu button",
+    "when": "Reach it from both directions then request details with a screen reader",
+    "then": "Name, button role and collapsed popup are conveyed",
+    "source": "aria-at.menu-button-actions"
+  },
+  {
+    "id": "menu.read-item",
+    "kind": "check",
+    "given": "Open menu with enabled and disabled items",
+    "when": "Move to the first, last, adjacent and typed-prefix item then request details with a screen reader",
+    "then": "Name, item role and any unavailable or expandable state are conveyed for the reached item",
+    "source": "aria-at.menu-button-actions"
+  },
+  {
+    "id": "menu.menubar",
+    "kind": "check",
+    "given": "Persistent menu bar",
+    "when": "Enter it from both directions and start interacting with a screen reader",
+    "then": "Menu bar name and its active item are conveyed before any submenu opens",
+    "source": "aria-at.menubar-editor"
+  },
+  {
+    "id": "menu.launch",
+    "kind": "check",
+    "given": "Closed menu with its button focused",
+    "when": "Press Enter, then Space in a separate run",
+    "then": "Menu opens and keyboard focus enters it",
+    "source": "zag.menu-multiple-trigger"
+  },
+  {
+    "id": "menu.select",
+    "kind": "check",
+    "given": "Open menu with an enabled command",
+    "when": "Activate it by keyboard then by pointer in separate runs",
+    "then": "Command runs once and the menu closes",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.arrows",
+    "kind": "check",
+    "given": "Open menu with several enabled commands",
+    "when": "Press Down then Up",
+    "then": "Highlight moves one command and returns",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.search",
+    "kind": "check",
+    "given": "Open menu or submenu with similarly named commands",
+    "when": "Type a letter repeatedly then a longer prefix",
+    "then": "Highlight cycles matches and the longer prefix narrows to one",
+    "source": "zag.menu"
+  },
+  {
+    "id": "menu.dismiss-stack",
+    "kind": "check",
+    "given": "Submenu open inside its parent menu",
+    "when": "Click outside both or move focus away",
+    "then": "Every open level closes",
     "source": "zag.menu-nested"
   }
 ]

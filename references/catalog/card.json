@@ -18,9 +18,9 @@
   {
     "id": "card.hover",
     "kind": "check",
-    "given": "Card exposes additional details on hover",
+    "given": "Card reveals details or actions inside itself on hover",
     "when": "Hover then focus two different items and leave",
-    "then": "Only intended contextual content appears then clears",
+    "then": "Only the intended card reveals its content and it clears on exit",
     "source": "webuiproof"
   },
   {
@@ -29,6 +29,46 @@
     "given": "Collapsible detail area",
     "when": "Expand then collapse",
     "then": "Associated details toggle without disturbing other records",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.status",
+    "kind": "check",
+    "given": "Records with different statuses or severity levels",
+    "when": "Compare each badge with its record then change one status",
+    "then": "Text and visual cue match the record and update together",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.placeholder",
+    "kind": "check",
+    "given": "Panel has no data yet",
+    "when": "View and hover it, then supply data",
+    "then": "It is recognizable as empty without invented values and real content replaces it",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.label",
+    "kind": "check",
+    "given": "Record and a set of available labels",
+    "when": "Apply one label to one record",
+    "then": "Label appears on that record only and remains after refresh",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.updated",
+    "kind": "check",
+    "given": "Record shows when it last changed",
+    "when": "Change it then view it in another time zone",
+    "then": "Timestamp reflects the latest change in the viewer locale",
+    "source": "webuiproof"
+  },
+  {
+    "id": "card.price",
+    "kind": "check",
+    "given": "Plans or products with known prices, discounts and options",
+    "when": "Compare each card then change its option or billing period",
+    "then": "Amount, currency, discount and billing unit match the selected option",
     "source": "webuiproof"
   }
 ]

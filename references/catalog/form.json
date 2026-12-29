@@ -1,13 +1,5 @@
 [
   {
-    "id": "form.region",
-    "kind": "check",
-    "given": "Named form with fields",
-    "when": "Move into form from both directions",
-    "then": "Region name and field labels available",
-    "source": "aria-at.form"
-  },
-  {
     "id": "form.validity",
     "kind": "check",
     "given": "Two fields must match",
@@ -104,14 +96,6 @@
     "source": "webuiproof"
   },
   {
-    "id": "form.status",
-    "kind": "check",
-    "given": "Asynchronous operation has known result",
-    "when": "Simulate completion and rejection separately",
-    "then": "Visible feedback identifies actual result without stale state",
-    "source": "webuiproof"
-  },
-  {
     "id": "form.login",
     "kind": "check",
     "given": "Test identity and signed-out state",
@@ -138,9 +122,9 @@
   {
     "id": "form.invalid",
     "kind": "check",
-    "given": "Field has explicit format requirement",
-    "when": "Enter malformed input then correct it",
-    "then": "Invalid submission blocked with field feedback and valid retry accepted",
+    "given": "Email, phone, date or password field with an explicit format rule",
+    "when": "Enter a malformed value then correct it",
+    "then": "Invalid submission is blocked with feedback on that field, other fields keep their values and the corrected value is accepted",
     "source": "webuiproof"
   },
   {
@@ -184,22 +168,6 @@
     "source": "webuiproof"
   },
   {
-    "id": "form.check-filter",
-    "kind": "check",
-    "given": "Independent filter controls in a filter panel",
-    "when": "Toggle each then combine and clear",
-    "then": "Checked or pressed states and matching result set agree after each application",
-    "source": "webuiproof"
-  },
-  {
-    "id": "form.contact",
-    "kind": "check",
-    "given": "Form supports email or phone",
-    "when": "Enter formatted sample then malformed value and correct it",
-    "then": "Valid contact retained, unsupported format identified without losing other fields",
-    "source": "webuiproof"
-  },
-  {
     "id": "form.dates",
     "kind": "check",
     "given": "Form accepts travel or appointment dates",
@@ -229,6 +197,62 @@
     "given": "Valid new test account",
     "when": "Submit registration then revisit entry point",
     "then": "Expected success or verification step appears once",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.replay",
+    "kind": "check",
+    "given": "Opening a page can perform a write, such as confirming an order",
+    "when": "Mount it twice, reload it and return with Back",
+    "then": "One record exists for the original action",
+    "source": "niche.async-effect-race-contracts"
+  },
+  {
+    "id": "form.server-race",
+    "kind": "check",
+    "given": "Server rejection displayed beside a field",
+    "when": "Let a delayed client check finish afterwards without editing",
+    "then": "Server message remains until that field changes",
+    "source": "niche.js-form-validation-contracts"
+  },
+  {
+    "id": "form.login-denied",
+    "kind": "check",
+    "given": "Signed-out page with a test account",
+    "when": "Submit a wrong password then the correct one",
+    "then": "Error does not reveal which field was wrong, access stays denied and the later attempt succeeds",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.fields",
+    "kind": "check",
+    "given": "Form with a documented set of inputs",
+    "when": "Open it without typing",
+    "then": "Every expected field, label and action appears once in the intended order",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.manual",
+    "kind": "check",
+    "given": "Form submits only on an explicit action",
+    "when": "Complete every field and wait",
+    "then": "Nothing is sent until the submit action is used",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.discard",
+    "kind": "check",
+    "given": "Unsaved draft with a confirmation step",
+    "when": "Choose discard, decline once then accept",
+    "then": "Draft survives the declined confirmation and is removed only after acceptance",
+    "source": "webuiproof"
+  },
+  {
+    "id": "form.summary",
+    "kind": "check",
+    "given": "Order, booking or review step repeats earlier choices",
+    "when": "Change each choice before confirming",
+    "then": "Summary shows the latest value of every choice and nothing stale",
     "source": "webuiproof"
   }
 ]

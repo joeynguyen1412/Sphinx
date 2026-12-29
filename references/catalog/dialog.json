@@ -67,8 +67,8 @@
     "id": "dialog.owner",
     "kind": "check",
     "given": "Shared dialog launched from multiple controls",
-    "when": "Open by click, Enter and Space from different controls then dismiss",
-    "then": "Only active launcher signals expansion and receives restored focus",
+    "when": "Open from one control then from another and dismiss each time",
+    "then": "Only the active launcher signals expansion and receives restored focus",
     "source": "zag.dialog-multiple-trigger"
   },
   {
@@ -174,5 +174,29 @@
     "when": "Repeat identical visibility requests",
     "then": "Emit once per effective transition",
     "source": "zag.dialog-set-open"
+  },
+  {
+    "id": "dialog.launch",
+    "kind": "check",
+    "given": "Launcher focused and dialog closed",
+    "when": "Press Enter, then Space in a separate run",
+    "then": "Dialog opens once per press",
+    "source": "zag.dialog-multiple-trigger"
+  },
+  {
+    "id": "dialog.closing",
+    "kind": "check",
+    "given": "Layer is playing its exit animation",
+    "when": "Press Tab repeatedly and activate page content before it finishes",
+    "then": "Closing controls are unreachable and page interaction is already restored",
+    "source": "niche.css-transition-animation-contracts"
+  },
+  {
+    "id": "dialog.load-failure",
+    "kind": "check",
+    "given": "Dialog content is fetched when opened",
+    "when": "Fail the load, retry then open a different dialog",
+    "then": "Failure releases open state and locks so both attempts can proceed",
+    "source": "overlay"
   }
 ]

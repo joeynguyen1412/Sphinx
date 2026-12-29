@@ -28,20 +28,6 @@
     }
   },
   {
-    "id": "combobox.skip",
-    "kind": "check",
-    "given": "First suggestion disabled with automatic highlight",
-    "when": "Open with ArrowDown or filter to this set",
-    "then": "First enabled result is active",
-    "source": "zag.combobox",
-    "variants": {
-      "suite": "combobox",
-      "rows": [
-        15
-      ]
-    }
-  },
-  {
     "id": "combobox.escape",
     "kind": "check",
     "given": "Popup is open inside a dialog",
@@ -215,9 +201,9 @@
   {
     "id": "combobox.opening",
     "kind": "check",
-    "given": "Automatically highlighted list with some disabled entries",
-    "when": "Open by Down, Up, or pressing a populated field",
-    "then": "Use eligible current selection or configured first or last enabled fallback",
+    "given": "Automatically highlighted list whose first, last or saved options may be disabled",
+    "when": "Open by Down, Up or pressing a populated field",
+    "then": "Use the first eligible saved selection, otherwise the first or last enabled option for that key",
     "source": "werewolf.combobox",
     "variants": {
       "suite": "combobox",
@@ -225,7 +211,8 @@
         8,
         9,
         10,
-        11
+        11,
+        15
       ]
     }
   },
@@ -669,34 +656,29 @@
   {
     "id": "combobox.submission",
     "kind": "check",
-    "given": "Named field in native form",
-    "when": "Submit after selection, reset edited and pristine states then disable and submit",
-    "then": "Visible choice agrees with submitted ID and disabled field is omitted",
+    "given": "Named field with a saved choice in a native form",
+    "when": "Type without confirming then choose another option",
+    "then": "Submitted ID changes only when the new choice commits",
     "source": "werewolf.combobox",
     "variants": {
       "suite": "combobox",
       "rows": [
-        71,
-        72,
-        73,
-        88
+        71
       ]
     }
   },
   {
     "id": "combobox.handlers",
     "kind": "check",
-    "given": "Consumer intercepts events",
-    "when": "Prevent Enter or Down then send ordinary keys, input and click",
-    "then": "Vetoed actions stay cancelled and consumer handlers fire once per event",
+    "given": "Consumer prevents selected keys",
+    "when": "Press Enter in an open list and Down on a closed one",
+    "then": "Prevented key neither commits a choice nor opens the popup",
     "source": "werewolf.combobox",
     "variants": {
       "suite": "combobox",
       "rows": [
         74,
-        75,
-        76,
-        104
+        75
       ]
     }
   },
@@ -778,9 +760,9 @@
   {
     "id": "combobox.read",
     "kind": "check",
-    "given": "Screen reader running with empty or populated input",
-    "when": "Enter from both directions and open or close popup",
-    "then": "Current text, editability and expansion state conveyed",
+    "given": "Collapsed editable field that is empty or populated",
+    "when": "Enter from both directions then request details with a screen reader",
+    "then": "Name, role, current text, editability and collapsed state are conveyed",
     "source": "aria-at.combobox-autocomplete-both-updated"
   },
   {
@@ -934,5 +916,73 @@
     "when": "Arrow through grouped results before and after filtering",
     "then": "Follow visible order skipping headings",
     "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.announce-popup",
+    "kind": "check",
+    "given": "Combobox with a screen reader running",
+    "when": "Open the popup by command or typing, query it then close it",
+    "then": "Expanded or collapsed state is conveyed at each change and the entered text is retained",
+    "source": "aria-at.combobox-autocomplete-both-updated"
+  },
+  {
+    "id": "combobox.clear",
+    "kind": "check",
+    "given": "Single selection with a clear control",
+    "when": "Activate clear",
+    "then": "Value and text empty together and the clear control is no longer offered",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.keep-disabled",
+    "kind": "check",
+    "given": "Saved option is highlighted then becomes disabled",
+    "when": "Press Enter",
+    "then": "Option stays selected, the popup stays open and the surrounding form is not submitted",
+    "source": "zag.combobox"
+  },
+  {
+    "id": "combobox.form-reset",
+    "kind": "check",
+    "given": "Named field in a form, untouched or changed since load",
+    "when": "Reset the form",
+    "then": "Visible text and submitted ID still describe the same choice",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        72,
+        73
+      ]
+    }
+  },
+  {
+    "id": "combobox.disabled-submit",
+    "kind": "check",
+    "given": "Named field with a saved choice",
+    "when": "Submit while it is disabled then enable it and submit again",
+    "then": "Choice is omitted while disabled and included afterwards",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        88
+      ]
+    }
+  },
+  {
+    "id": "combobox.handlers-pass",
+    "kind": "check",
+    "given": "Consumer listens for keys, input and clicks without preventing them",
+    "when": "Type, press Tab and click the field",
+    "then": "Consumer handlers fire once per event and built-in behavior still runs",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        76,
+        104
+      ]
+    }
   }
 ]

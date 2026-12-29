@@ -62,5 +62,13 @@
     "when": "Provide test utterance and finish",
     "then": "Recognized message appears once in active conversation",
     "source": "webuiproof"
+  },
+  {
+    "id": "media-picker.start",
+    "kind": "check",
+    "given": "Camera permission granted",
+    "when": "Start the preview, pause then resume it",
+    "then": "Live picture appears and the control reflects running or paused state",
+    "source": "webuiproof"
   }
 ]

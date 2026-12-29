@@ -10,17 +10,17 @@
   {
     "id": "tree-view.entry",
     "kind": "check",
-    "given": "Tree with selectable nodes",
-    "when": "Click and modifier-click then reenter by Tab",
-    "then": "Selection toggles per mode and first selected or first available node receives focus",
+    "given": "Tree with and without a selection",
+    "when": "Tab into it",
+    "then": "First selected node receives focus, otherwise the first available node",
     "source": "zag.tree-view"
   },
   {
     "id": "tree-view.expand",
     "kind": "check",
     "given": "Nested branches with siblings",
-    "when": "Use horizontal arrows, sibling expansion and expand or collapse all",
-    "then": "Only intended branches change and focus stays visible",
+    "when": "Use horizontal arrows then the expand-siblings key",
+    "then": "Only the focused branch or its siblings change and focus stays visible",
     "source": "zag.tree-view"
   },
   {
@@ -61,6 +61,30 @@
     "given": "Editable node",
     "when": "Start keyboard rename and commit text",
     "then": "Editor starts with current label and only intended node changes",
+    "source": "zag.tree-view"
+  },
+  {
+    "id": "tree-view.select",
+    "kind": "check",
+    "given": "Tree supporting multiple selection",
+    "when": "Click a node then modifier-click another twice",
+    "then": "Plain click selects one node and modifier-click adds then removes the other",
+    "source": "zag.tree-view"
+  },
+  {
+    "id": "tree-view.expand-all",
+    "kind": "check",
+    "given": "Several nested branches",
+    "when": "Expand all then collapse all",
+    "then": "Every branch opens then closes with selection unchanged",
+    "source": "zag.tree-view"
+  },
+  {
+    "id": "tree-view.replace-hidden",
+    "kind": "check",
+    "given": "Selected node hidden inside a collapsed branch",
+    "when": "Extend selection by Shift and an arrow onto that branch",
+    "then": "Branch becomes selected and the hidden node is no longer selected",
     "source": "zag.tree-view"
   }
 ]

@@ -26,9 +26,9 @@
   {
     "id": "rating-group.score",
     "kind": "check",
-    "given": "Rating supports zero",
-    "when": "Select a score, activate label then reset to zero",
-    "then": "Focus follows selected score and zero remains reachable without checked items",
+    "given": "Rating without a saved score",
+    "when": "Select one score",
+    "then": "Value updates and only that score is marked checked",
     "source": "zag.rating-group"
   },
   {
@@ -37,6 +37,30 @@
     "given": "Focusable rating with limits",
     "when": "Navigate with arrows and Home or End",
     "then": "Reach adjacent and extreme scores",
+    "source": "zag.rating-group"
+  },
+  {
+    "id": "rating-group.read",
+    "kind": "check",
+    "given": "Rating shown with no score and with a saved score",
+    "when": "Enter and leave from both directions then request details with a screen reader",
+    "then": "Group label, current score and scale are conveyed without changing the score",
+    "source": "aria-at.rating-radio-group"
+  },
+  {
+    "id": "rating-group.label",
+    "kind": "check",
+    "given": "Rating with a saved score and visible label",
+    "when": "Click the label",
+    "then": "Saved score item receives focus without changing",
+    "source": "zag.rating-group"
+  },
+  {
+    "id": "rating-group.zero",
+    "kind": "check",
+    "given": "Score reset to zero",
+    "when": "Tab into the rating",
+    "then": "It remains reachable and no score is marked checked",
     "source": "zag.rating-group"
   }
 ]

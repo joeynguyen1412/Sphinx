@@ -2,25 +2,25 @@
   {
     "id": "popover.exit",
     "kind": "check",
-    "given": "Modeless popup at first focusable",
-    "when": "Shift+Tab out",
-    "then": "Focus can leave without trapping",
+    "given": "Modeless popup with its own focusable content",
+    "when": "Tab past the last control and Shift+Tab before the first",
+    "then": "Focus moves on through the page without being trapped or looping",
     "source": "zag.popover"
   },
   {
     "id": "popover.owner",
     "kind": "check",
-    "given": "Two launchers",
-    "when": "Open from second then dismiss",
-    "then": "Focus returns to active launcher",
+    "given": "Two launchers share a popup",
+    "when": "Switch launchers while open then dismiss",
+    "then": "Position and expanded state follow the active launcher and focus returns to it",
     "source": "zag.popover-multiple-trigger"
   },
   {
     "id": "popover.nested",
     "kind": "check",
-    "given": "Sibling and nested popovers including supported document boundaries",
-    "when": "Switch siblings then interact inside nested child and click outside both",
-    "then": "Siblings replace each other while nested interaction retains parent until dismissal",
+    "given": "Popup opened from inside another, possibly across a frame",
+    "when": "Interact inside the child then press outside both",
+    "then": "Parent stays open during child use and both close on the outside press",
     "source": "zag.popover-siblings"
   },
   {
@@ -35,7 +35,7 @@
     "id": "popover.toggle",
     "kind": "check",
     "given": "Dismissible popup",
-    "when": "Use Enter, Escape, trigger and close button",
+    "when": "Open by click, Enter and Space, then close by trigger, Escape and close button in separate runs",
     "then": "One visibility transition per action",
     "source": "zag.popover"
   },
@@ -53,6 +53,22 @@
     "given": "Title and description supplied",
     "when": "Reopen titled content",
     "then": "Name and description resolve to current nodes",
+    "source": "zag.popover"
+  },
+  {
+    "id": "popover.siblings",
+    "kind": "check",
+    "given": "Two independent popups, one possibly inside a shadow root",
+    "when": "Open the second while the first is open",
+    "then": "Only the second stays open",
+    "source": "zag.popover-siblings"
+  },
+  {
+    "id": "popover.outside",
+    "kind": "check",
+    "given": "Open popup and a focusable control outside it",
+    "when": "Click that control",
+    "then": "Popup closes and the clicked control keeps focus",
     "source": "zag.popover"
   }
 ]

@@ -27,16 +27,16 @@
     "id": "drawer.edge",
     "kind": "check",
     "given": "Edge gesture enabled",
-    "when": "Press, swipe below threshold then fully swipe and dismiss by backdrop, Escape, button and reverse swipe separately",
-    "then": "Only deliberate swipe opens and each dismissal restores page interaction",
+    "when": "Press, swipe below the threshold then swipe fully",
+    "then": "Only the full swipe opens the sheet",
     "source": "zag.drawer-swipe-area"
   },
   {
     "id": "drawer.threshold",
     "kind": "check",
     "given": "Sheet has distance and velocity thresholds",
-    "when": "Try short slow pull, long pull and short fast flick on handle",
-    "then": "Dismiss only gestures satisfying configured threshold",
+    "when": "Try short slow pull, long pull and short fast flick on the handle by mouse and touch",
+    "then": "Only gestures satisfying a threshold dismiss and the rest settle at the open height",
     "source": "zag.drawer"
   },
   {
@@ -50,9 +50,9 @@
   {
     "id": "drawer.scroll",
     "kind": "check",
-    "given": "Scrollable content and fixed handle",
-    "when": "Drag grabber, scrolling child and protected regions on each axis with touch",
-    "then": "Only allowed gestures move sheet and content stays interactive",
+    "given": "Sheet with content taller than its viewport",
+    "when": "Scroll the content by touch and wheel",
+    "then": "Content scrolls without moving or dismissing the sheet",
     "source": "zag.drawer"
   },
   {
@@ -85,6 +85,22 @@
     "given": "Dynamic sheet content",
     "when": "Resize content during close and reopen before settling",
     "then": "Final sheet matches its own current content",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.edge-dismiss",
+    "kind": "check",
+    "given": "Sheet opened by an edge swipe",
+    "when": "Dismiss by backdrop, Escape, close control and reverse swipe in separate runs",
+    "then": "Each path closes the sheet and restores page interaction",
+    "source": "zag.drawer-swipe-area"
+  },
+  {
+    "id": "drawer.no-drag",
+    "kind": "check",
+    "given": "Sheet marks regions, an axis or its body as not draggable",
+    "when": "Drag from each marked area then along an allowed axis",
+    "then": "Sheet stays still for blocked drags and the allowed drag still works",
     "source": "zag.drawer"
   }
 ]

@@ -2,9 +2,9 @@
   {
     "id": "date-input.segment",
     "kind": "check",
-    "given": "Cleared or unfilled year, month, day, hour or minute with configured fallback",
-    "when": "Increment and decrement each missing part after earlier edits and changes to baseline",
-    "then": "Use current placeholder as base without restoring stale edits",
+    "given": "Empty segment, never filled or cleared after typing, with a configured fallback date",
+    "when": "Press Up or Down on it, including after the fallback date changes",
+    "then": "Segment starts from the current fallback without restoring the erased value",
     "source": "zag.date-input"
   },
   {
@@ -42,9 +42,9 @@
   {
     "id": "date-input.backspace",
     "kind": "check",
-    "given": "Partial and complete segment values",
-    "when": "Delete partial, complete and empty segments then retype",
-    "then": "Remove digits or clear according to edit state and move back only from empty",
+    "given": "Partly typed and complete segment values",
+    "when": "Press Backspace repeatedly then retype",
+    "then": "Digits are removed from the end until the segment is empty and new digits extend what remains",
     "source": "zag.date-input"
   },
   {
@@ -138,9 +138,9 @@
   {
     "id": "date-input.clock",
     "kind": "check",
-    "given": "Configurable hour cycle",
-    "when": "Enter morning and evening, toggle with arrows and switch hour cycles",
-    "then": "Preserve instant and show day period only in twelve-hour mode",
+    "given": "Configurable hour cycle and locale",
+    "when": "Switch from twelve to twenty-four hours and back",
+    "then": "Hour is preserved and the day period appears only in twelve-hour mode",
     "source": "zag.date-input"
   },
   {
@@ -165,6 +165,38 @@
     "given": "Completed segment before another field",
     "when": "Tab after typing",
     "then": "Focus stays outside",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.step",
+    "kind": "check",
+    "given": "Segment already has a value",
+    "when": "Press Up then Down",
+    "then": "Only that segment changes by one unit and returns",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.backspace-empty",
+    "kind": "check",
+    "given": "Empty segment in the middle and at the start",
+    "when": "Press Backspace",
+    "then": "Focus moves to the previous segment and stays put on the first",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.range-erase",
+    "kind": "check",
+    "given": "Range with a committed end date",
+    "when": "Backspace through every end segment",
+    "then": "End date clears without leaving partial segment values",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.day-period",
+    "kind": "check",
+    "given": "Twelve-hour time with a day period segment",
+    "when": "Type its letters then use arrows on it",
+    "then": "Period switches between morning and evening without changing the date or minutes",
     "source": "zag.date-input"
   }
 ]

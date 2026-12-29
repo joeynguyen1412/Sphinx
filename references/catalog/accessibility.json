@@ -2,9 +2,9 @@
   {
     "id": "accessibility.focus",
     "kind": "check",
-    "given": "Keyboard interaction available",
-    "when": "Tab forward and backward",
-    "then": "Visible focus follows reading order and stays unobscured",
+    "given": "Interactive controls beside sticky or overlapping content",
+    "when": "Focus each control by keyboard at normal and high zoom",
+    "then": "Indicator is visible with sufficient size and contrast and the focused control is not obscured",
     "source": "uswds.button"
   },
   {
@@ -76,7 +76,7 @@
     "kind": "check",
     "given": "Pointer actions available",
     "when": "Complete task using only keyboard",
-    "then": "Every operation has a reachable equivalent and exit path",
+    "then": "Every operation has a reachable keyboard equivalent",
     "source": "uswds.select"
   },
   {
@@ -126,5 +126,21 @@
     "when": "Ask a first-time reader to follow them",
     "then": "Required actions and success criteria can be located without internal terminology",
     "source": "uswds.icon-list"
+  },
+  {
+    "id": "accessibility.trap",
+    "kind": "check",
+    "given": "Component contains focusable content and is not a modal layer",
+    "when": "Enter it by keyboard then leave using Tab, Shift+Tab or a documented exit key",
+    "then": "Focus continues to content outside in either direction",
+    "source": "uswds.button"
+  },
+  {
+    "id": "accessibility.focus-order",
+    "kind": "check",
+    "given": "Several focusable controls in a visual sequence",
+    "when": "Tab forward through them then Shift+Tab back",
+    "then": "Focus follows reading order without skipping or repeating a control",
+    "source": "uswds.accordion"
   }
 ]

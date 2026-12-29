@@ -38,5 +38,21 @@
     "when": "Resize outer panes around inner splitter",
     "then": "Inner proportions remain coherent",
     "source": "zag.splitter"
+  },
+  {
+    "id": "splitter.rtl",
+    "kind": "check",
+    "given": "Side-by-side panes in an RTL page",
+    "when": "Drag the divider left then right",
+    "then": "Divider follows the pointer",
+    "source": "zag.splitter"
+  },
+  {
+    "id": "splitter.pointer-focus",
+    "kind": "check",
+    "given": "Divider dragged with the pointer",
+    "when": "Release then press an arrow key",
+    "then": "Divider keeps focus without a keyboard focus ring and the arrow still resizes",
+    "source": "zag.splitter"
   }
 ]

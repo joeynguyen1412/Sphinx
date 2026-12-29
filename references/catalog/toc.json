@@ -22,5 +22,13 @@
     "when": "Reach offscreen navigation item while reading",
     "then": "Only navigation container scrolls to reveal active item",
     "source": "zag.toc"
+  },
+  {
+    "id": "toc.interrupt",
+    "kind": "check",
+    "given": "Link jump to a section still in progress",
+    "when": "Scroll away or stop short of the section",
+    "then": "Marker follows the actual reading position instead of the clicked link",
+    "source": "zag.toc"
   }
 ]

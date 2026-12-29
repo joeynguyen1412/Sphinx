@@ -6,16 +6,16 @@
 
 ## Portable mappings
 
-[Mappings](references/mapping/) assign each record to one primary scenario. The 650 destinations include 246 of the original 383 entries. The remaining 137 stay available independently. Destination counts overlap between sources.
+[Mappings](references/mapping/) assign each record to one primary scenario. They reach 778 of the 924 catalog entries. The other 146 come from Werewolf or were written independently. Destination counts overlap between sources.
 
 | Source | Records | Distinct destinations |
 | --- | ---: | ---: |
-| [Zag](references/mapping/zag.json) | 1,249 | 387 |
-| [ARIA-AT](references/mapping/aria-at.json) | 577 | 36 |
-| [USWDS](references/mapping/uswds.json) | 503 | 66 |
-| [Frontend Niche Skills](references/mapping/niche.json) | 188 | 99 |
+| [Zag](references/mapping/zag.json) | 1,249 | 458 |
+| [ARIA-AT](references/mapping/aria-at.json) | 577 | 47 |
+| [USWDS](references/mapping/uswds.json) | 503 | 72 |
+| [Frontend Niche Skills](references/mapping/niche.json) | 188 | 109 |
 | [Playwright example](references/mapping/playwright.json) | 22 | 15 |
-| [WebUIProof](references/mapping/webuiproof.json) | 2,328 | 120 |
+| [WebUIProof](references/mapping/webuiproof.json) | 2,328 | 141 |
 
 Use `node scripts/resolve.mjs SOURCE FILE [LOCATION]` or `node scripts/resolve.mjs SCENARIO_ID`. Location is the first index column. WebUIProof uses category and ordinal together, for example `functionality_testing/1`. Keep leading zeros in task numbers. The scenario's source field gives one example reference. Mapping files retain all linked origins. Werewolf uses separate variant links.
 
@@ -23,12 +23,18 @@ Use `node scripts/resolve.mjs SOURCE FILE [LOCATION]` or `node scripts/resolve.m
 
 Compare preconditions, user intent and observable results. Substitute project fixtures for incidental names, IDs and sample values. Preserve differences in input methods, language, direction and assistive technology in test runs.
 
+- Composite controls such as tabs, menus and radio groups separate reading from moving and leaving. Compare `tabs.read`, `tabs.announce` and `tabs.panel`. Single two-state controls keep one check for reading and toggling.
+- A closed control and its open popup are separate checks. `select.closed-arrows` changes the value directly while `select.arrows` moves the highlight.
+- An option disabled before selection differs from a saved option disabled later. Compare `select.locked` with `select.keep-disabled`.
+- Keyboard reach, focus order, visible focus and freedom from traps follow the separate WCAG criteria recorded by USWDS.
 - Three switch implementations share `switch.announce`. Test each supported implementation in both states.
 - Slider collisions can stop, push or exchange thumbs. Select the policy supported by the project.
 - Playwright section 3.2 reuses `editable-list.cancel`. Saving the edited title would fail that case.
 - WebUIProof task 000045 has an incomplete second design criterion. `layout.appearance-policy` asks for the missing reference before grading.
 
-Mappings combine grouped review, ordinal assignments and topic rules. Each captures the main portable behavior. Multi-step tasks, diagnostic prompts and mode-specific assertions may contain additional obligations. Consult the pinned record for exact reproduction. Tests verify coverage and selected merge boundaries. They cannot prove every grouping correct or rule out all semantic overlap.
+Similar behavior in different component topics stays separate so a plan for one component is complete. Entries within a topic, or describing the same page region, are merged.
+
+Mappings combine grouped review, ordinal assignments and topic rules. All 4,867 titles were read against their destinations. Full bodies or expected results were read where a title was unclear or a group looked mixed. Each captures the main portable behavior. Multi-step tasks, diagnostic prompts and mode-specific assertions may contain additional obligations. Consult the pinned record for exact reproduction. Tests verify coverage and selected merge boundaries. They cannot prove every grouping correct or rule out all semantic overlap.
 
 When refreshing sources, review changes to file names, positions and content. Reuse an ID only when its expected outcome still applies. Add checks for distinct results and record unresolved choices as decisions. The index builder leaves the curated mappings unchanged.
 
@@ -53,11 +59,11 @@ To rebuild the discovery index, run `uv run scripts/index.py /path/to/empty-cach
 
 ## Werewolf mapping
 
-Each portable entry with `variants` points to `references/werewolf/<suite>-scenarios.json` and one-based positions in its scenarios array. The five files are frozen so row numbers stay meaningful. Each original row has one primary destination. A group merges common outcomes while retaining input paths. The 131 destinations include 111 checks and 20 decisions. Some destinations already existed in the first catalog.
+Each portable entry with `variants` points to `references/werewolf/<suite>-scenarios.json` and one-based positions in its scenarios array. The five files are frozen so row numbers stay meaningful. Each original row has one primary destination. A group merges common outcomes while retaining input paths. The 133 destinations include 113 checks and 20 decisions. Some destinations already existed in the first catalog.
 
 | Suite | Source rows | Portable destinations |
 | --- | ---: | ---: |
-| combobox | 104 | 48 |
+| combobox | 104 | 50 |
 | number-input | 20 | 8 |
 | number-input-editing | 42 | 20 |
 | number-input-scrubbing | 69 | 23 |

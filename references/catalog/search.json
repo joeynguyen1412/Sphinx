@@ -30,5 +30,21 @@
     "when": "Enter and remove one character at a time",
     "then": "Current suggestions follow latest prefix without requiring submit",
     "source": "webuiproof"
+  },
+  {
+    "id": "search.locate",
+    "kind": "check",
+    "given": "Canvas or document contains a known item",
+    "when": "Search for its name",
+    "then": "Item is highlighted and brought into view without removing other content",
+    "source": "webuiproof"
+  },
+  {
+    "id": "search.criteria",
+    "kind": "check",
+    "given": "Search needs several inputs such as origin, destination and date",
+    "when": "Submit with one missing, then complete",
+    "then": "Missing input is identified and results satisfy every criterion",
+    "source": "webuiproof"
   }
 ]

@@ -2,9 +2,9 @@
   {
     "id": "tour.advance",
     "kind": "check",
-    "given": "Tour with localized controls and optional keyboard navigation",
-    "when": "Start, move in both directions and skip by visible labels and keys",
-    "then": "Content and target follow authorized navigation and skip ends tour",
+    "given": "Tour with next, previous, skip and close controls",
+    "when": "Start then activate each control by pointer and keyboard",
+    "then": "Content and target follow each step and skip or close ends the tour",
     "source": "zag.tour"
   },
   {
@@ -21,6 +21,22 @@
     "given": "Step targets may mount late",
     "when": "Replace target, delay mount then exceed wait limit",
     "then": "Reanchor to current node or exit cleanly after timeout",
+    "source": "zag.tour"
+  },
+  {
+    "id": "tour.names",
+    "kind": "check",
+    "given": "Tour controls with translated visible labels",
+    "when": "Inspect the accessible name of each control",
+    "then": "Next, previous, skip and close are named by their visible or translated label",
+    "source": "zag.tour"
+  },
+  {
+    "id": "tour.keys",
+    "kind": "check",
+    "given": "Keyboard step navigation enabled, then disabled",
+    "when": "Press the step keys in each mode",
+    "then": "Steps change only while keyboard navigation is enabled",
     "source": "zag.tour"
   }
 ]

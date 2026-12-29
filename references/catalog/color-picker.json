@@ -94,5 +94,13 @@
     "when": "Move focus elsewhere in change handler",
     "then": "Picker does not reclaim focus",
     "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.keep-hue",
+    "kind": "check",
+    "given": "Hue edited on a gray color whose hex text did not change",
+    "when": "Focus the hex field, leave without typing then reopen",
+    "then": "Edited hue is kept",
+    "source": "zag.color-picker"
   }
 ]

@@ -6,5 +6,13 @@
     "when": "Observe transition to new amount and repeat with reduced motion",
     "then": "Indicator reaches correct value in either mode",
     "source": "webuiproof"
+  },
+  {
+    "id": "progress.value",
+    "kind": "check",
+    "given": "Task made of several known parts",
+    "when": "Complete parts one at a time",
+    "then": "Indicator and its text show the same share and reach full only when every part is done",
+    "source": "webuiproof"
   }
 ]

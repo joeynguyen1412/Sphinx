@@ -36,7 +36,7 @@
     "kind": "check",
     "given": "Two synthetic profiles on one device",
     "when": "Switch profiles then sign out and revisit cached views",
-    "then": "Private state isolated while device-wide consent stays intact",
+    "then": "No token, profile field or cached response from the other profile is available",
     "source": "niche.browser-storage-durability-contracts"
   },
   {
@@ -46,5 +46,21 @@
     "when": "Delay first update until second completes",
     "then": "Conflict resolved by agreed policy without silent overwrite",
     "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "storage.assets",
+    "kind": "check",
+    "given": "Offline-ready app with custom fonts and icons",
+    "when": "Load once online then reload offline",
+    "then": "Required fonts, icons and images render without fallback gaps",
+    "source": "niche.pwa-offline-cache-contracts"
+  },
+  {
+    "id": "storage.consent",
+    "kind": "check",
+    "given": "Privacy choices saved on the device",
+    "when": "Sign out then return as a guest",
+    "then": "Session data is gone while consent and opt-out choices remain without a new prompt",
+    "source": "niche.frontend-security-baseline"
   }
 ]

@@ -90,25 +90,17 @@
   {
     "id": "navigation.return",
     "kind": "check",
-    "given": "Sign-in started within app",
-    "when": "Complete or cancel sign-in using permitted and invalid destination fixtures",
-    "then": "Finish on allowed route or documented safe fallback without losing navigation state",
+    "given": "Protected or emailed deep link opened while signed out",
+    "when": "Complete, then cancel, sign-in with permitted and invalid destinations",
+    "then": "Permitted destination opens with its parameters and an invalid one uses the documented safe fallback",
     "source": "niche.frontend-auth-flow-contracts"
   },
   {
     "id": "navigation.anchor",
     "kind": "check",
-    "given": "Page contains distant sections",
-    "when": "Activate in-page destination and scroll",
-    "then": "Requested heading becomes visible without being obscured",
-    "source": "webuiproof"
-  },
-  {
-    "id": "navigation.external",
-    "kind": "check",
-    "given": "External destination configured",
-    "when": "Activate outbound link",
-    "then": "Correct external resource opens in intended browsing context",
+    "given": "Page links to its own sections",
+    "when": "Activate a section link by pointer and keyboard",
+    "then": "Requested heading becomes visible below any fixed header and focus continues from there",
     "source": "webuiproof"
   },
   {
@@ -120,11 +112,27 @@
     "source": "webuiproof"
   },
   {
-    "id": "navigation.category",
+    "id": "navigation.contain",
     "kind": "check",
-    "given": "Category has a dedicated listing route",
-    "when": "Choose category then use Back",
-    "then": "Matching collection opens and previous category context returns",
+    "given": "Site menu open as an overlay on a small screen",
+    "when": "Tab past its last item and Shift+Tab before its first",
+    "then": "Focus stays inside until the menu closes",
+    "source": "uswds.header"
+  },
+  {
+    "id": "navigation.unknown-variant",
+    "kind": "check",
+    "given": "Link parameter selects which version of a page is shown",
+    "when": "Open it with a value this release does not recognize",
+    "then": "Neutral content appears rather than a variant meant for another audience",
+    "source": "niche.webview-bridge-pages"
+  },
+  {
+    "id": "navigation.items",
+    "kind": "check",
+    "given": "Navigation area with an agreed list of destinations",
+    "when": "Inspect it at narrow and wide sizes",
+    "then": "Every expected destination appears once with the right label and order",
     "source": "webuiproof"
   }
 ]

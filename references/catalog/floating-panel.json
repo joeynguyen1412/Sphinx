@@ -18,9 +18,9 @@
   {
     "id": "floating-panel.restore",
     "kind": "check",
-    "given": "Resizable window with saved geometry",
-    "when": "Minimize, maximize, restore by title or button then dismiss with Escape",
-    "then": "Original geometry returns before close",
+    "given": "Resizable window with known geometry",
+    "when": "Minimize or maximize then restore by control and by title double-click",
+    "then": "Original size and position return",
     "source": "zag.floating-panel"
   },
   {
@@ -69,6 +69,30 @@
     "given": "Overlapping panels with base stacking order",
     "when": "Focus lower panel then close front panel",
     "then": "Stack follows focus and promotes next above configured base layer",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.open-position",
+    "kind": "check",
+    "given": "Panel confined to a container",
+    "when": "Open under each supported positioning strategy",
+    "then": "Panel appears centered inside the container",
+    "source": "zag.floating-panel-boundary"
+  },
+  {
+    "id": "floating-panel.scroll",
+    "kind": "check",
+    "given": "Open panel inside a scrollable container",
+    "when": "Scroll the container to its end and back",
+    "then": "Panel keeps its offset and stays inside the visible container",
+    "source": "zag.floating-panel-boundary"
+  },
+  {
+    "id": "floating-panel.close",
+    "kind": "check",
+    "given": "Panel open",
+    "when": "Close by control then by Escape in separate runs",
+    "then": "Panel disappears once per run",
     "source": "zag.floating-panel"
   }
 ]

@@ -16,5 +16,41 @@
     "when": "Wheel over horizontal scrollbar in RTL",
     "then": "Scroll from logical start toward remaining content",
     "source": "zag.scroll-area"
+  },
+  {
+    "id": "scroll-area.keyboard",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Overflowing scroll viewport that is keyboard focusable",
+    "when": "Tab to the viewport, press Arrow, PageUp, PageDown, Home and End keys, then Tab out",
+    "then": "Viewport scrolls in response to navigation keys and Tab exits cleanly without trapping focus",
+    "source": "original"
+  },
+  {
+    "id": "scroll-area.thumb-drag",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Custom scrollbar thumb with overflow content",
+    "when": "Drag the thumb while moving the pointer outside track bounds, then end via pointerup or pointercancel and move again",
+    "then": "Scroll position tracks the captured drag smoothly and stops immediately upon release or cancel",
+    "source": "original"
+  },
+  {
+    "id": "scroll-area.resize",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Scroll area scrolled partway through overflowing content",
+    "when": "Dynamically append and then remove content across the overflow threshold",
+    "then": "Scrollbar thumb updates its visibility and proportion while preserving valid scroll position",
+    "source": "original"
+  },
+  {
+    "id": "scroll-area.chaining",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Scrollable container nested inside an outer scrollable ancestor",
+    "when": "Scroll with wheel or touch past the inner container's top or bottom boundary",
+    "then": "Decide whether to contain overscroll inside the inner area or allow scroll chaining to the parent",
+    "source": "original"
   }
 ]

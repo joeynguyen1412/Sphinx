@@ -45,8 +45,9 @@ test('kind, verify and summary flags filter and summarize accurately', () => {
   assert.equal(decisions.length, 7)
   assert.ok(decisions.every(r => r.kind === 'decision' && r.verify === 'policy'))
 
+  const expectedDecisions = names.flatMap(n => read('catalog/'+n+'.json')).filter(r => r.kind === 'decision').length
   const allDecisions = JSON.parse(run('--kind=decision','--json').stdout)
-  assert.equal(allDecisions.length, 26)
+  assert.equal(allDecisions.length, expectedDecisions)
   assert.ok(allDecisions.every(r => r.kind === 'decision' && r.verify === 'policy'))
 
   const imeAndSr = JSON.parse(run('combobox','--verify','ime,screen-reader','--json').stdout)

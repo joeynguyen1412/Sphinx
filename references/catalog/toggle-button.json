@@ -7,5 +7,32 @@
     "when": "Activate twice with screen reader",
     "then": "Name stays stable and pressed state follows",
     "source": "aria-at.toggle-button"
+  },
+  {
+    "id": "toggle-button.activate",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Enabled toggle button",
+    "when": "Activate by click, Space and Enter in separate runs",
+    "then": "Each path toggles aria-pressed and visual pressed state exactly once per activation",
+    "source": "original"
+  },
+  {
+    "id": "toggle-button.disabled",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Disabled toggle button in unpressed or pressed state",
+    "when": "Attempt activation by click, Space and Enter",
+    "then": "aria-pressed stays unchanged and no change callback fires",
+    "source": "original"
+  },
+  {
+    "id": "toggle-button.rollback",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Controlled or async toggle button whose parent or request rejects the change",
+    "when": "Activate the toggle and await rejection",
+    "then": "aria-pressed and visual pressed state stay aligned with the accepted state without desync",
+    "source": "original"
   }
 ]

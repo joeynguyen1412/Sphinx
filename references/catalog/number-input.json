@@ -987,5 +987,23 @@
     "when": "Enter the value then request details with a screen reader",
     "then": "Invalid state is conveyed with the current text",
     "source": "aria-at.quantity-spin-button"
+  },
+  {
+    "id": "number-input.range-pair",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Coupled minimum and maximum numeric fields for a range filter",
+    "when": "Commit a minimum greater than the current maximum, or a maximum below the current minimum",
+    "then": "Decide whether to auto-swap the two bounds, clamp the edited bound to the other or show a validation error",
+    "source": "original"
+  },
+  {
+    "id": "number-input.unit-switch",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Formatted numeric field with a selectable unit or currency and a committed value",
+    "when": "Switch the unit or currency (for example from USD to VND or from m² to ft²)",
+    "then": "Decide whether the numeric value is preserved verbatim with updated formatting or converted to the new unit and precision",
+    "source": "original"
   }
 ]

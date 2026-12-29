@@ -100,7 +100,7 @@ Checks marked `ime`, `screen-reader` or `touch` (and any unavailable browser che
 
 ## What is inside
 
-**898 checks and 26 product decisions across 85 catalog topics.**
+**927 checks and 36 product decisions across 85 catalog topics.**
 
 - **Checks** have one expected result.
 - **Decisions** depend on your product, so the agent asks instead of guessing.
@@ -143,7 +143,7 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 | [autoresize](references/catalog/autoresize.json) | 5 | 0 |
 | [avatar](references/catalog/avatar.json) | 1 | 0 |
 | [breadcrumb](references/catalog/breadcrumb.json) | 1 | 0 |
-| [button](references/catalog/button.json) | 11 | 0 |
+| [button](references/catalog/button.json) | 15 | 2 |
 | [calculator](references/catalog/calculator.json) | 3 | 0 |
 | [canvas](references/catalog/canvas.json) | 12 | 0 |
 | [card](references/catalog/card.json) | 9 | 0 |
@@ -161,7 +161,7 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 | [data-table](references/catalog/data-table.json) | 21 | 0 |
 | [date-input](references/catalog/date-input.json) | 25 | 0 |
 | [date-picker](references/catalog/date-picker.json) | 28 | 0 |
-| [date-range-picker](references/catalog/date-range-picker.json) | 1 | 0 |
+| [date-range-picker](references/catalog/date-range-picker.json) | 9 | 3 |
 | [diagnostics](references/catalog/diagnostics.json) | 3 | 0 |
 | [dialog](references/catalog/dialog.json) | 25 | 0 |
 | [disclosure](references/catalog/disclosure.json) | 2 | 0 |
@@ -178,7 +178,7 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 | [icon](references/catalog/icon.json) | 2 | 0 |
 | [image](references/catalog/image.json) | 4 | 0 |
 | [image-cropper](references/catalog/image-cropper.json) | 16 | 0 |
-| [input-mask](references/catalog/input-mask.json) | 1 | 0 |
+| [input-mask](references/catalog/input-mask.json) | 7 | 0 |
 | [integration](references/catalog/integration.json) | 13 | 0 |
 | [landmark](references/catalog/landmark.json) | 2 | 0 |
 | [language-selector](references/catalog/language-selector.json) | 1 | 0 |
@@ -190,7 +190,7 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 | [meter](references/catalog/meter.json) | 1 | 0 |
 | [navigation](references/catalog/navigation.json) | 17 | 0 |
 | [navigation-menu](references/catalog/navigation-menu.json) | 10 | 0 |
-| [number-input](references/catalog/number-input.json) | 67 | 9 |
+| [number-input](references/catalog/number-input.json) | 69 | 11 |
 | [pagination](references/catalog/pagination.json) | 5 | 0 |
 | [password-input](references/catalog/password-input.json) | 9 | 0 |
 | [pin-input](references/catalog/pin-input.json) | 14 | 0 |
@@ -199,8 +199,8 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 | [progress](references/catalog/progress.json) | 2 | 0 |
 | [radio-group](references/catalog/radio-group.json) | 9 | 0 |
 | [rating-group](references/catalog/rating-group.json) | 8 | 0 |
-| [rich-text](references/catalog/rich-text.json) | 5 | 0 |
-| [scroll-area](references/catalog/scroll-area.json) | 2 | 0 |
+| [rich-text](references/catalog/rich-text.json) | 10 | 0 |
+| [scroll-area](references/catalog/scroll-area.json) | 6 | 1 |
 | [scroll-lock](references/catalog/scroll-lock.json) | 2 | 0 |
 | [search](references/catalog/search.json) | 6 | 0 |
 | [select](references/catalog/select.json) | 19 | 0 |
@@ -213,10 +213,10 @@ Add the shared `accessibility` topic when it is relevant. When a scenario names 
 | [tabs](references/catalog/tabs.json) | 18 | 0 |
 | [tags-input](references/catalog/tags-input.json) | 11 | 0 |
 | [text-input](references/catalog/text-input.json) | 6 | 0 |
-| [time-picker](references/catalog/time-picker.json) | 1 | 0 |
+| [time-picker](references/catalog/time-picker.json) | 8 | 2 |
 | [toast](references/catalog/toast.json) | 10 | 0 |
 | [toc](references/catalog/toc.json) | 4 | 0 |
-| [toggle-button](references/catalog/toggle-button.json) | 1 | 0 |
+| [toggle-button](references/catalog/toggle-button.json) | 4 | 0 |
 | [toggle-group](references/catalog/toggle-group.json) | 2 | 0 |
 | [tooltip](references/catalog/tooltip.json) | 13 | 0 |
 | [tour](references/catalog/tour.json) | 5 | 0 |

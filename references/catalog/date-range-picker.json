@@ -7,5 +7,77 @@
     "when": "Submit range then correct end",
     "then": "Invalid range identified and corrected values accepted",
     "source": "uswds.date-range-picker"
+  },
+  {
+    "id": "date-range-picker.keyboard",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Open range calendar with day grid focused",
+    "when": "Select start with Enter or Space, navigate across a month boundary with arrow or Page keys, then confirm end",
+    "then": "Both endpoints commit in order and the grid reflects the chosen span",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.preview",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Range start is selected and end is pending",
+    "when": "Hover or move focus over candidate dates before and after start, then leave without confirming",
+    "then": "Preview band tracks the tentative span and clears without committing an end date",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.reverse",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Range start is already selected in the calendar",
+    "when": "Choose a second date earlier than the start",
+    "then": "Decide whether to swap endpoints so the earlier date becomes start or restart the range from the earlier date",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.single-day",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Range start is already selected",
+    "when": "Select the same date again as the end",
+    "then": "Decide whether a single-day range is allowed or a distinct end date is required",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.escape",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Range picker inside a dialog has a committed range and a new start selected mid-edit",
+    "when": "Press Escape",
+    "then": "Popup closes, previously committed range is restored and the outer dialog stays open",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.disabled-span",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Min/max bounds or disabled dates fall within a candidate span",
+    "when": "Attempt to commit a range crossing disabled dates or outside limits",
+    "then": "Decide whether spans crossing disabled dates are blocked or allowed while out-of-bounds endpoints stay rejected",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.clear",
+    "kind": "check",
+    "verify": "browser",
+    "given": "Committed date range with a clear control or erase action",
+    "when": "Clear the range by pointer or keyboard",
+    "then": "Both start and end reset to empty and focus moves to the trigger or start input",
+    "source": "original"
+  },
+  {
+    "id": "date-range-picker.parse-timezone",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Editable start and end fields supporting locale formats in timezones on either side of UTC",
+    "when": "Type or paste start and end dates across a DST transition and commit",
+    "then": "Both civil dates parse for the active locale without an off-by-one day shift",
+    "source": "original"
   }
 ]

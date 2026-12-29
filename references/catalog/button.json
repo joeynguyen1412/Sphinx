@@ -97,5 +97,41 @@
     "when": "Vote up, switch to down then undo",
     "then": "One direction is active at a time and the total changes by the documented amount",
     "source": "webuiproof"
+  },
+  {
+    "id": "button.busy",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Async action button with an in-flight request",
+    "when": "Activate repeatedly by click, Enter or Space while pending",
+    "then": "Button exposes aria-busy=\"true\" and suppresses duplicate invocations until the request settles",
+    "source": "original"
+  },
+  {
+    "id": "button.disabled-focus",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Button is disabled or pending an async action",
+    "when": "Navigate with Tab or inspect focusability",
+    "then": "Decide whether to keep the button focusable with aria-disabled and an accessible explanation or use native disabled to remove it from tab order",
+    "source": "original"
+  },
+  {
+    "id": "button.retry",
+    "kind": "check",
+    "verify": "dom",
+    "given": "Async action button whose first invocation rejects",
+    "when": "Await rejection then activate the button again",
+    "then": "Pending and aria-busy states clear, interactivity restores and the retry triggers a fresh invocation",
+    "source": "original"
+  },
+  {
+    "id": "button.interrupt",
+    "kind": "decision",
+    "verify": "policy",
+    "given": "Async action button with an in-flight operation",
+    "when": "User activates the button again before completion",
+    "then": "Decide whether repeat activation is ignored until completion or cancels the in-flight operation",
+    "source": "original"
   }
 ]

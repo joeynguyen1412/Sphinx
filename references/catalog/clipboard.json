@@ -1,0 +1,10 @@
+[
+  {
+    "id": "clipboard.copy",
+    "kind": "check",
+    "given": "Clipboard permission granted",
+    "when": "Copy distinct text",
+    "then": "Clipboard matches source and success feedback appears",
+    "source": "zag.clipboard"
+  }
+]

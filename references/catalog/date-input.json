@@ -1,0 +1,18 @@
+[
+  {
+    "id": "date-input.segment",
+    "kind": "check",
+    "given": "Segmented date with placeholder",
+    "when": "Clear year then decrement",
+    "then": "New year uses configured fallback without restoring stale draft",
+    "source": "zag.date-input"
+  },
+  {
+    "id": "date-input.rollover",
+    "kind": "check",
+    "given": "Valid date in a long month",
+    "when": "Change month to February",
+    "then": "No impossible date silently submitted",
+    "source": "zag.date-input"
+  }
+]

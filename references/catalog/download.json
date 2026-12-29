@@ -1,0 +1,10 @@
+[
+  {
+    "id": "download.failure",
+    "kind": "check",
+    "given": "Export request fails",
+    "when": "Activate download",
+    "then": "Visible failure and retry without misleading success",
+    "source": "niche.download-export-safety"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "context-menu.tap",
+    "kind": "check",
+    "given": "Touch long press enabled",
+    "when": "Tap briefly then hold",
+    "then": "Only sustained press opens commands",
+    "source": "zag.context-menu"
+  },
+  {
+    "id": "context-menu.owner",
+    "kind": "check",
+    "given": "Shared menu for two rows",
+    "when": "Open on A then B",
+    "then": "Only B is current and commands target B",
+    "source": "zag.context-menu-multiple-trigger"
+  }
+]

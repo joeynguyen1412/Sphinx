@@ -30,5 +30,45 @@
     "when": "Narrow viewport",
     "then": "Row actions remain reachable without obscuring values",
     "source": "webuiproof"
+  },
+  {
+    "id": "data-table.grid",
+    "kind": "check",
+    "given": "Interactive grid with headers",
+    "when": "Navigate first to last cell with screen reader",
+    "then": "Cell content, header context and coordinates track position",
+    "source": "aria-at.minimal-data-grid"
+  },
+  {
+    "id": "data-table.virtual",
+    "kind": "check",
+    "given": "Virtual rows of variable height",
+    "when": "Prepend records while reading midway",
+    "then": "Visible record stays anchored",
+    "source": "niche.large-list-data-grid-contracts"
+  },
+  {
+    "id": "data-table.optimistic",
+    "kind": "check",
+    "given": "Two edits pending",
+    "when": "Accept second then reject first",
+    "then": "Rollback preserves newer accepted edit",
+    "source": "niche.optimistic-update-rollback-contracts"
+  },
+  {
+    "id": "data-table.export",
+    "kind": "check",
+    "given": "Export follows active filters",
+    "when": "Filter to known IDs and download",
+    "then": "Export contains exactly matching records and columns",
+    "source": "webuiproof"
+  },
+  {
+    "id": "data-table.headers",
+    "kind": "check",
+    "given": "Multi-level headings",
+    "when": "Read data cell under merged headings",
+    "then": "All relevant row and column labels associated",
+    "source": "uswds.table"
   }
 ]

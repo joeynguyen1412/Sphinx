@@ -1,0 +1,42 @@
+[
+  {
+    "id": "form.region",
+    "kind": "check",
+    "given": "Named form with fields",
+    "when": "Move into form from both directions",
+    "then": "Region name and field labels available",
+    "source": "aria-at.form"
+  },
+  {
+    "id": "form.validity",
+    "kind": "check",
+    "given": "Two fields must match",
+    "when": "Submit mismatch, correct it then retry",
+    "then": "Old validity error clears and retry succeeds",
+    "source": "niche.constraint-validation-contracts"
+  },
+  {
+    "id": "form.duplicate",
+    "kind": "check",
+    "given": "Save response pending",
+    "when": "Activate submit again",
+    "then": "One logical request and visible pending state",
+    "source": "niche.js-form-validation-contracts"
+  },
+  {
+    "id": "form.storage",
+    "kind": "check",
+    "given": "Draft persistence enabled",
+    "when": "Simulate storage failure then edit",
+    "then": "Unsaved work remains visible with truthful save status",
+    "source": "niche.browser-storage-durability-contracts"
+  },
+  {
+    "id": "form.error",
+    "kind": "check",
+    "given": "Required fields missing",
+    "when": "Submit then fix missing fields",
+    "then": "Feedback identifies fields and no longer appears after correction",
+    "source": "webuiproof"
+  }
+]

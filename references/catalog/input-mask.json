@@ -1,0 +1,10 @@
+[
+  {
+    "id": "input-mask.incomplete",
+    "kind": "check",
+    "given": "Partial masked value",
+    "when": "Submit then complete missing positions",
+    "then": "Feedback identifies invalid entry and clears on correction",
+    "source": "uswds.input-mask"
+  }
+]

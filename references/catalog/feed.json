@@ -1,0 +1,10 @@
+[
+  {
+    "id": "feed.reconnect",
+    "kind": "check",
+    "given": "Live connection interrupted",
+    "when": "Reconnect then receive one event",
+    "then": "One update without duplicate subscriptions",
+    "source": "niche.realtime-transport-contracts"
+  }
+]

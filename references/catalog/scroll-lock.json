@@ -1,0 +1,10 @@
+[
+  {
+    "id": "scroll-lock.ownership",
+    "kind": "check",
+    "given": "Body already locked externally",
+    "when": "Mount and unmount another lock",
+    "then": "External lock survives",
+    "source": "zag.scroll-lock"
+  }
+]

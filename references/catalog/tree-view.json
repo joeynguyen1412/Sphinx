@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tree-view.range",
+    "kind": "check",
+    "given": "Range selection enabled",
+    "when": "Select anchor then Shift-click later visible node",
+    "then": "Only visible span selected",
+    "source": "zag.tree-view"
+  }
+]

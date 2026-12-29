@@ -1,0 +1,10 @@
+[
+  {
+    "id": "link.name",
+    "kind": "check",
+    "given": "Link named by text, image or nested span",
+    "when": "Navigate to link and query details",
+    "then": "Purpose and link role available regardless of styling",
+    "source": "aria-at.link-img-alt"
+  }
+]

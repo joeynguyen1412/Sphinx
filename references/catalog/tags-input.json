@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tags-input.escape",
+    "kind": "check",
+    "given": "Tag highlighted for deletion",
+    "when": "Escape then Backspace",
+    "then": "Escape clears highlight and next key cannot delete stale selection",
+    "source": "zag.tags-input"
+  }
+]

@@ -38,5 +38,37 @@
     "when": "Switch to B then finish loading A",
     "then": "B stays visible",
     "source": "original"
+  },
+  {
+    "id": "tabs.hidden",
+    "kind": "check",
+    "given": "Hidden tab between two visible tabs",
+    "when": "Arrow to next tab",
+    "then": "Skip hidden item",
+    "source": "zag.tabs"
+  },
+  {
+    "id": "tabs.modified",
+    "kind": "check",
+    "given": "Tabs navigate via links",
+    "when": "Use modified click",
+    "then": "Browser handles alternate navigation without switching current panel",
+    "source": "zag.tabs-links"
+  },
+  {
+    "id": "tabs.indicator",
+    "kind": "check",
+    "given": "Tab strip overflows",
+    "when": "Scroll strip without selecting",
+    "then": "Marker remains aligned to selected tab",
+    "source": "zag.tabs-scrollable"
+  },
+  {
+    "id": "tabs.announce",
+    "kind": "check",
+    "given": "Manual or automatic activation",
+    "when": "Move focus then activate using screen reader",
+    "then": "Focused item, selected state and panel association distinguishable",
+    "source": "aria-at.tabs-manual-activation"
   }
 ]

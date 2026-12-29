@@ -30,5 +30,13 @@
     "when": "Activate then rerender",
     "then": "Switch reflects parent value",
     "source": "original"
+  },
+  {
+    "id": "switch.announce",
+    "kind": "check",
+    "given": "Switch implemented as native or custom control",
+    "when": "Toggle twice with screen reader",
+    "then": "Stable name and updated binary state conveyed",
+    "source": "aria-at.switch"
   }
 ]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "floating-panel.initial",
+    "kind": "check",
+    "given": "Controlled visibility conflicts with default",
+    "when": "Mount panel",
+    "then": "Controlled state wins",
+    "source": "zag.floating-panel"
+  },
+  {
+    "id": "floating-panel.bounds",
+    "kind": "check",
+    "given": "Panel confined to container",
+    "when": "Drag past every edge",
+    "then": "Panel respects container coordinates",
+    "source": "zag.floating-panel-boundary"
+  }
+]

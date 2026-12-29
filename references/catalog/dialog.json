@@ -62,5 +62,61 @@
     "when": "Cancel then resolve load",
     "then": "No late focus transfer or page lock",
     "source": "overlay"
+  },
+  {
+    "id": "dialog.owner",
+    "kind": "check",
+    "given": "Shared dialog has two launchers",
+    "when": "Open from second using Enter then dismiss",
+    "then": "Focus returns to second",
+    "source": "zag.dialog-multiple-trigger"
+  },
+  {
+    "id": "dialog.tab",
+    "kind": "check",
+    "given": "Modal defers initial focus",
+    "when": "Tab into its controls",
+    "then": "Focus cannot reach background",
+    "source": "zag.dialog-no-initial-focus"
+  },
+  {
+    "id": "dialog.outside",
+    "kind": "check",
+    "given": "Modeless popup visible",
+    "when": "Click outside editable field",
+    "then": "Clicked field retains focus",
+    "source": "zag.dialog-non-modal"
+  },
+  {
+    "id": "dialog.initial",
+    "kind": "check",
+    "given": "Opening animation pending",
+    "when": "Open and immediately type",
+    "then": "Initial input receives first keystroke",
+    "source": "zag.dialog-presence"
+  },
+  {
+    "id": "dialog.updates",
+    "kind": "check",
+    "given": "Externally controlled dialog",
+    "when": "Request closed then open in one update",
+    "then": "Final open state wins",
+    "source": "zag.dialog-set-open"
+  },
+  {
+    "id": "dialog.boundary",
+    "kind": "check",
+    "given": "Nested modal",
+    "when": "Navigate past both ends with screen reader",
+    "then": "Parent content stays outside active reading context",
+    "source": "aria-at.modal-dialog"
+  },
+  {
+    "id": "dialog.transition",
+    "kind": "check",
+    "given": "Exit animation active",
+    "when": "Reopen before completion",
+    "then": "Old cleanup cannot remove reopened content",
+    "source": "niche.css-transition-animation-contracts"
   }
 ]

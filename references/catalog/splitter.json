@@ -1,0 +1,10 @@
+[
+  {
+    "id": "splitter.resize",
+    "kind": "check",
+    "given": "Adjacent panes have minimum widths",
+    "when": "Drag divider beyond both limits",
+    "then": "Both minima respected and total width preserved",
+    "source": "zag.splitter"
+  }
+]

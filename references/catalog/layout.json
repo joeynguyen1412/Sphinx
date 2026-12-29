@@ -1,0 +1,26 @@
+[
+  {
+    "id": "layout.resize",
+    "kind": "check",
+    "given": "Observed container changes size",
+    "when": "Resize across breakpoint repeatedly",
+    "then": "Layout settles without repeated oscillation",
+    "source": "niche.resize-observer-layout-contracts"
+  },
+  {
+    "id": "layout.theme",
+    "kind": "check",
+    "given": "Multiple surfaces share a theme",
+    "when": "Switch mode and inspect panels and actions",
+    "then": "Labels remain readable and state cues remain distinct",
+    "source": "webuiproof"
+  },
+  {
+    "id": "layout.hierarchy",
+    "kind": "check",
+    "given": "Dense page with panels and actions",
+    "when": "Inspect at narrow and wide widths",
+    "then": "Headings remain associated with content and actions stay reachable",
+    "source": "webuiproof"
+  }
+]

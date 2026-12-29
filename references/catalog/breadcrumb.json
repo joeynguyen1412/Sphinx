@@ -1,0 +1,10 @@
+[
+  {
+    "id": "breadcrumb.location",
+    "kind": "check",
+    "given": "Trail with links and current page",
+    "when": "Explore from both ends with a screen reader",
+    "then": "Navigation purpose and current item distinguishable from links",
+    "source": "aria-at.breadcrumb"
+  }
+]

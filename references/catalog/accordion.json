@@ -46,5 +46,29 @@
     "when": "Expand",
     "then": "Heading and content wrap without overlap",
     "source": "uswds.accordion"
+  },
+  {
+    "id": "accordion.first",
+    "kind": "check",
+    "given": "Header navigation enabled",
+    "when": "Press Home from last header",
+    "then": "First header receives focus",
+    "source": "zag.accordion"
+  },
+  {
+    "id": "accordion.panel",
+    "kind": "check",
+    "given": "Accessible accordion",
+    "when": "Read collapsed heading then expand and navigate inside",
+    "then": "Heading level, expansion and associated region identifiable",
+    "source": "aria-at.accordion"
+  },
+  {
+    "id": "accordion.hover",
+    "kind": "check",
+    "given": "Closed header",
+    "when": "Move pointer over it without clicking",
+    "then": "No accidental toggle",
+    "source": "uswds.accordion"
   }
 ]

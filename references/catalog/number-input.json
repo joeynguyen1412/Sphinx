@@ -5,7 +5,13 @@
     "given": "Display rounds a stored 1234.5678",
     "when": "Tab through untouched",
     "then": "No write and full precision remains",
-    "source": "werewolf.number-input"
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        22
+      ]
+    }
   },
   {
     "id": "number-input.readonly",
@@ -45,15 +51,32 @@
     "given": "Held stepper has repeated twice",
     "when": "Leave, return and immediately release",
     "then": "Release adds no extra increment",
-    "source": "werewolf.number-input"
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        7
+      ]
+    }
   },
   {
     "id": "number-input.reject",
     "kind": "check",
-    "given": "Parent keeps 2 with step 1",
-    "when": "Increment twice",
-    "then": "Both requests are for 3",
-    "source": "werewolf.number-input"
+    "given": "Controlled step of 1 with parent rejecting increments or enforcing cap at 2",
+    "when": "Try repeated clicks, held repeats and keyboard steps from 2",
+    "then": "Each request is for 3 until parent accepts another value",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        34,
+        35,
+        37,
+        38,
+        39,
+        40
+      ]
+    }
   },
   {
     "id": "number-input.cancel",
@@ -78,5 +101,768 @@
     "when": "Commit 12,5 then blur",
     "then": "Numeric 12.5 commits once",
     "source": "werewolf.number-input"
+  },
+  {
+    "id": "number-input.grouping",
+    "kind": "check",
+    "given": "Local grouping enabled",
+    "when": "Commit grouped decimals with Enter and blur using dot, comma and space grouping locales",
+    "then": "Parse locale separators correctly and emit once",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "number-input.draft",
+    "kind": "check",
+    "given": "Commit-on-confirm mode",
+    "when": "Type digits without confirming",
+    "then": "No intermediate value request",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "number-input.partial",
+    "kind": "check",
+    "given": "Signed decimals supported",
+    "when": "Commit a trailing separator, lone minus and completed negative separately",
+    "then": "Accept valid numeric parts and reject lone sign without mutation",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  {
+    "id": "number-input.paste",
+    "kind": "check",
+    "given": "Strict numeric input",
+    "when": "Paste padded digits then currency-prefixed text",
+    "then": "Trim whitespace and reject unsupported currency",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "id": "number-input.invalid",
+    "kind": "decision",
+    "given": "Invalid draft",
+    "when": "Blur then refocus",
+    "then": "Define retention, feedback and recovery",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "number-input.clear",
+    "kind": "check",
+    "given": "Nullable field",
+    "when": "Clear, restore externally then clear again",
+    "then": "One empty request per transition",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        11,
+        12
+      ]
+    }
+  },
+  {
+    "id": "number-input.refused",
+    "kind": "check",
+    "given": "Parent rejects changes",
+    "when": "Clear or edit then confirm with blur or Enter",
+    "then": "Restore accepted value without duplicate requests",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        13,
+        14,
+        30,
+        33
+      ]
+    }
+  },
+  {
+    "id": "number-input.clamp",
+    "kind": "check",
+    "given": "Blur clamping enabled",
+    "when": "Enter above maximum then below minimum and blur each",
+    "then": "Snap to corresponding limit",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "number-input.overflow",
+    "kind": "decision",
+    "given": "Blur clamping disabled",
+    "when": "Commit out-of-range input by blur and Enter separately",
+    "then": "Define validation versus clamping for each trigger",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        17,
+        18
+      ]
+    }
+  },
+  {
+    "id": "number-input.step-grid",
+    "kind": "check",
+    "given": "Step rounding with fractional step and nonzero lower bound",
+    "when": "Commit between steps then focus",
+    "then": "Round relative to minimum and preserve configured precision",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        19,
+        20,
+        21
+      ]
+    }
+  },
+  {
+    "id": "number-input.untouched",
+    "kind": "check",
+    "given": "External value outside bounds",
+    "when": "Tab through untouched",
+    "then": "No automatic correction",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        23
+      ]
+    }
+  },
+  {
+    "id": "number-input.composition",
+    "kind": "check",
+    "given": "Numeric draft under IME",
+    "when": "Press Enter and arrows",
+    "then": "No premature commit or step",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        24,
+        25
+      ]
+    }
+  },
+  {
+    "id": "number-input.external",
+    "kind": "check",
+    "given": "Focused pristine field",
+    "when": "Update parent value",
+    "then": "Display refreshes",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "number-input.draft-conflict",
+    "kind": "decision",
+    "given": "Unsaved text",
+    "when": "Update parent then blur",
+    "then": "Define which value wins",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        27
+      ]
+    }
+  },
+  {
+    "id": "number-input.lock",
+    "kind": "decision",
+    "given": "Draft exists",
+    "when": "Switch to disabled or read-only",
+    "then": "Define draft disposal without implicit write",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        28,
+        29
+      ]
+    }
+  },
+  {
+    "id": "number-input.acknowledgment",
+    "kind": "check",
+    "given": "Parent caps or delays commit",
+    "when": "Confirm a larger number",
+    "then": "Display follows accepted value when supplied",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        31,
+        32
+      ]
+    }
+  },
+  {
+    "id": "number-input.delayed-repeat",
+    "kind": "check",
+    "given": "Parent delays repeated steps",
+    "when": "Hold through acknowledgement",
+    "then": "Requests advance from accepted values only",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        36
+      ]
+    }
+  },
+  {
+    "id": "number-input.step-origin",
+    "kind": "check",
+    "given": "Valid draft or rejected commit",
+    "when": "Step twice by keyboard",
+    "then": "Start from valid draft or last accepted value after rejection then advance normally",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-editing",
+      "rows": [
+        41,
+        42
+      ]
+    }
+  },
+  {
+    "id": "number-input.activation",
+    "kind": "check",
+    "given": "Both step controls available",
+    "when": "Click each briefly, tap and invoke without pointer",
+    "then": "One step in requested direction per activation",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        1,
+        3,
+        4,
+        20
+      ]
+    }
+  },
+  {
+    "id": "number-input.cadence",
+    "kind": "check",
+    "given": "Repeat enabled",
+    "when": "Hold across configured delay and two intervals then release",
+    "then": "No early step, one per tick and no release increment",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "number-input.secondary",
+    "kind": "check",
+    "given": "Stepper idle",
+    "when": "Use secondary button",
+    "then": "No step or timer",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        5
+      ]
+    }
+  },
+  {
+    "id": "number-input.return",
+    "kind": "check",
+    "given": "Initial repeat delay pending",
+    "when": "Leave and return before delay then click",
+    "then": "One normal click",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "number-input.interrupted",
+    "kind": "check",
+    "given": "Press before or during repeat",
+    "when": "Release outside or over opposite button or cancel mouse or touch, then activate normally",
+    "then": "No stray release step and next activation works",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        8,
+        9,
+        10,
+        11,
+        19
+      ]
+    }
+  },
+  {
+    "id": "number-input.lock-repeat",
+    "kind": "check",
+    "given": "Press pending or repeating",
+    "when": "Disable, hide controls or make read-only then restore before release",
+    "then": "Repeat stops without resuming until fresh activation",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    }
+  },
+  {
+    "id": "number-input.reached-limit",
+    "kind": "check",
+    "given": "Hold reaches maximum",
+    "when": "Parent reduces value while still held",
+    "then": "Repeat remains stopped",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input",
+      "rows": [
+        18
+      ]
+    }
+  },
+  {
+    "id": "number-input.scrub-step",
+    "kind": "check",
+    "given": "Scrubbing enabled on field, handle or affixes",
+    "when": "Drag each supported origin by one and two configured intervals, including touch",
+    "then": "Emit corresponding steps at interval boundaries",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        1,
+        3,
+        5,
+        7,
+        63
+      ]
+    }
+  },
+  {
+    "id": "number-input.scrub-tap",
+    "kind": "check",
+    "given": "Scrub-enabled field, handle or affix",
+    "when": "Press or tap with movement below drag threshold",
+    "then": "Focus field without stepping",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        2,
+        4,
+        6,
+        8,
+        64
+      ]
+    }
+  },
+  {
+    "id": "number-input.no-scrub",
+    "kind": "check",
+    "given": "Stepper adjacent to scrub region",
+    "when": "Drag from stepper",
+    "then": "No scrub gesture starts",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        9
+      ]
+    }
+  },
+  {
+    "id": "number-input.direction",
+    "kind": "check",
+    "given": "Direction-aware scrubbing",
+    "when": "Drag both ways with local direction matching and overriding page direction",
+    "then": "Use local inline direction for increase",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        10,
+        14,
+        15,
+        16
+      ]
+    }
+  },
+  {
+    "id": "number-input.threshold",
+    "kind": "check",
+    "given": "Distance threshold configured",
+    "when": "Reach threshold horizontally or vertically then return and release",
+    "then": "Gesture stays classified as drag without click focus",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  {
+    "id": "number-input.modifiers",
+    "kind": "check",
+    "given": "Fine and coarse modifiers supported",
+    "when": "Drag with each modifier and both",
+    "then": "Apply configured distance and step multipliers independently",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        17,
+        18,
+        19
+      ]
+    }
+  },
+  {
+    "id": "number-input.mid-modifier",
+    "kind": "check",
+    "given": "Partial movement accumulated",
+    "when": "Enable fine mode or toggle coarse mode during drag",
+    "then": "No retroactive jump or residual step at old rate",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        20,
+        21,
+        22
+      ]
+    }
+  },
+  {
+    "id": "number-input.sensitivity",
+    "kind": "check",
+    "given": "Perpendicular distance adjusts precision",
+    "when": "Drag away from axis then along it",
+    "then": "Step frequency follows configured sensitivity",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        23
+      ]
+    }
+  },
+  {
+    "id": "number-input.reverse",
+    "kind": "check",
+    "given": "Bounded scrubber",
+    "when": "Overshoot either bound by whole or partial steps including starting at max then reverse",
+    "then": "No duplicate boundary requests or excess distance to repay",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    }
+  },
+  {
+    "id": "number-input.empty-origin",
+    "kind": "decision",
+    "given": "Empty value with and without minimum",
+    "when": "Begin dragging",
+    "then": "Define baseline for first step",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        29,
+        30
+      ]
+    }
+  },
+  {
+    "id": "number-input.preserve",
+    "kind": "check",
+    "given": "Empty or edited field",
+    "when": "Click field or handle or drag less than one step",
+    "then": "No scrub change and pending text remains available",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        31,
+        35,
+        36,
+        37
+      ]
+    }
+  },
+  {
+    "id": "number-input.undo",
+    "kind": "check",
+    "given": "Escape rollback enabled",
+    "when": "Scrub from empty, saved, valid draft and invalid draft then Escape",
+    "then": "Restore pre-gesture value and draft separately",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        32,
+        38,
+        39,
+        40
+      ]
+    }
+  },
+  {
+    "id": "number-input.origin",
+    "kind": "decision",
+    "given": "Uncommitted text",
+    "when": "Start scrubbing valid then invalid drafts",
+    "then": "Define draft parsing and fallback",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        33,
+        34
+      ]
+    }
+  },
+  {
+    "id": "number-input.early-escape",
+    "kind": "check",
+    "given": "Pointer down without movement",
+    "when": "Escape with or without draft",
+    "then": "No value request or text loss",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        41,
+        42
+      ]
+    }
+  },
+  {
+    "id": "number-input.pointer-cancel",
+    "kind": "decision",
+    "given": "Mouse or touch press before or after a step",
+    "when": "Cancel pointer",
+    "then": "Define retention versus rollback without accidental focus",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        43,
+        44,
+        65
+      ]
+    }
+  },
+  {
+    "id": "number-input.nonprimary",
+    "kind": "check",
+    "given": "Scrub handle idle",
+    "when": "Drag with middle or secondary button",
+    "then": "No gesture starts",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        45,
+        46
+      ]
+    }
+  },
+  {
+    "id": "number-input.blocked",
+    "kind": "check",
+    "given": "Read-only, disabled or scrubbing off at press",
+    "when": "Enable while pointer remains down then move",
+    "then": "No drag without a fresh press",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        47,
+        48,
+        56
+      ]
+    }
+  },
+  {
+    "id": "number-input.terminate",
+    "kind": "check",
+    "given": "Scrub active",
+    "when": "Disable field or scrubbing or make read-only then restore and move",
+    "then": "Session ends immediately without restarting",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    }
+  },
+  {
+    "id": "number-input.configure",
+    "kind": "check",
+    "given": "Scrub active",
+    "when": "Change min, max or step then move again",
+    "then": "Next request respects latest parameters",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        57,
+        58,
+        59
+      ]
+    }
+  },
+  {
+    "id": "number-input.external-scrub",
+    "kind": "decision",
+    "given": "Parent changes value while dragging",
+    "when": "Inspect field then Escape",
+    "then": "Specify immediate display and rollback target",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        60,
+        61
+      ]
+    }
+  },
+  {
+    "id": "number-input.teardown",
+    "kind": "check",
+    "given": "Drag active",
+    "when": "Unmount then move and release",
+    "then": "Document cursor and selection restored and listeners inactive",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        62
+      ]
+    }
+  },
+  {
+    "id": "number-input.response",
+    "kind": "check",
+    "given": "Controlled scrubber",
+    "when": "Reject, cap or delay a drag step",
+    "then": "Display follows accepted value including delayed update",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        66,
+        67,
+        68
+      ]
+    }
+  },
+  {
+    "id": "number-input.pending-undo",
+    "kind": "check",
+    "given": "Delayed parent and rollback enabled",
+    "when": "Press Escape before acknowledgement",
+    "then": "Request original value last",
+    "source": "werewolf.number-input",
+    "variants": {
+      "suite": "number-input-scrubbing",
+      "rows": [
+        69
+      ]
+    }
+  },
+  {
+    "id": "number-input.announce",
+    "kind": "check",
+    "given": "Numeric step field",
+    "when": "Increment then enter invalid text with screen reader",
+    "then": "Updated quantity and invalid state discoverable",
+    "source": "aria-at.quantity-spin-button"
+  },
+  {
+    "id": "number-input.money",
+    "kind": "check",
+    "given": "Decimal currency values",
+    "when": "Add 0.10 and 0.20 then save and reload",
+    "then": "Amount remains exactly 0.30 in configured currency",
+    "source": "niche.money-and-precision-contracts"
   }
 ]

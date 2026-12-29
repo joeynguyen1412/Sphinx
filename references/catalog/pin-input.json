@@ -1,0 +1,18 @@
+[
+  {
+    "id": "pin-input.paste",
+    "kind": "check",
+    "given": "Multi-slot code input",
+    "when": "Paste full valid code at first slot",
+    "then": "Digits distributed in order with one completion",
+    "source": "zag.pin-input"
+  },
+  {
+    "id": "pin-input.return",
+    "kind": "check",
+    "given": "Partially filled code with one tab stop",
+    "when": "Tab out then Shift+Tab back",
+    "then": "Focus returns to next insertion point",
+    "source": "zag.pin-input"
+  }
+]

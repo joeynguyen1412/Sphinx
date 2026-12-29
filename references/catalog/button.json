@@ -1,0 +1,18 @@
+[
+  {
+    "id": "button.control",
+    "kind": "check",
+    "given": "Named command",
+    "when": "Navigate from both directions and request details",
+    "then": "Button role and name match action",
+    "source": "aria-at.command-button"
+  },
+  {
+    "id": "button.reaction",
+    "kind": "check",
+    "given": "Reaction paired with count",
+    "when": "Activate then undo",
+    "then": "Selected indicator and displayed count return together",
+    "source": "webuiproof"
+  }
+]

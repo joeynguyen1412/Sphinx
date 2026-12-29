@@ -46,5 +46,29 @@
     "when": "Enter February 29, 2027",
     "then": "No silent rollover to March 1",
     "source": "original"
+  },
+  {
+    "id": "date-picker.month-preview",
+    "kind": "check",
+    "given": "Range anchor in middle of year",
+    "when": "Hover earlier month",
+    "then": "Preview spans earlier month to anchor without commit",
+    "source": "zag.date-picker-month"
+  },
+  {
+    "id": "date-picker.year-preview",
+    "kind": "check",
+    "given": "Year range selection active",
+    "when": "Hover later year then leave",
+    "then": "Temporary range clears without editing committed endpoints",
+    "source": "zag.date-picker-year"
+  },
+  {
+    "id": "date-picker.timezone",
+    "kind": "check",
+    "given": "Date-only booking saved",
+    "when": "View in zones on either side of UTC",
+    "then": "Civil date stays unchanged",
+    "source": "niche.datetime-correctness"
   }
 ]

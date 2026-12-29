@@ -1,0 +1,10 @@
+[
+  {
+    "id": "alert.live",
+    "kind": "check",
+    "given": "Screen reader running",
+    "when": "Trigger alert without moving focus",
+    "then": "Message is conveyed without taking focus",
+    "source": "aria-at.alert"
+  }
+]

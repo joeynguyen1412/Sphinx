@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rich-text.selection",
+    "kind": "check",
+    "given": "Selection spans formatted nodes",
+    "when": "Apply toolbar formatting then undo",
+    "then": "Only selected text changes and selection remains recoverable",
+    "source": "niche.contenteditable-selection-contracts"
+  },
+  {
+    "id": "rich-text.ime",
+    "kind": "check",
+    "given": "Editor has send shortcut",
+    "when": "Confirm IME candidate",
+    "then": "No send until separate command",
+    "source": "niche.contenteditable-selection-contracts"
+  }
+]

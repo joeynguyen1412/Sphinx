@@ -1,0 +1,10 @@
+[
+  {
+    "id": "card.detail",
+    "kind": "check",
+    "given": "Several similar records",
+    "when": "Open details from second card",
+    "then": "Detail view shows correct record and values",
+    "source": "webuiproof"
+  }
+]

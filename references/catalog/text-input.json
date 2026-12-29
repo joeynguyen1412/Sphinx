@@ -30,5 +30,13 @@
     "when": "Save A & B <3 then reopen",
     "then": "Original characters appear as text",
     "source": "playwright"
+  },
+  {
+    "id": "text-input.wrap",
+    "kind": "check",
+    "given": "Mixed-language labels",
+    "when": "Use Korean and long German strings at narrow width",
+    "then": "Text stays readable without clipping actions",
+    "source": "ime"
   }
 ]

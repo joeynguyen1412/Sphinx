@@ -1,0 +1,10 @@
+[
+  {
+    "id": "icon.meaning",
+    "kind": "check",
+    "given": "Same action appears on multiple pages",
+    "when": "Compare symbols and accessible names",
+    "then": "Same icon carries consistent meaning",
+    "source": "uswds.icon"
+  }
+]

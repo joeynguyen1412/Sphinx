@@ -1,0 +1,18 @@
+[
+  {
+    "id": "search.clear",
+    "kind": "check",
+    "given": "Search query narrows list",
+    "when": "Clear query",
+    "then": "All matching default records return",
+    "source": "webuiproof"
+  },
+  {
+    "id": "search.none",
+    "kind": "check",
+    "given": "Search has no matching records",
+    "when": "Submit then edit query",
+    "then": "Empty feedback clears when results return",
+    "source": "webuiproof"
+  }
+]

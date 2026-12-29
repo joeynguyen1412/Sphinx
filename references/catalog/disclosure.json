@@ -1,0 +1,10 @@
+[
+  {
+    "id": "disclosure.state",
+    "kind": "check",
+    "given": "Collapsed disclosure",
+    "when": "Expand then move inside and collapse",
+    "then": "State announced and hidden content no longer reachable",
+    "source": "aria-at.disclosure-faq"
+  }
+]

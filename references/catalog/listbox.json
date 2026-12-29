@@ -1,0 +1,10 @@
+[
+  {
+    "id": "listbox.range",
+    "kind": "check",
+    "given": "Extended selection",
+    "when": "Select anchor, hover another row then Shift-click third",
+    "then": "Range begins at selected anchor",
+    "source": "zag.listbox"
+  }
+]

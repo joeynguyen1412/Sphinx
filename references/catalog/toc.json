@@ -1,0 +1,10 @@
+[
+  {
+    "id": "toc.scroll",
+    "kind": "check",
+    "given": "Last section shorter than viewport",
+    "when": "Jump to last section",
+    "then": "Current marker follows reachable target",
+    "source": "zag.toc"
+  }
+]

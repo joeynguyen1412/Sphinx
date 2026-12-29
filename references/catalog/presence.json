@@ -1,0 +1,10 @@
+[
+  {
+    "id": "presence.interrupted",
+    "kind": "check",
+    "given": "Exit animation active",
+    "when": "Cancel animation while still closed",
+    "then": "Hidden subtree is removed",
+    "source": "zag.presence"
+  }
+]

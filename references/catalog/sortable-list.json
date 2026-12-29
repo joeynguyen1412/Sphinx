@@ -10,10 +10,16 @@
   {
     "id": "sortable-list.disabled",
     "kind": "check",
-    "given": "Handle is disabled",
-    "when": "Drag over another row",
-    "then": "Order stays unchanged without callbacks",
-    "source": "werewolf.sortable-list"
+    "given": "Disabled handle in a list that allows passing disabled rows",
+    "when": "Try dragging the disabled handle then move another row past it",
+    "then": "Disabled handle cannot initiate a move and passable rows do not block other moves",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        69
+      ]
+    }
   },
   {
     "id": "sortable-list.focus",
@@ -27,9 +33,19 @@
     "id": "sortable-list.interrupt",
     "kind": "decision",
     "given": "Drag is active",
-    "when": "Replace dataset",
+    "when": "Insert, remove or reorder siblings or accept a pending change during drag",
     "then": "Choose cancellation or reconciliation by ID",
-    "source": "werewolf.sortable-list"
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        44,
+        45,
+        46,
+        47,
+        81
+      ]
+    }
   },
   {
     "id": "sortable-list.scroll",
@@ -46,5 +62,481 @@
     "when": "Move the second",
     "then": "Only the requested ID is moved",
     "source": "original"
+  },
+  {
+    "id": "sortable-list.lift",
+    "kind": "check",
+    "given": "Keyboard reorder enabled",
+    "when": "Use Space or Enter twice",
+    "then": "Lift then drop same row",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.arrows",
+    "kind": "check",
+    "given": "Row lifted among variable heights",
+    "when": "Move with supported arrow keys",
+    "then": "One logical position per press independent of height",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        3,
+        4,
+        5,
+        66
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.extremes",
+    "kind": "check",
+    "given": "Row lifted",
+    "when": "Press Home then End",
+    "then": "Reach first then last",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.edge",
+    "kind": "check",
+    "given": "First, last or only row lifted",
+    "when": "Attempt to move beyond edge then drop",
+    "then": "Order unchanged without redundant requests",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        7,
+        8,
+        67
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.idle",
+    "kind": "check",
+    "given": "Focused handle at rest",
+    "when": "Press arrows or Escape",
+    "then": "No reorder or cancellation request",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        9,
+        12
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.rollback",
+    "kind": "check",
+    "given": "Keyboard reorder enabled",
+    "when": "Escape after multiple moves or none",
+    "then": "Restore starting order without redundant change on no-op",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.handoff",
+    "kind": "decision",
+    "given": "Row lifted by keyboard",
+    "when": "Tab, blur, lift another row or press another handle",
+    "then": "Define how pending move concludes",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        13,
+        14,
+        15,
+        34
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.retry",
+    "kind": "check",
+    "given": "Previous gesture completed, cancelled or stopped externally",
+    "when": "Repeat keyboard or pointer reorder",
+    "then": "New gesture uses current order without old state",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        16,
+        33,
+        42,
+        55
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.drag",
+    "kind": "check",
+    "given": "Several rows",
+    "when": "Drag up and down across one or several rows by pointer or touch",
+    "then": "Insert at intended index and preserve sibling order",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        17,
+        18,
+        19,
+        20,
+        29
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.noop",
+    "kind": "check",
+    "given": "Handle pressed",
+    "when": "Release immediately or return to origin",
+    "then": "No change request",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        21,
+        22
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.outside",
+    "kind": "decision",
+    "given": "Reordering by pointer",
+    "when": "Release above or below list",
+    "then": "Choose edge insertion or cancellation",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        23,
+        24
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.cancel",
+    "kind": "check",
+    "given": "Pointer or touch drag with rollback",
+    "when": "Cancel gesture",
+    "then": "Original order restored",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        25,
+        30
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.invalid-origin",
+    "kind": "check",
+    "given": "Handle-only drag",
+    "when": "Use nonprimary button or press content",
+    "then": "No drag",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        26,
+        27,
+        28
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.multitouch",
+    "kind": "check",
+    "given": "One finger dragging",
+    "when": "Tap same or another handle with second finger",
+    "then": "First pointer retains sole control",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        31,
+        32
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.exclusive",
+    "kind": "check",
+    "given": "One input mode owns gesture",
+    "when": "Press active keyboard handle or use activation, arrow and unrelated keys during drag",
+    "then": "No competing operation or duplicate move",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        35,
+        36,
+        37,
+        43
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.escape-pointer",
+    "kind": "check",
+    "given": "Pointer or touch held",
+    "when": "Escape before or after movement including focus on another handle",
+    "then": "Cancel without committing on release",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        38,
+        39,
+        40,
+        41
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.invalidate",
+    "kind": "check",
+    "given": "Drag or keyboard lift active",
+    "when": "Disable list, disable active item or remove it",
+    "then": "Stop operation and reject stale completion",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        48,
+        49,
+        50,
+        61,
+        62,
+        63
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.stable",
+    "kind": "check",
+    "given": "Drag active",
+    "when": "Disable unrelated item or resend identical order",
+    "then": "Gesture continues",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        51,
+        52
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.teardown",
+    "kind": "check",
+    "given": "Drag or keyboard lift active",
+    "when": "Unmount then remount",
+    "then": "No pending reorder or leftover gesture",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        53,
+        54,
+        64
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.reconcile",
+    "kind": "check",
+    "given": "Keyboard lift survives external updates",
+    "when": "Reorder, add or remove siblings then Escape with and without prior moves",
+    "then": "Undo only local move while preserving external edits",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.midpoint",
+    "kind": "check",
+    "given": "Rows vary in height and midpoint targeting enabled",
+    "when": "Drag across short and tall rows",
+    "then": "Destination changes at each actual midpoint",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        65
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.empty",
+    "kind": "check",
+    "given": "No rows",
+    "when": "Render and Tab past list",
+    "then": "No phantom handle or reorder request",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        68
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.locked",
+    "kind": "check",
+    "given": "Entire list disabled",
+    "when": "Attempt keyboard and pointer reorder",
+    "then": "No usable drag handle changes order",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        70
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.partial",
+    "kind": "decision",
+    "given": "Order references unknown IDs or omits rows",
+    "when": "Render partial ordering",
+    "then": "Define missing and unlisted ID treatment",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        71,
+        72,
+        90
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.rejected",
+    "kind": "check",
+    "given": "Controlled list refuses change",
+    "when": "Move by keyboard then blur or drop by pointer",
+    "then": "Parent order remains and gesture ends",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        73,
+        74,
+        75
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.delayed",
+    "kind": "check",
+    "given": "Controlled updates delayed",
+    "when": "Accept a keyboard move or pointer drop later",
+    "then": "Order updates on acceptance, focus follows handle and keyboard lift survives intermediate move",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        76,
+        77,
+        79,
+        80
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.pending-undo",
+    "kind": "check",
+    "given": "Delayed keyboard update",
+    "when": "Escape before acknowledgement",
+    "then": "Final request restores initial position",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        78
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.local",
+    "kind": "check",
+    "given": "Internal order initialized with default",
+    "when": "Reorder by pointer and keyboard, rerender then cancel another move",
+    "then": "Preserve accepted local order and roll back only last gesture",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        82,
+        83,
+        84,
+        85
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.children",
+    "kind": "decision",
+    "given": "List derives order from children",
+    "when": "Insert, replace or reorder children before and after manual sorting",
+    "then": "Define how new rows merge with user order",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        86,
+        87,
+        88,
+        91,
+        92
+      ]
+    }
+  },
+  {
+    "id": "sortable-list.remeasure",
+    "kind": "check",
+    "given": "Rows replaced together",
+    "when": "Immediately drag a new handle",
+    "then": "Use current row geometry and IDs",
+    "source": "werewolf.sortable-list",
+    "variants": {
+      "suite": "sortable-list",
+      "rows": [
+        89
+      ]
+    }
   }
 ]

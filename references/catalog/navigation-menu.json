@@ -1,0 +1,10 @@
+[
+  {
+    "id": "navigation-menu.hidden",
+    "kind": "check",
+    "given": "Hidden links among visible items",
+    "when": "Arrow through items",
+    "then": "Hidden links skipped",
+    "source": "zag.navigation-menu"
+  }
+]

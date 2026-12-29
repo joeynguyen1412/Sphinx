@@ -30,5 +30,29 @@
     "when": "Remove trigger then wait",
     "then": "No detached popup",
     "source": "original"
+  },
+  {
+    "id": "tooltip.owner",
+    "kind": "check",
+    "given": "Shared tooltip",
+    "when": "Focus two triggers in sequence",
+    "then": "Only current trigger references active content",
+    "source": "zag.tooltip-multiple-trigger"
+  },
+  {
+    "id": "tooltip.scroll",
+    "kind": "check",
+    "given": "Scroll dismissal enabled",
+    "when": "Scroll trigger ancestor",
+    "then": "No detached tooltip remains",
+    "source": "zag.tooltip-scroll"
+  },
+  {
+    "id": "tooltip.hover",
+    "kind": "check",
+    "given": "Pointer opened description",
+    "when": "Move from trigger onto tooltip",
+    "then": "Content stays visible and pointer can leave freely",
+    "source": "uswds.tooltip"
   }
 ]

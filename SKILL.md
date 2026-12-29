@@ -1,9 +1,9 @@
 ---
-name: component-scenarios
+name: sphinx
 description: Select interaction scenarios for web components, review product decisions and write or verify regression tests in the target project. Use for UI behavior, accessibility and edge cases across frameworks. Skip purely visual styling tasks.
 ---
 
-# Component scenarios
+# Sphinx
 
 Read only relevant files in [the catalog](references/catalog/). Resolve paths from this skill directory. Optionally run `node scripts/scenarios.mjs` there to list types or append component names and `--json` for structured output.
 
@@ -14,5 +14,9 @@ Inspect the target project's requirements, public API, fixtures and existing tes
 - Run applicable tests on unchanged implementation first. Check failing assumptions against the contract. Change code only within scope and rerun the full selected set. Never weaken expectations to match a failure.
 - Use a browser for focus, pointer capture, layout and native defaults. Record simulated composition separately from real IME use. Screen reader output requires actual assistive technology. Mark unavailable checks unverified.
 - Report ID, environment, baseline, final result and evidence. Separate unresolved decisions, skipped checks and remaining risks. Never count a generated plan as a pass.
+
+When a row lists variants, exercise each relevant input path independently. Identify a source variant by suite and one-based row number. One successful keyboard path cannot establish that a pointer path passes. Check shared accessibility scenarios once per relevant control.
+
+Use `node scripts/explore.mjs zag combobox composition` or the other source keys in [the inventory](SOURCES.md) to investigate gaps. Review the linked context before proposing a new expectation. A source hit is neither a new obligation nor proof that the behavior works.
 
 For deeper number-input, combobox or sortable-list coverage, consult the [profile notes](SOURCES.md) before reading individual files under references/werewolf. Preserve project-specific behavior when adapting examples.

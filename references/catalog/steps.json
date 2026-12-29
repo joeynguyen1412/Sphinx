@@ -1,0 +1,18 @@
+[
+  {
+    "id": "steps.current",
+    "kind": "check",
+    "given": "Step flow with next action",
+    "when": "Advance one stage",
+    "then": "Only new step identified as current",
+    "source": "zag.steps"
+  },
+  {
+    "id": "steps.zoom",
+    "kind": "check",
+    "given": "Several long step labels",
+    "when": "Zoom to 400%",
+    "then": "Current step and remaining sequence stay readable",
+    "source": "uswds.step-indicator"
+  }
+]

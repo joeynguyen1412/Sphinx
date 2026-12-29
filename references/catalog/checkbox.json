@@ -30,5 +30,21 @@
     "when": "Uncheck then reset form",
     "then": "Display and submitted state return to checked",
     "source": "original"
+  },
+  {
+    "id": "checkbox.native",
+    "kind": "check",
+    "given": "Partial state at mount",
+    "when": "Inspect native control before interaction",
+    "then": "Native mixed state agrees with rendered marker",
+    "source": "zag.checkbox-indeterminate"
+  },
+  {
+    "id": "checkbox.binary",
+    "kind": "check",
+    "given": "Single checkbox",
+    "when": "Toggle on and off with screen reader",
+    "then": "Name remains stable and checked state follows",
+    "source": "aria-at.checkbox"
   }
 ]

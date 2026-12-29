@@ -1,0 +1,10 @@
+[
+  {
+    "id": "landmark.boundaries",
+    "kind": "check",
+    "given": "Banner, navigation, main, complementary and footer regions",
+    "when": "Move through landmarks forward and backward then inspect nested headings",
+    "then": "Each boundary, type and distinguishing label are available in logical order",
+    "source": "aria-at.banner"
+  }
+]

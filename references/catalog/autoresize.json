@@ -1,0 +1,10 @@
+[
+  {
+    "id": "autoresize.paste",
+    "kind": "check",
+    "given": "Multiline autosizing field",
+    "when": "Paste several lines, clear and paste same content",
+    "then": "Height expands, shrinks and expands again",
+    "source": "zag.autoresize"
+  }
+]

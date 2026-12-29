@@ -1,0 +1,82 @@
+[
+  {
+    "id": "accessibility.focus",
+    "kind": "check",
+    "given": "Keyboard interaction available",
+    "when": "Tab forward and backward",
+    "then": "Visible focus follows reading order and stays unobscured",
+    "source": "uswds.button"
+  },
+  {
+    "id": "accessibility.contrast",
+    "kind": "check",
+    "given": "Controls and text in multiple states",
+    "when": "Measure foreground, boundaries and focus cues in each theme",
+    "then": "Required contrast holds for applicable roles",
+    "source": "uswds.button"
+  },
+  {
+    "id": "accessibility.target",
+    "kind": "check",
+    "given": "Adjacent touch controls",
+    "when": "Tap edges on a physical device",
+    "then": "Intended control activates without touching its neighbor",
+    "source": "uswds.button"
+  },
+  {
+    "id": "accessibility.noncolor",
+    "kind": "check",
+    "given": "Status uses color",
+    "when": "Inspect without color cues",
+    "then": "Meaning still available from text or shape",
+    "source": "uswds.alert"
+  },
+  {
+    "id": "accessibility.reflow",
+    "kind": "check",
+    "given": "Long translated content",
+    "when": "Zoom to 400% then enlarge text separately",
+    "then": "No clipping, overlap or lost controls",
+    "source": "uswds.typography"
+  },
+  {
+    "id": "accessibility.orientation",
+    "kind": "check",
+    "given": "Small touchscreen",
+    "when": "Rotate both ways mid-task",
+    "then": "Content and actions remain available without resetting edits",
+    "source": "uswds.header"
+  },
+  {
+    "id": "accessibility.headings",
+    "kind": "check",
+    "given": "Page with nested sections",
+    "when": "Navigate by heading with a screen reader",
+    "then": "Levels convey structure and headings describe each section",
+    "source": "uswds.prose"
+  },
+  {
+    "id": "accessibility.purpose",
+    "kind": "check",
+    "given": "Interactive labels visible",
+    "when": "Navigate by links and controls",
+    "then": "Names describe purpose and destinations in context",
+    "source": "uswds.link"
+  },
+  {
+    "id": "accessibility.context",
+    "kind": "check",
+    "given": "Interactive field",
+    "when": "Move focus through without activating",
+    "then": "No unexpected navigation or submission",
+    "source": "uswds.text-input"
+  },
+  {
+    "id": "accessibility.keyboard",
+    "kind": "check",
+    "given": "Pointer actions available",
+    "when": "Complete task using only keyboard",
+    "then": "Every operation has a reachable equivalent and exit path",
+    "source": "uswds.select"
+  }
+]

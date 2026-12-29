@@ -1,0 +1,10 @@
+[
+  {
+    "id": "editable.confirm",
+    "kind": "check",
+    "given": "Inline editor has Save action",
+    "when": "Type then click Save causing blur",
+    "then": "Single commit with latest text",
+    "source": "zag.editable"
+  }
+]

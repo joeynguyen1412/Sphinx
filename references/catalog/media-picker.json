@@ -1,0 +1,18 @@
+[
+  {
+    "id": "media-picker.permission",
+    "kind": "check",
+    "given": "Camera permission refused",
+    "when": "Open picker then deny request",
+    "then": "Explain unavailable access and allow recovery",
+    "source": "niche.media-capture-device-contracts"
+  },
+  {
+    "id": "media-picker.cleanup",
+    "kind": "check",
+    "given": "Preview is starting",
+    "when": "Close before permission resolves then grant",
+    "then": "Late stream stops without reviving preview",
+    "source": "niche.media-capture-device-contracts"
+  }
+]

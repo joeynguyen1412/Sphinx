@@ -1,0 +1,272 @@
+{
+  "a11y-contract-testing": [
+    [1, 1, "dialog"],
+    [2, 2, "button"],
+    [3, 3, "form"]
+  ],
+  "async-effect-race-contracts": [
+    [1, 1, "search"],
+    [2, 2, "search"],
+    [3, 3, "feed"],
+    [4, 4, "navigation"],
+    [5, 5, "other"]
+  ],
+  "bff-proxy-security-contracts": [
+    [1, 1, "download"],
+    [2, 2, "file-upload"],
+    [3, 3, "navigation"],
+    [4, 4, "navigation"],
+    [5, 5, "file-upload"],
+    [6, 6, "navigation"],
+    [7, 7, "form"]
+  ],
+  "browser-page-lifecycle-bfcache-contracts": [
+    [1, 1, "tabs"],
+    [2, 2, "other"],
+    [3, 3, "other"]
+  ],
+  "browser-storage-durability-contracts": [
+    [1, 1, "tabs"],
+    [2, 2, "other"],
+    [3, 3, "other"],
+    [4, 4, "navigation"],
+    [5, 5, "navigation"],
+    [6, 6, "other"],
+    [7, 7, "search"],
+    [8, 8, "text-input"],
+    [9, 9, "tabs"],
+    [10, 10, "search"],
+    [11, 11, "form"],
+    [12, 12, "tabs"],
+    [13, 13, "navigation"]
+  ],
+  "cjk-text-and-input": [
+    [1, 1, "text-input"],
+    [2, 2, "search"],
+    [3, 3, "button"],
+    [4, 4, "data-table"]
+  ],
+  "client-error-observability-contracts": [
+    [1, 1, "button"],
+    [2, 2, "form"],
+    [3, 3, "other"],
+    [4, 4, "card"],
+    [5, 5, "form"]
+  ],
+  "component-extraction-judgment": [
+    [1, 1, "dialog"],
+    [2, 2, "other"],
+    [3, 3, "button"],
+    [4, 4, "chart"],
+    [5, 5, "other"]
+  ],
+  "constraint-validation-contracts": [
+    [1, 1, "button"],
+    [2, 2, "text-input"],
+    [3, 3, "text-input"]
+  ],
+  "contenteditable-selection-contracts": [
+    [1, 1, "other"],
+    [2, 2, "other"],
+    [3, 3, "select"],
+    [4, 4, "select"],
+    [5, 5, "other"],
+    [6, 6, "other"],
+    [7, 7, "select"],
+    [8, 8, "search"]
+  ],
+  "core-web-vitals-performance-contracts": [
+    [1, 1, "link"],
+    [2, 2, "other"],
+    [3, 3, "form"],
+    [4, 4, "navigation"]
+  ],
+  "css-transition-animation-contracts": [
+    [1, 1, "dialog"],
+    [2, 2, "navigation"],
+    [3, 3, "tabs"],
+    [4, 4, "layout"]
+  ],
+  "datetime-correctness": [
+    [1, 1, "date-picker"],
+    [2, 2, "date-picker"],
+    [3, 3, "other"]
+  ],
+  "deeplink-hydration": [
+    [1, 1, "search"],
+    [2, 2, "search"],
+    [3, 3, "search"]
+  ],
+  "design-to-code-fidelity": [
+    [1, 1, "link"],
+    [2, 2, "download"],
+    [3, 3, "download"],
+    [4, 4, "download"],
+    [5, 5, "button"]
+  ],
+  "download-export-safety": [
+    [1, 1, "download"],
+    [2, 2, "download"],
+    [3, 3, "navigation"],
+    [4, 4, "download"],
+    [5, 5, "download"]
+  ],
+  "file-ingest-contracts": [
+    [1, 1, "file-upload"],
+    [2, 2, "file-upload"],
+    [3, 3, "file-upload"]
+  ],
+  "frontend-auth-flow-contracts": [
+    [1, 1, "navigation"],
+    [2, 2, "form"],
+    [3, 3, "link"],
+    [4, 4, "text-input"]
+  ],
+  "frontend-data-fetching-cache-contracts": [
+    [1, 1, "search"],
+    [2, 2, "search"],
+    [3, 3, "search"],
+    [4, 4, "image"],
+    [5, 5, "pagination"]
+  ],
+  "frontend-report-triage": [
+    [1, 1, "button"],
+    [2, 2, "other"],
+    [3, 3, "download"],
+    [4, 4, "download"],
+    [5, 5, "button"],
+    [6, 6, "feed"],
+    [7, 7, "navigation"]
+  ],
+  "frontend-security-baseline": [
+    [1, 1, "link"],
+    [2, 2, "other"],
+    [3, 3, "other"],
+    [4, 4, "button"],
+    [5, 5, "other"]
+  ],
+  "history-scroll-restoration-contracts": [
+    [1, 1, "card"],
+    [2, 2, "navigation"],
+    [3, 3, "other"],
+    [4, 4, "navigation"],
+    [5, 5, "search"],
+    [6, 6, "feed"]
+  ],
+  "i18n-copy-and-layout": [
+    [1, 1, "select"],
+    [2, 2, "date-picker"],
+    [3, 3, "card"],
+    [4, 4, "navigation"]
+  ],
+  "iframe-embed-contracts": [
+    [1, 1, "other"],
+    [2, 2, "form"],
+    [3, 3, "other"],
+    [4, 4, "other"],
+    [5, 5, "button"]
+  ],
+  "js-form-validation-contracts": [
+    [1, 1, "text-input"],
+    [2, 2, "form"],
+    [3, 3, "text-input"]
+  ],
+  "large-list-data-grid-contracts": [
+    [1, 1, "other"],
+    [2, 2, "data-table"],
+    [3, 3, "data-table"]
+  ],
+  "media-capture-device-contracts": [
+    [1, 1, "other"],
+    [2, 2, "select"],
+    [3, 3, "navigation"],
+    [4, 4, "other"],
+    [5, 5, "other"],
+    [6, 6, "other"],
+    [7, 7, "other"]
+  ],
+  "money-and-precision-contracts": [
+    [1, 1, "other"],
+    [2, 2, "chart"],
+    [3, 3, "text-input"]
+  ],
+  "optimistic-update-rollback-contracts": [
+    [1, 1, "other"],
+    [2, 2, "card"],
+    [3, 3, "button"],
+    [4, 4, "form"]
+  ],
+  "overlay-focus-scroll-contracts": [
+    [1, 1, "dialog"],
+    [2, 2, "data-table"],
+    [3, 3, "dialog"],
+    [4, 4, "dialog"]
+  ],
+  "payment-page-client-security": [
+    [1, 1, "text-input"],
+    [2, 2, "text-input"],
+    [3, 3, "text-input"],
+    [4, 4, "other"]
+  ],
+  "pointer-gesture-contracts": [
+    [1, 1, "card"],
+    [2, 2, "other"],
+    [3, 3, "file-upload"],
+    [4, 4, "data-table"],
+    [5, 5, "slider"]
+  ],
+  "pwa-offline-cache-contracts": [
+    [1, 1, "navigation"],
+    [2, 2, "navigation"],
+    [3, 3, "navigation"],
+    [4, 4, "layout"]
+  ],
+  "realtime-transport-contracts": [
+    [1, 1, "other"],
+    [2, 2, "search"],
+    [3, 3, "feed"],
+    [4, 4, "other"]
+  ],
+  "resize-observer-layout-contracts": [
+    [1, 1, "date-picker"],
+    [2, 2, "form"],
+    [3, 3, "other"]
+  ],
+  "responsive-image-contracts": [
+    [1, 1, "download"],
+    [2, 2, "image"],
+    [3, 3, "text-input"]
+  ],
+  "semantic-markup-contracts": [
+    [1, 1, "tabs"],
+    [2, 2, "search"],
+    [3, 3, "search"],
+    [4, 4, "button"]
+  ],
+  "ssr-hydration-mismatch": [
+    [1, 1, "search"],
+    [2, 2, "form"],
+    [3, 3, "date-picker"]
+  ],
+  "user-activation-contracts": [
+    [1, 1, "other"],
+    [2, 2, "download"],
+    [3, 3, "other"]
+  ],
+  "view-transitions-contracts": [
+    [1, 1, "data-table"],
+    [2, 2, "navigation"],
+    [3, 3, "dialog"]
+  ],
+  "webview-bridge-pages": [
+    [1, 1, "button"],
+    [2, 2, "other"],
+    [3, 3, "search"],
+    [4, 4, "navigation"],
+    [5, 5, "card"],
+    [6, 6, "link"],
+    [7, 7, "search"],
+    [8, 8, "search"],
+    [9, 9, "layout"]
+  ]
+}

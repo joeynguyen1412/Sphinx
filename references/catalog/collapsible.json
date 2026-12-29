@@ -1,0 +1,10 @@
+[
+  {
+    "id": "collapsible.disabled",
+    "kind": "check",
+    "given": "Trigger disabled with tab exclusion",
+    "when": "Tab through then attempt click",
+    "then": "Trigger skipped and panel unchanged",
+    "source": "zag.collapsible"
+  }
+]

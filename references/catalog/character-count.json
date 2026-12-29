@@ -1,0 +1,10 @@
+[
+  {
+    "id": "character-count.limit",
+    "kind": "check",
+    "given": "Character budget configured",
+    "when": "Type to limit, exceed it and delete",
+    "then": "Remaining count and accessible error recover together",
+    "source": "uswds.character-count"
+  }
+]

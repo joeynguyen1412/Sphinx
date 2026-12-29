@@ -22,5 +22,13 @@
     "when": "Change period",
     "then": "Both use new interval after loading",
     "source": "webuiproof"
+  },
+  {
+    "id": "chart.legend",
+    "kind": "check",
+    "given": "Several color-coded series",
+    "when": "Compare legend with rendered points",
+    "then": "Series labels and marks use consistent mapping",
+    "source": "webuiproof"
   }
 ]

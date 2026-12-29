@@ -1,0 +1,18 @@
+[
+  {
+    "id": "color-picker.alpha",
+    "kind": "check",
+    "given": "Nonopaque color selected",
+    "when": "Adjust opacity only",
+    "then": "RGB channels remain stable and alpha reflects control",
+    "source": "zag.color-picker"
+  },
+  {
+    "id": "color-picker.plane",
+    "kind": "check",
+    "given": "Two-axis color area",
+    "when": "Drag to opposite corners",
+    "then": "Both coordinates stay within ranges",
+    "source": "zag.color-picker"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tour.advance",
+    "kind": "check",
+    "given": "Guided tour with labeled controls",
+    "when": "Activate next using keyboard",
+    "then": "Step content and anchor advance together",
+    "source": "zag.tour"
+  }
+]

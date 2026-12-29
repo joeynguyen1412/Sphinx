@@ -1,0 +1,26 @@
+[
+  {
+    "id": "popover.exit",
+    "kind": "check",
+    "given": "Modeless popup at first focusable",
+    "when": "Shift+Tab out",
+    "then": "Focus can leave without trapping",
+    "source": "zag.popover"
+  },
+  {
+    "id": "popover.owner",
+    "kind": "check",
+    "given": "Two launchers",
+    "when": "Open from second then dismiss",
+    "then": "Focus returns to active launcher",
+    "source": "zag.popover-multiple-trigger"
+  },
+  {
+    "id": "popover.nested",
+    "kind": "check",
+    "given": "Parent and child dismiss outside",
+    "when": "Click outside both",
+    "then": "Both close without reopening each other",
+    "source": "zag.popover-siblings"
+  }
+]

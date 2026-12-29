@@ -1,0 +1,18 @@
+[
+  {
+    "id": "toast.pause",
+    "kind": "check",
+    "given": "Timed notification pauses on hover",
+    "when": "Hover beyond timeout then leave",
+    "then": "Stays visible during pause and expires after remaining time",
+    "source": "zag.toast"
+  },
+  {
+    "id": "toast.references",
+    "kind": "check",
+    "given": "Optional title and body",
+    "when": "Remove each independently",
+    "then": "Only present parts referenced by accessible attributes",
+    "source": "zag.toast-conditional-content"
+  }
+]

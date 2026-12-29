@@ -1,0 +1,18 @@
+[
+  {
+    "id": "hover-card.blur",
+    "kind": "check",
+    "given": "Focusable preview trigger",
+    "when": "Focus then Tab away from preview",
+    "then": "Preview closes when focus leaves both regions",
+    "source": "zag.hover-card"
+  },
+  {
+    "id": "hover-card.owner",
+    "kind": "check",
+    "given": "Two triggers share preview",
+    "when": "Move focus between triggers",
+    "then": "Content and anchor track latest trigger",
+    "source": "zag.hover-card-multiple-trigger"
+  }
+]

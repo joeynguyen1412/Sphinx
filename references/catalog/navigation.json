@@ -1,0 +1,34 @@
+[
+  {
+    "id": "navigation.restore",
+    "kind": "check",
+    "given": "Scrolled results list",
+    "when": "Open detail then return with Back",
+    "then": "Filters and viewport restore after results load",
+    "source": "niche.history-scroll-restoration-contracts"
+  },
+  {
+    "id": "navigation.deep",
+    "kind": "check",
+    "given": "Deep link contains a filter",
+    "when": "Open directly before hydration",
+    "then": "Filter survives initial client render",
+    "source": "niche.deeplink-hydration"
+  },
+  {
+    "id": "navigation.destination",
+    "kind": "check",
+    "given": "Multiple destinations",
+    "when": "Activate a labeled link",
+    "then": "Destination content and current navigation state agree",
+    "source": "webuiproof"
+  },
+  {
+    "id": "navigation.persistent",
+    "kind": "check",
+    "given": "Header flyout open",
+    "when": "Move through trigger into content then dismiss",
+    "then": "Menu remains reachable until dismissal",
+    "source": "uswds.header"
+  }
+]

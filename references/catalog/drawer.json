@@ -1,0 +1,34 @@
+[
+  {
+    "id": "drawer.axis",
+    "kind": "check",
+    "given": "Swipe dismissal enabled",
+    "when": "Drag away from dismissal edge",
+    "then": "Drawer stays open",
+    "source": "zag.drawer"
+  },
+  {
+    "id": "drawer.backdrop",
+    "kind": "check",
+    "given": "Background transforms with drawer",
+    "when": "Swipe partway then cancel",
+    "then": "Background returns to matching settled state",
+    "source": "zag.drawer-indent"
+  },
+  {
+    "id": "drawer.latest",
+    "kind": "check",
+    "given": "Several snap positions",
+    "when": "Set two positions in one update",
+    "then": "Only final target remains active",
+    "source": "zag.drawer-set-snap-point"
+  },
+  {
+    "id": "drawer.edge",
+    "kind": "check",
+    "given": "Edge swipe enabled",
+    "when": "Swipe open then tap backdrop",
+    "then": "Drawer dismisses and page interaction recovers",
+    "source": "zag.drawer-swipe-area"
+  }
+]

@@ -30,5 +30,13 @@
     "when": "Type last option prefix in open list",
     "then": "Last option becomes active",
     "source": "zag.select"
+  },
+  {
+    "id": "select.cascade",
+    "kind": "check",
+    "given": "Select inside two dismissible dialogs",
+    "when": "Press Escape three times",
+    "then": "Close list then inner then outer with correct focus return",
+    "source": "zag.select-nested-dialog"
   }
 ]

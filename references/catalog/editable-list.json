@@ -46,5 +46,69 @@
     "when": "Reload after creation",
     "then": "Record appears exactly once",
     "source": "playwright"
+  },
+  {
+    "id": "editable-list.add",
+    "kind": "check",
+    "given": "Empty collection",
+    "when": "Submit one title then two more",
+    "then": "Three distinct rows appear once in insertion order and editor clears",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.create-trim",
+    "kind": "decision",
+    "given": "New title surrounded by spaces",
+    "when": "Submit",
+    "then": "Choose trimming or preservation on creation",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.done",
+    "kind": "check",
+    "given": "Multiple active rows",
+    "when": "Complete two then reopen one",
+    "then": "Only chosen rows change and remaining count follows",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.bulk",
+    "kind": "check",
+    "given": "Mixed completion",
+    "when": "Mark all complete then all incomplete",
+    "then": "Every row and aggregate control agree after each action",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.edit",
+    "kind": "check",
+    "given": "Double-click editing supported",
+    "when": "Double-click one row, change title and confirm",
+    "then": "Only that row updates",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.erase",
+    "kind": "decision",
+    "given": "Editing a saved title",
+    "when": "Commit empty text",
+    "then": "Choose deletion, validation or revert",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.delete",
+    "kind": "check",
+    "given": "Several records",
+    "when": "Delete middle record then last remaining record",
+    "then": "Correct IDs disappear and empty-state controls update",
+    "source": "playwright"
+  },
+  {
+    "id": "editable-list.completed",
+    "kind": "check",
+    "given": "Mixed completion",
+    "when": "Show completed then all",
+    "then": "Only completed rows initially, then full set in original order",
+    "source": "playwright"
   }
 ]

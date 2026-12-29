@@ -1,0 +1,10 @@
+[
+  {
+    "id": "language-selector.locale",
+    "kind": "check",
+    "given": "Languages labeled in native scripts",
+    "when": "Navigate choices with screen reader",
+    "then": "Each language is programmatically identifiable",
+    "source": "uswds.language-selector"
+  }
+]

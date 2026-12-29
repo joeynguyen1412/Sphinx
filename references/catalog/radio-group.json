@@ -30,5 +30,13 @@
     "when": "Activate label",
     "then": "Previous selection remains",
     "source": "zag.radio-group"
+  },
+  {
+    "id": "radio-group.active",
+    "kind": "check",
+    "given": "Radio group using managed focus",
+    "when": "Move selection between options with screen reader",
+    "then": "Current name and checked state follow selection",
+    "source": "aria-at.radiogroup-aria-activedescendant"
   }
 ]

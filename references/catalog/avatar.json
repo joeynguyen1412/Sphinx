@@ -1,0 +1,10 @@
+[
+  {
+    "id": "avatar.alternative",
+    "kind": "check",
+    "given": "Profile image unavailable",
+    "when": "Inspect accessible name with image loaded and failed",
+    "then": "Person remains identifiable without duplicate announcements",
+    "source": "zag.avatar"
+  }
+]

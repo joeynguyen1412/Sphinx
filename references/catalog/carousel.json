@@ -1,0 +1,26 @@
+[
+  {
+    "id": "carousel.stride",
+    "kind": "check",
+    "given": "Multiple visible slides and step of one",
+    "when": "Advance one page",
+    "then": "Viewport moves by one slide and active page updates",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.pause",
+    "kind": "check",
+    "given": "Auto rotation supports pause",
+    "when": "Pause then wait beyond interval",
+    "then": "Slide stays put until resumed",
+    "source": "zag.carousel"
+  },
+  {
+    "id": "carousel.gesture",
+    "kind": "check",
+    "given": "Horizontal swipe inside vertical page",
+    "when": "Start primarily vertical touch over slide",
+    "then": "Page scrolls without changing slide",
+    "source": "niche.pointer-gesture-contracts"
+  }
+]

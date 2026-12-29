@@ -1,0 +1,10 @@
+[
+  {
+    "id": "date-range-picker.order",
+    "kind": "check",
+    "given": "Start follows end",
+    "when": "Submit range then correct end",
+    "then": "Invalid range identified and corrected values accepted",
+    "source": "uswds.date-range-picker"
+  }
+]

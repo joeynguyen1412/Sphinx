@@ -38,5 +38,61 @@
     "when": "Wait for timeout then Space",
     "then": "Command runs once",
     "source": "zag.menu"
+  },
+  {
+    "id": "menu.portal",
+    "kind": "check",
+    "given": "Menu is reparented on open",
+    "when": "Select item after relocation",
+    "then": "Correct action runs once",
+    "source": "zag.menu-conditional-portal"
+  },
+  {
+    "id": "menu.focus-outside",
+    "kind": "check",
+    "given": "Menu open next to field",
+    "when": "Click field directly",
+    "then": "Menu closes without stealing field focus",
+    "source": "zag.menu-initial-final-focus"
+  },
+  {
+    "id": "menu.owner",
+    "kind": "check",
+    "given": "Menu shared across rows",
+    "when": "Launch from second and select",
+    "then": "Action belongs to second row",
+    "source": "zag.menu-multiple-trigger"
+  },
+  {
+    "id": "menu.child",
+    "kind": "check",
+    "given": "Submenu open",
+    "when": "Escape once",
+    "then": "Parent remains and focus returns to submenu trigger",
+    "source": "zag.menu-nested"
+  },
+  {
+    "id": "menu.check",
+    "kind": "check",
+    "given": "Checkbox command",
+    "when": "Select twice",
+    "then": "State toggles in both directions",
+    "source": "zag.menu-option"
+  },
+  {
+    "id": "menu.immediate",
+    "kind": "check",
+    "given": "Menu entering",
+    "when": "Escape before next paint",
+    "then": "No orphan menu or late focus",
+    "source": "zag.menu-presence"
+  },
+  {
+    "id": "menu.announce",
+    "kind": "check",
+    "given": "Action or navigation menu",
+    "when": "Open, move across enabled and disabled options then close with screen reader",
+    "then": "Expanded state, active label and unavailable state conveyed",
+    "source": "aria-at.menu-button-actions"
   }
 ]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "toggle-button.pressed",
+    "kind": "check",
+    "given": "Toggle action",
+    "when": "Activate twice with screen reader",
+    "then": "Name stays stable and pressed state follows",
+    "source": "aria-at.toggle-button"
+  }
+]

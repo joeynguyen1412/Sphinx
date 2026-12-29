@@ -46,5 +46,29 @@
     "when": "Cancel replacement chooser",
     "then": "Original selection survives",
     "source": "original"
+  },
+  {
+    "id": "file-upload.remove",
+    "kind": "check",
+    "given": "Two files selected",
+    "when": "Remove one",
+    "then": "Only remaining file submitted",
+    "source": "zag.file-upload"
+  },
+  {
+    "id": "file-upload.preview",
+    "kind": "check",
+    "given": "Local preview enabled",
+    "when": "Replace file and leave page",
+    "then": "Latest preview shown and unused resources released",
+    "source": "niche.file-ingest-contracts"
+  },
+  {
+    "id": "file-upload.feedback",
+    "kind": "check",
+    "given": "Unsupported extension",
+    "when": "Attempt selection",
+    "then": "Visible error identifies required file type",
+    "source": "uswds.file-input"
   }
 ]

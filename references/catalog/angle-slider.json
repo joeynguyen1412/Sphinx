@@ -1,0 +1,10 @@
+[
+  {
+    "id": "angle-slider.angle",
+    "kind": "check",
+    "given": "Circular input",
+    "when": "Pick a point then drag through zero",
+    "then": "Indicator tracks pointer without jumping to opposite quadrant",
+    "source": "zag.angle-slider"
+  }
+]

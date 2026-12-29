@@ -30,5 +30,13 @@
     "when": "Attempt Next",
     "then": "No request beyond page count",
     "source": "original"
+  },
+  {
+    "id": "pagination.location",
+    "kind": "check",
+    "given": "Multiple pages",
+    "when": "Read current page without relying on color",
+    "then": "Current location distinguishable visually and semantically",
+    "source": "uswds.pagination"
   }
 ]

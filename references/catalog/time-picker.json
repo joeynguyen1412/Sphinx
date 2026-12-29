@@ -1,0 +1,10 @@
+[
+  {
+    "id": "time-picker.announce",
+    "kind": "check",
+    "given": "Time selection control",
+    "when": "Choose time using keyboard with screen reader",
+    "then": "Instructions and selected time are conveyed",
+    "source": "uswds.time-picker"
+  }
+]

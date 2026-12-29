@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cascade-select.parent",
+    "kind": "check",
+    "given": "Nested choices require leaf selection",
+    "when": "Open a branch then back out",
+    "then": "No parent ID committed",
+    "source": "zag.cascade-select"
+  },
+  {
+    "id": "cascade-select.branch",
+    "kind": "check",
+    "given": "Two branches have overlapping labels",
+    "when": "Switch branches and select a leaf",
+    "then": "Submitted path belongs to latest branch",
+    "source": "zag.cascade-select"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "rating-group.readonly",
+    "kind": "check",
+    "given": "Rating locked",
+    "when": "Hover then click new rating",
+    "then": "Stored score stays unchanged",
+    "source": "zag.rating-group"
+  },
+  {
+    "id": "rating-group.announce",
+    "kind": "check",
+    "given": "Rating exposed as radio options or range",
+    "when": "Change score with a screen reader",
+    "then": "New rating and scale are understandable",
+    "source": "aria-at.rating-radio-group"
+  }
+]

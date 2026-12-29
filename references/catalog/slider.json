@@ -38,5 +38,21 @@
     "when": "Drag to end, release then move back",
     "then": "Value stays at endpoint",
     "source": "zag.slider"
+  },
+  {
+    "id": "slider.offset",
+    "kind": "check",
+    "given": "Thumb grabbed off center",
+    "when": "Drag toward both limits",
+    "then": "Both endpoints reachable without initial jump",
+    "source": "zag.slider"
+  },
+  {
+    "id": "slider.range",
+    "kind": "check",
+    "given": "Two named linked thumbs",
+    "when": "Move one then inspect the other with screen reader",
+    "then": "Distinct names and updated permitted range available",
+    "source": "aria-at.slider-multithumb"
   }
 ]

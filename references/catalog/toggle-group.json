@@ -1,0 +1,10 @@
+[
+  {
+    "id": "toggle-group.roving",
+    "kind": "check",
+    "given": "Group uses one tab stop",
+    "when": "Tab in, navigate then Tab out",
+    "then": "One entry point and normal exit",
+    "source": "zag.toggle-group"
+  }
+]

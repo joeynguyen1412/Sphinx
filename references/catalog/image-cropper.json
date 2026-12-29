@@ -1,0 +1,18 @@
+[
+  {
+    "id": "image-cropper.bounds",
+    "kind": "check",
+    "given": "Crop rectangle near image edge",
+    "when": "Drag beyond image then resize",
+    "then": "Selection stays inside image",
+    "source": "zag.image-cropper"
+  },
+  {
+    "id": "image-cropper.ratio",
+    "kind": "check",
+    "given": "Aspect ratio locked",
+    "when": "Resize using a corner",
+    "then": "Result preserves ratio",
+    "source": "zag.image-cropper"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "scroll-area.axis",
+    "kind": "check",
+    "given": "Container overflows both axes",
+    "when": "Scroll vertically only",
+    "then": "Only vertical position changes",
+    "source": "zag.scroll-area"
+  }
+]

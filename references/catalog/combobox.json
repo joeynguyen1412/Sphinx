@@ -5,23 +5,41 @@
     "given": "IME is composing over a highlighted suggestion",
     "when": "Press Enter to confirm text",
     "then": "No option is chosen and the form stays idle",
-    "source": "ime"
+    "source": "ime",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        36
+      ]
+    }
   },
   {
     "id": "combobox.home",
     "kind": "check",
-    "given": "Editable popup is closed",
-    "when": "Press Home",
-    "then": "Caret moves to the start",
-    "source": "zag.combobox"
+    "given": "Editable input with native text navigation enabled",
+    "when": "Use Home and End with popup closed and open",
+    "then": "Caret moves to text boundaries without choosing an option",
+    "source": "zag.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        18
+      ]
+    }
   },
   {
     "id": "combobox.skip",
     "kind": "check",
-    "given": "First suggestion is disabled",
-    "when": "Open with ArrowDown",
+    "given": "First suggestion disabled with automatic highlight",
+    "when": "Open with ArrowDown or filter to this set",
     "then": "First enabled result is active",
-    "source": "zag.combobox"
+    "source": "zag.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        15
+      ]
+    }
   },
   {
     "id": "combobox.escape",
@@ -67,9 +85,17 @@
     "id": "combobox.accent",
     "kind": "decision",
     "given": "Options include Đà Nẵng",
-    "when": "Search for da",
-    "then": "Decide whether to fold accents and map đ to d",
-    "source": "werewolf.combobox"
+    "when": "Search both accented and plain spellings in either direction",
+    "then": "Define accent folding including đ to d",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        5,
+        89,
+        90
+      ]
+    }
   },
   {
     "id": "combobox.submit",
@@ -77,6 +103,676 @@
     "given": "Query matches no option",
     "when": "Press Enter",
     "then": "Decide between rejecting, accepting text or submitting",
-    "source": "zag.combobox"
+    "source": "zag.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        25
+      ]
+    }
+  },
+  {
+    "id": "combobox.filter",
+    "kind": "check",
+    "given": "Substring filtering enabled",
+    "when": "Type part of a label",
+    "then": "Open and show matching choices only",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "combobox.empty",
+    "kind": "check",
+    "given": "No choices remain after filtering or removal",
+    "when": "Inspect popup",
+    "then": "Show empty feedback without an active option",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        2,
+        65
+      ]
+    }
+  },
+  {
+    "id": "combobox.reset-filter",
+    "kind": "check",
+    "given": "Results filtered",
+    "when": "Clear query or reopen after dismissal",
+    "then": "Restore full eligible list",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        3,
+        34
+      ]
+    }
+  },
+  {
+    "id": "combobox.case",
+    "kind": "check",
+    "given": "Case-insensitive mode",
+    "when": "Change query letter case",
+    "then": "Match the same IDs",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        4
+      ]
+    }
+  },
+  {
+    "id": "combobox.script-marks",
+    "kind": "check",
+    "given": "Accent folding limited to Latin script",
+    "when": "Search distinct Japanese, Cyrillic and Greek pairs such as か and が or И and Й",
+    "then": "Script-specific marks still distinguish results",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        91,
+        92
+      ]
+    }
+  },
+  {
+    "id": "combobox.label-text",
+    "kind": "check",
+    "given": "Rendered option includes decoration",
+    "when": "Search then select by accessible text",
+    "then": "Search and displayed value use the plain label",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        6
+      ]
+    }
+  },
+  {
+    "id": "combobox.duplicates",
+    "kind": "check",
+    "given": "Two IDs share a label",
+    "when": "Filter to that label",
+    "then": "Both remain selectable",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "combobox.opening",
+    "kind": "check",
+    "given": "Automatic highlight enabled",
+    "when": "Open by Down with no selection, reopen with selection, open by Up from empty selection or click with selection",
+    "then": "Highlight first, selected, last or selected respectively",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  },
+  {
+    "id": "combobox.trigger",
+    "kind": "check",
+    "given": "Trigger toggles list",
+    "when": "Activate twice",
+    "then": "Open then close without losing field focus",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        12
+      ]
+    }
+  },
+  {
+    "id": "combobox.edges",
+    "kind": "check",
+    "given": "Navigation does not wrap",
+    "when": "Arrow past disabled options and both boundaries",
+    "then": "Skip disabled rows and stop at each edge",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "combobox.refilter",
+    "kind": "check",
+    "given": "Automatic first-match mode",
+    "when": "Change filter, remove active match or replace results",
+    "then": "Activate first remaining eligible match",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        14,
+        60,
+        64
+      ]
+    }
+  },
+  {
+    "id": "combobox.pointer-key",
+    "kind": "check",
+    "given": "Hover highlighting enabled",
+    "when": "Hover then press Down",
+    "then": "Advance from hovered row",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        16
+      ]
+    }
+  },
+  {
+    "id": "combobox.disabled-option",
+    "kind": "check",
+    "given": "Disabled result visible",
+    "when": "Hover then click it",
+    "then": "No highlight or selection on that row",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        17,
+        24
+      ]
+    }
+  },
+  {
+    "id": "combobox.closed",
+    "kind": "check",
+    "given": "Active option exists",
+    "when": "Dismiss list",
+    "then": "Field no longer references an active option",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        19
+      ]
+    }
+  },
+  {
+    "id": "combobox.inert",
+    "kind": "check",
+    "given": "Editing a grouped list",
+    "when": "Press heading or non-option area",
+    "then": "Keep focus and draft unchanged",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        20,
+        82
+      ]
+    }
+  },
+  {
+    "id": "combobox.pick",
+    "kind": "check",
+    "given": "Eligible option active",
+    "when": "Choose with Enter, mouse or touch",
+    "then": "Commit correct ID once, close and keep field focus",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        21,
+        22,
+        23
+      ]
+    }
+  },
+  {
+    "id": "combobox.form",
+    "kind": "check",
+    "given": "Popup closed in submit-on-Enter form",
+    "when": "Press Enter",
+    "then": "Normal form action remains available",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        26
+      ]
+    }
+  },
+  {
+    "id": "combobox.reselect",
+    "kind": "decision",
+    "given": "Current choice highlighted",
+    "when": "Choose again",
+    "then": "Decide whether to emit another selection",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        27
+      ]
+    }
+  },
+  {
+    "id": "combobox.discard",
+    "kind": "check",
+    "given": "Selection required with discard-on-exit",
+    "when": "Tab away, move focus elsewhere or click outside",
+    "then": "Close and discard uncommitted filter without trapping focus",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        28,
+        29,
+        30
+      ]
+    }
+  },
+  {
+    "id": "combobox.restore",
+    "kind": "check",
+    "given": "Draft differs from committed text",
+    "when": "Escape with and without a saved choice",
+    "then": "Restore saved label or empty text and leave next Escape to parent",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        31,
+        32
+      ]
+    }
+  },
+  {
+    "id": "combobox.replace",
+    "kind": "check",
+    "given": "Selection text is selected on commit",
+    "when": "Choose by keyboard then type two letters",
+    "then": "First replaces selection and second appends, filtering with both",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        33,
+        94,
+        97
+      ]
+    }
+  },
+  {
+    "id": "combobox.live-ime",
+    "kind": "decision",
+    "given": "IME produces intermediate text",
+    "when": "Update composition",
+    "then": "Choose live or deferred filtering",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        35
+      ]
+    }
+  },
+  {
+    "id": "combobox.composition-keys",
+    "kind": "check",
+    "given": "Composition active",
+    "when": "Use Escape or arrows with list open and closed, or confirm with no matches",
+    "then": "Candidate editing takes precedence over popup commands",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        37,
+        38,
+        39,
+        84
+      ]
+    }
+  },
+  {
+    "id": "combobox.composition-exit",
+    "kind": "check",
+    "given": "Composing in open field",
+    "when": "Tab away or move focus outside",
+    "then": "Popup closes on actual focus loss",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        40,
+        41
+      ]
+    }
+  },
+  {
+    "id": "combobox.resume",
+    "kind": "check",
+    "given": "Composition just ended",
+    "when": "Type another character",
+    "then": "Filtering resumes from committed text",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        42
+      ]
+    }
+  },
+  {
+    "id": "combobox.open-denied",
+    "kind": "check",
+    "given": "Parent refuses opening",
+    "when": "Type a query",
+    "then": "Draft remains visible with popup closed",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        43
+      ]
+    }
+  },
+  {
+    "id": "combobox.close-denied",
+    "kind": "check",
+    "given": "Parent refuses closing",
+    "when": "Select or press Escape",
+    "then": "Visible state stays open",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        44,
+        45
+      ]
+    }
+  },
+  {
+    "id": "combobox.external",
+    "kind": "check",
+    "given": "Parent owns visibility",
+    "when": "Start open, type, externally close then reopen in reset mode",
+    "then": "Initial list visible and stale filter cleared on reopen",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        46,
+        47,
+        50
+      ]
+    }
+  },
+  {
+    "id": "combobox.latency",
+    "kind": "check",
+    "given": "Parent delays visibility updates",
+    "when": "Type before opening is accepted then request close",
+    "then": "Filter latest query on acceptance and close only after acknowledgment",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        48,
+        49
+      ]
+    }
+  },
+  {
+    "id": "combobox.disabled",
+    "kind": "check",
+    "given": "Opening requested initially, externally or while visible",
+    "when": "Disable field",
+    "then": "No interactive popup remains and exposed visibility agrees",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        51,
+        67,
+        68
+      ]
+    }
+  },
+  {
+    "id": "combobox.controlled",
+    "kind": "check",
+    "given": "Parent owns selection",
+    "when": "Accept, refuse, delay or clear a choice",
+    "then": "Display reflects latest accepted selection including empty",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        52,
+        53,
+        54,
+        55
+      ]
+    }
+  },
+  {
+    "id": "combobox.conflict",
+    "kind": "decision",
+    "given": "Local draft active",
+    "when": "Receive external selection",
+    "then": "Choose whether typing or incoming label takes precedence",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        56
+      ]
+    }
+  },
+  {
+    "id": "combobox.orphan",
+    "kind": "decision",
+    "given": "Selected ID missing initially or removed later",
+    "when": "Inspect text and submit",
+    "then": "Define label fallback and whether stale ID is submitted",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        57,
+        61
+      ]
+    }
+  },
+  {
+    "id": "combobox.stable",
+    "kind": "check",
+    "given": "Active ID survives update",
+    "when": "Insert matching or unrelated results, remove another, reorder or regroup then navigate",
+    "then": "Results refresh and navigation follows active ID at its new position",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        58,
+        59,
+        62,
+        63,
+        86,
+        93
+      ]
+    }
+  },
+  {
+    "id": "combobox.eligibility",
+    "kind": "check",
+    "given": "Matches can become disabled",
+    "when": "Disable active then all remaining matches",
+    "then": "Move to eligible result or clear active reference",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        66,
+        87
+      ]
+    }
+  },
+  {
+    "id": "combobox.teardown",
+    "kind": "check",
+    "given": "Popup mounted outside field",
+    "when": "Remove field",
+    "then": "Popup and listeners disappear",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        69
+      ]
+    }
+  },
+  {
+    "id": "combobox.wrapper",
+    "kind": "check",
+    "given": "Parent suppresses key propagation",
+    "when": "Press Escape in open field",
+    "then": "Local dismissal still works",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        70
+      ]
+    }
+  },
+  {
+    "id": "combobox.submission",
+    "kind": "check",
+    "given": "Named field in native form",
+    "when": "Submit after selection, reset edited and pristine states then disable and submit",
+    "then": "Visible choice agrees with submitted ID and disabled field is omitted",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        71,
+        72,
+        73,
+        88
+      ]
+    }
+  },
+  {
+    "id": "combobox.handlers",
+    "kind": "check",
+    "given": "Consumer intercepts events",
+    "when": "Prevent Enter or Down then send ordinary keys, input and click",
+    "then": "Vetoed actions stay cancelled and consumer handlers fire once per event",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        74,
+        75,
+        76,
+        104
+      ]
+    }
+  },
+  {
+    "id": "combobox.select-text",
+    "kind": "check",
+    "given": "Select-on-focus or commit enabled",
+    "when": "Enter by Tab, programmatic focus, press, tap or trigger and reselect immediately or after parent acceptance",
+    "then": "Committed label selected for replacement without programmatic focus forcing open",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        95,
+        96
+      ]
+    }
+  },
+  {
+    "id": "combobox.no-active",
+    "kind": "check",
+    "given": "Open list without active row, explicit selection required",
+    "when": "Press Enter",
+    "then": "Keep focus without choosing or submitting",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        83
+      ]
+    }
+  },
+  {
+    "id": "combobox.load",
+    "kind": "check",
+    "given": "User opens an empty async list with auto-highlight",
+    "when": "Use either arrow, field or trigger then resolve results",
+    "then": "First eligible result becomes active",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        85,
+        98,
+        99,
+        100,
+        101
+      ]
+    }
+  },
+  {
+    "id": "combobox.external-load",
+    "kind": "decision",
+    "given": "Parent opens empty list directly or after an earlier manual opening",
+    "when": "Resolve options",
+    "then": "Define automatic highlight separately for programmatic opening",
+    "source": "werewolf.combobox",
+    "variants": {
+      "suite": "combobox",
+      "rows": [
+        102,
+        103
+      ]
+    }
+  },
+  {
+    "id": "combobox.suggestion",
+    "kind": "check",
+    "given": "Editable autocomplete with screen reader",
+    "when": "Navigate results then accept suggestion",
+    "then": "Active option and committed value conveyed separately",
+    "source": "aria-at.combobox-autocomplete-both-updated"
   }
 ]

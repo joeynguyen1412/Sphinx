@@ -1,0 +1,10 @@
+[
+  {
+    "id": "image.responsive",
+    "kind": "check",
+    "given": "Responsive image variants",
+    "when": "Resize then inspect loaded image",
+    "then": "Correct ratio and reserved layout survive source switch",
+    "source": "niche.responsive-image-contracts"
+  }
+]

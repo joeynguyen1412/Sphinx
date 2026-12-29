@@ -98,6 +98,11 @@ Every catalog entry specifies `verify` so agents route tests to the right runner
 
 Checks marked `ime`, `screen-reader` or `touch` (and any unavailable browser checks) should be reported as unverified instead of passed.
 
+Sphinx also scopes what it tests to your project:
+
+- **Design systems & component libraries** run the full applicable primitive catalog (state, keyboard, pointer, focus, ARIA and edge cases).
+- **Product apps consuming a design system** skip primitive internals already owned by the library and focus on open `decision` entries, multi-component compositions (such as a picker or combobox inside a dialog), and app-level topics (`data-table`, `form`, `file-upload`, `integration`, `storage`, `navigation`, `search`, `layout`, `accessibility`).
+
 ## What is inside
 
 **927 checks and 36 product decisions across 85 catalog topics.**
@@ -105,7 +110,7 @@ Checks marked `ime`, `screen-reader` or `touch` (and any unavailable browser che
 - **Checks** have one expected result.
 - **Decisions** depend on your product, so the agent asks instead of guessing.
 
-The scenarios are written from public test suites and guidelines: Zag, ARIA-AT, USWDS, Frontend Niche Skills, a Playwright example, WebUIProof and Werewolf UI. Each of the 4,867 records from the first six maps to a scenario. [Source notes](SOURCES.md) explain the mapping, its limits and the licenses.
+The scenarios are written from public test suites and guidelines — Zag, ARIA-AT, USWDS, Frontend Niche Skills, a Playwright example, WebUIProof and Werewolf UI — plus original scenarios covering common real-world gaps. Each of the 4,867 records from the first six maps to a scenario. [Source notes](SOURCES.md) explain the mapping, its limits and the licenses.
 
 ## Use the scripts
 
